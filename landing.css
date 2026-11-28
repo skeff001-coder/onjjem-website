@@ -74,7 +74,7 @@ a { color: var(--gold); }
 .option .o-name small { display: block; color: var(--muted); font-size: 0.8rem; }
 .option .o-price { font-weight: 800; color: var(--gold); white-space: nowrap; }
 .option.selected { border-color: var(--gold); }
-.option .o-badge { background: var(--gold); color: #1a1a1a; font-size: 0.68rem; font-weight: 800; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.35rem; vertical-align: middle; }
+.option .o-badge { display: inline-block; white-space: nowrap; background: var(--gold); color: #1a1a1a; font-size: 0.68rem; font-weight: 800; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.35rem; vertical-align: middle; }
 
 .upload { border: 3px solid var(--gold); border-radius: 16px; padding: 1.4rem 1.1rem; text-align: center; cursor: pointer; background: rgba(212,175,55,0.12); box-shadow: 0 0 0 0 rgba(212,175,55,0.5); animation: uploadGlow 2.4s ease-in-out infinite; }
 .upload:hover { background: rgba(212,175,55,0.2); }
