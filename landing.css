@@ -129,7 +129,7 @@ a { color: var(--gold); }
 /* Sticky mobile buy bar */
 .sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(31,31,31,0.97); border-top: 1px solid var(--line); padding: 0.7rem 1rem; display: none; z-index: 50; }
 .sticky-buy .btn { padding: 0.85rem; }
-@media (max-width: 819px) { .sticky-buy.show { display: block; } body.has-sticky { padding-bottom: 76px; } }
+@media (max-width: 819px) { .sticky-buy.show { display: block; } body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } body.has-sticky { padding-bottom: calc(172px + env(safe-area-inset-bottom)); } }
 
 .l-footer { text-align: center; color: #999; font-size: 0.85rem; padding: 2rem 1rem; border-top: 1px solid var(--line); margin-top: 2rem; }
 .l-footer a { color: var(--gold); text-decoration: none; margin: 0 0.5rem; }
