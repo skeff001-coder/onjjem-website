@@ -46,12 +46,28 @@ window.PAGE = {
   orderTitle: "Make your canvas",
   cartoon: true,
   photoHint: "Use the original photo, not a screenshot, especially for the big sizes.",
+  designsLabel: "…or pick one of our scenic landscapes 👇",
+  designs: [
+    { name: "Irish cliffs at sunset", img: "/products/designs/tap-cliffs-1.jpg", thumb: "/products/designs/tap-cliffs-1-thumb.jpg" },
+    { name: "Tower Bridge at sunset", img: "/products/designs/tap-tower-bridge.jpg", thumb: "/products/designs/tap-tower-bridge-thumb.jpg" },
+    { name: "Iceland northern lights", img: "/products/designs/tap-iceland.jpg", thumb: "/products/designs/tap-iceland-thumb.jpg" },
+    { name: "Swiss Alps village", img: "/products/designs/tap-swiss.jpg", thumb: "/products/designs/tap-swiss-thumb.jpg" },
+    { name: "Santorini sunset", img: "/products/designs/tap-santorini.jpg", thumb: "/products/designs/tap-santorini-thumb.jpg" },
+    { name: "Canadian mountain lake", img: "/products/designs/tap-lake.jpg", thumb: "/products/designs/tap-lake-thumb.jpg" },
+    { name: "Grand Canyon sunset", img: "/products/designs/tap-canyon.jpg", thumb: "/products/designs/tap-canyon-thumb.jpg" },
+    { name: "Isle of Skye", img: "/products/designs/tap-skye.jpg", thumb: "/products/designs/tap-skye-thumb.jpg" },
+    { name: "Cherry blossom and Mount Fuji", img: "/products/designs/tap-fuji.jpg", thumb: "/products/designs/tap-fuji-thumb.jpg" },
+    { name: "Amalfi Coast lemons", img: "/products/designs/tap-amalfi.jpg", thumb: "/products/designs/tap-amalfi-thumb.jpg" },
+    { name: "English countryside", img: "/products/designs/tap-cotswold.jpg", thumb: "/products/designs/tap-cotswold-thumb.jpg" },
+    { name: "Scottish Highlands", img: "/products/designs/tap-highlands.jpg", thumb: "/products/designs/tap-highlands-thumb.jpg" }
+  ],
+
   options: [
-    { sku: "canvas-eco-8x8", ratio: [1, 1], name: "Small canvas 8×8\" (20×20cm)", note: "Desk, shelf or a little gift", price: 24.99, multi: 1 },
-    { sku: "canvas-eco-12x12", ratio: [1, 1], name: "Canvas 12×12\" (30×30cm)", note: "Square, great for phone photos and pets", price: 29.99, multi: 4, multiHint: "1 photo, or up to 4 as a collage." },
-    { sku: "canvas-eco-16x16", ratio: [1, 1], name: "Canvas 16×16\" (40×40cm)", note: "A bigger square for the wall", price: 34.99, multi: 4, multiHint: "1 photo, or up to 4 as a collage." },
-    { sku: "canvas-eco-12x18", ratio: [12, 18], orient: true, name: "Canvas 12×18\" (30×46cm)", note: "Shelf or hallway size", price: 36.99, multi: 6, multiHint: "1 photo, or up to 6 as a collage." },
-    { sku: "canvas-eco-16x24", ratio: [16, 24], orient: true, name: "Canvas 16×24\" (40×61cm)", note: "Our most popular wall size", price: 47.99, badge: "POPULAR", default: true, multi: 6, multiHint: "1 photo, or up to 6 as a collage." },
+    { sku: "canvas-eco-8x8", designs: true, ratio: [1, 1], name: "Small canvas 8×8\" (20×20cm)", note: "Desk, shelf or a little gift", price: 24.99, multi: 1 },
+    { sku: "canvas-eco-12x12", designs: true, ratio: [1, 1], name: "Canvas 12×12\" (30×30cm)", note: "Square, great for phone photos and pets", price: 29.99, multi: 4, multiHint: "1 photo, or up to 4 as a collage." },
+    { sku: "canvas-eco-16x16", designs: true, ratio: [1, 1], name: "Canvas 16×16\" (40×40cm)", note: "A bigger square for the wall", price: 34.99, multi: 4, multiHint: "1 photo, or up to 4 as a collage." },
+    { sku: "canvas-eco-12x18", designs: true, ratio: [12, 18], orient: true, name: "Canvas 12×18\" (30×46cm)", note: "Shelf or hallway size", price: 36.99, multi: 6, multiHint: "1 photo, or up to 6 as a collage." },
+    { sku: "canvas-eco-16x24", designs: true, ratio: [16, 24], orient: true, name: "Canvas 16×24\" (40×61cm)", note: "Our most popular wall size", price: 47.99, badge: "POPULAR", default: true, multi: 6, multiHint: "1 photo, or up to 6 as a collage." },
     { sku: "canvas-eco-20x30", ratio: [20, 30], orient: true, name: "Large canvas 20×30\" (51×76cm)", note: "A real centrepiece over the sofa", price: 57.99, badge: "BIGGEST", multi: 9, multiHint: "1 photo, or up to 9 as a collage." }
   ],
   faq: [

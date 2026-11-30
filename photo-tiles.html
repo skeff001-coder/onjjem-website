@@ -46,13 +46,29 @@ window.PAGE = {
   orderTitle: "Frame your photo",
   cartoon: true,
   photoHint: "Clear, bright photos work best. You'll see exactly how it will be framed.",
+  designsLabel: "…or pick one of our scenic landscapes 👇",
+  designs: [
+    { name: "Irish cliffs at sunset", img: "/products/designs/tap-cliffs-1.jpg", thumb: "/products/designs/tap-cliffs-1-thumb.jpg" },
+    { name: "Tower Bridge at sunset", img: "/products/designs/tap-tower-bridge.jpg", thumb: "/products/designs/tap-tower-bridge-thumb.jpg" },
+    { name: "Iceland northern lights", img: "/products/designs/tap-iceland.jpg", thumb: "/products/designs/tap-iceland-thumb.jpg" },
+    { name: "Swiss Alps village", img: "/products/designs/tap-swiss.jpg", thumb: "/products/designs/tap-swiss-thumb.jpg" },
+    { name: "Santorini sunset", img: "/products/designs/tap-santorini.jpg", thumb: "/products/designs/tap-santorini-thumb.jpg" },
+    { name: "Canadian mountain lake", img: "/products/designs/tap-lake.jpg", thumb: "/products/designs/tap-lake-thumb.jpg" },
+    { name: "Grand Canyon sunset", img: "/products/designs/tap-canyon.jpg", thumb: "/products/designs/tap-canyon-thumb.jpg" },
+    { name: "Isle of Skye", img: "/products/designs/tap-skye.jpg", thumb: "/products/designs/tap-skye-thumb.jpg" },
+    { name: "Cherry blossom and Mount Fuji", img: "/products/designs/tap-fuji.jpg", thumb: "/products/designs/tap-fuji-thumb.jpg" },
+    { name: "Amalfi Coast lemons", img: "/products/designs/tap-amalfi.jpg", thumb: "/products/designs/tap-amalfi-thumb.jpg" },
+    { name: "English countryside", img: "/products/designs/tap-cotswold.jpg", thumb: "/products/designs/tap-cotswold-thumb.jpg" },
+    { name: "Scottish Highlands", img: "/products/designs/tap-highlands.jpg", thumb: "/products/designs/tap-highlands-thumb.jpg" }
+  ],
+
   options: [
-    { sku: "photo-tile-5x7", ratio: [5, 7], orient: true, name: "Black Peel & Go frame — 5×7″", note: "Shelf or small wall spot", price: 19.99, default: true },
-    { sku: "photo-tile-8x8", ratio: [1, 1], name: "Black Peel & Go frame — 8×8″ (square)", note: "Great for Instagram-style photos", price: 21.99 },
-    { sku: "photo-tile-8x10", ratio: [8, 10], orient: true, name: "Black Peel & Go frame — 8×10″", note: "Our biggest Peel & Go frame", price: 22.99, badge: "BIGGEST" },
-    { sku: "photo-tile-5x7-white", ratio: [5, 7], orient: true, name: "White Peel & Go frame — 5×7″", note: "Light and fresh, lovely in nurseries", price: 19.99, badge: "WHITE" },
-    { sku: "photo-tile-8x8-white", ratio: [1, 1], name: "White Peel & Go frame — 8×8″ (square)", note: "Light and fresh, great for Instagram-style photos", price: 21.99, badge: "WHITE" },
-    { sku: "photo-tile-8x10-white", ratio: [8, 10], orient: true, name: "White Peel & Go frame — 8×10″", note: "Our biggest frame, in white", price: 22.99, badge: "WHITE" }
+    { sku: "photo-tile-5x7", designs: true, ratio: [5, 7], orient: true, name: "Black Peel & Go frame — 5×7″", note: "Shelf or small wall spot", price: 19.99, default: true },
+    { sku: "photo-tile-8x8", designs: true, ratio: [1, 1], name: "Black Peel & Go frame — 8×8″ (square)", note: "Great for Instagram-style photos", price: 21.99 },
+    { sku: "photo-tile-8x10", designs: true, ratio: [8, 10], orient: true, name: "Black Peel & Go frame — 8×10″", note: "Our biggest Peel & Go frame", price: 22.99, badge: "BIGGEST" },
+    { sku: "photo-tile-5x7-white", designs: true, ratio: [5, 7], orient: true, name: "White Peel & Go frame — 5×7″", note: "Light and fresh, lovely in nurseries", price: 19.99, badge: "WHITE" },
+    { sku: "photo-tile-8x8-white", designs: true, ratio: [1, 1], name: "White Peel & Go frame — 8×8″ (square)", note: "Light and fresh, great for Instagram-style photos", price: 21.99, badge: "WHITE" },
+    { sku: "photo-tile-8x10-white", designs: true, ratio: [8, 10], orient: true, name: "White Peel & Go frame — 8×10″", note: "Our biggest frame, in white", price: 22.99, badge: "WHITE" }
   ],
   faq: [
     ["What is a Peel & Go frame?", "Your photo is printed and fitted in a lightweight black or white frame with a reusable sticky back. Press it onto the wall and it stays put. Want to move it? Peel it off and stick it somewhere else, without marking your walls."],
