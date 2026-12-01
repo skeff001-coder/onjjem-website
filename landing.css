@@ -228,37 +228,13 @@ a { color: var(--gold); }
 .opt-details ul{margin:0;padding-left:1.1rem}
 .opt-details li{margin:.25rem 0;line-height:1.45;font-size:.92rem;color:var(--muted)}
 
-/* Halloween specials banner (auto-hides after Halloween) */
-.hw-banner{display:block;text-decoration:none;color:#fff;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#2a1440,#5a2a0e);border:2px solid #f26b1d;margin:.4rem 0 .6rem}
-.hw-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;display:block}
-.hw-text{padding:1rem 1.1rem 1.2rem;text-align:center}
-.hw-kicker{color:#ffb070;font-weight:700;font-size:.85rem;letter-spacing:.02em;margin-bottom:.35rem}
-.hw-text h2{margin:0 0 .4rem;font-size:1.35rem;line-height:1.2}
-.hw-text p{margin:0 0 .9rem;color:#e9dccf;font-size:.92rem;line-height:1.45}
-.hw-btn{display:inline-block;background:#f26b1d;color:#fff;font-weight:700;padding:.75rem 1.4rem;border-radius:999px}
-@media(min-width:800px){.hw-banner{display:grid;grid-template-columns:1fr 1fr;align-items:center}.hw-banner img{height:100%;aspect-ratio:auto}.hw-text{text-align:left;padding:1.5rem 2rem}}
-
 .trust-line{list-style:none;margin:0.2rem 0 0.8rem;padding:0.7rem 0.85rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,0.03);display:grid;gap:0.3rem;font-size:0.88rem;color:var(--text)}
 .trust-line li{line-height:1.35}
 
 .u-private{font-size:0.78rem;color:var(--muted);margin-top:0.45rem}
 
-/* Halloween decorations */
 .l-header{position:relative;overflow:visible}
-.hw-web{position:absolute;top:0;width:92px;height:92px;pointer-events:none;z-index:1;opacity:0.85}
-.hw-web-l{left:0}
-.hw-web-r{right:0;transform:scaleX(-1)}
-.hw-spider{position:absolute;top:0;width:30px;pointer-events:none;z-index:2;animation:hwbob 3.2s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,138,28,0.55))}
-.hw-spider i{display:block;width:1.5px;margin:0 auto;background:rgba(240,240,240,0.75);height:var(--len,20px)}
-.hw-spider svg{display:block;width:30px;height:30px;margin-top:-3px}
-.hw-sp1{left:150px;--len:14px}
-.hw-sp2{right:36px;--len:0px;width:16px;animation:none;top:2px}
-.hw-sp2 svg{width:16px;height:16px}
-@media (min-width:700px){.hw-sp2{right:40%;--len:24px;width:30px;animation:hwbob 4.1s ease-in-out -1.3s infinite;top:0}.hw-sp2 svg{width:30px;height:30px}}
 .l-logo,.l-nav{position:relative;z-index:3}
-@keyframes hwbob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-@media (prefers-reduced-motion:reduce){.hw-spider{animation:none}}
-@media (max-width:420px){.hw-web{width:70px;height:70px}.hw-sp1{left:132px}}
 
 .ft-maker{display:grid;gap:0.35rem;margin-bottom:0.8rem}
 .ft-maker label{font-weight:700;margin-top:0.3rem}
@@ -274,8 +250,6 @@ a { color: var(--gold); }
 .l-search input{width:100%;box-sizing:border-box;padding:0.7rem 1rem;border-radius:999px;border:1px solid #555;background:#1f1f1f;color:#fff;font-size:1rem}
 .l-search input::placeholder{color:#9a9a9a}
 @media (max-width:420px){.l-header .l-logo{font-size:1.75rem;letter-spacing:4px}}
-.hw-sp1{left:98px}
-@media (max-width:420px){.hw-sp1{left:90px}}
 
 /* Keep the option list short: "About this item" is folded away until tapped */
 .opt-details{padding:.6rem .9rem;margin:.2rem 0 .8rem}

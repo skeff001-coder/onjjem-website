@@ -18,7 +18,7 @@ const ONJJEM_PROMO = {
   active: false,
   code: "XMAS15",
   headline: "Plus 15% off everything",
-  small: "Enter the code at checkout. Ends 30 November."
+  small: "Enter the code at checkout."
 };
 
 // 2. Real customer reviews only. Add new ones to the top as they come in.
@@ -171,7 +171,7 @@ const ONJJEM_GIFTS_US = [
   ["Photo mugs", "/us/mug", "mug cup coffee tea"],
   ["Tumblers & water bottles", "/us/tumbler", "tumbler bottle water drink straw"],
   ["Photo mouse mats", "/us/mousemat", "mouse mat mousepad desk"],
-  ["Trick-or-treat pillowcase", "/us/pillowcase", "pillowcase pillow candy trick treat"],
+  ["Photo pillowcase", "/us/pillowcase", "pillowcase pillow bedding cover"],
   ["Photo T-shirts & hoodies", "/us/tshirts", "tshirt tee shirt hoodie kids baby adult"],
   ["Photo golf balls", "/us/golf", "golf ball"],
   ["Photo pickleball paddles", "/us/pickleball", "pickleball paddle"],
