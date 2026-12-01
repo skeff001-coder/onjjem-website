@@ -24,11 +24,11 @@ const ONJJEM_PROMO = {
 // 2. Real customer reviews only. Add new ones to the top as they come in.
 //    (Also add a short line to reviews-strip.js, the rotating quote on the homepages and /cartoon.)
 const ONJJEM_REVIEWS = [
-  { name: "C. Murphy", bought: "Magic Reveal mug", text: "My Yorkshire terrier on the Magic mug is class in the cartoon style. Kids love it!" },
-  { name: "W Taylor", bought: "Cartoon prints", text: "My cartoon style prints of my kids arrived in just 3 days, and the colours look brilliant. Will definitely buy again! Thanks ONJJEM" },
-  { name: "Worz", bought: "Christmas gifts", text: "Very professional, fast and friendly. Good communication, would recommend to anyone. Very happy with all my purchases. The Christmas deals are impressive quality at good prices." },
-  { name: "Niamh", bought: "Colour-changing mug", text: "Love the mug I ordered. Such a cute design and the heat-activated effect works perfectly. Really happy with it!" }
+  { name: "Louise", bought: "Blanket and wrapping paper", text: "Easy to order from, fast delivery and great quality. I ordered a blanket and the wrapping paper with my son's face on, both good quality products." },
+  { name: "Worz", bought: "Christmas gifts", text: "Very professional, fast and friendly. Good communication, would recommend to anyone. Very happy with all my purchases. (The Christmas deals are impressive quality at good prices.)" },
+  { name: "Lee Jones", bought: "Personalised gift", text: "Brilliant product... & well worth the money. Extremely happy with my order & I recommend anybody to purchase this." }
 ];
+const ONJJEM_TRUSTPILOT = "https://uk.trustpilot.com/review/onjjem.com";
 // ─────────────────────────────────────────────────────────────────────────────
 
 
@@ -107,11 +107,11 @@ function ONJJEM_offerBarHtml() {
 
 function ONJJEM_reviewsHtml() {
   // US visitors only see reviews of things the US shop sells (no magic mug).
-  const list = ONJJEM_isUS() ? ONJJEM_REVIEWS.filter(r => !/magic/i.test(r.bought + " " + r.text)) : ONJJEM_REVIEWS;
+  const list = ONJJEM_REVIEWS;
   if (!list.length) return "";
   return `
   <section class="l-section wrap">
-    <h2>What customers say <span class="gold">★★★★★</span></h2>
+    <h2>What customers say on Trustpilot</h2>
     <div class="reviews">
       ${list.map(r => `
         <div class="review">
@@ -120,6 +120,7 @@ function ONJJEM_reviewsHtml() {
           <div class="who">${esc(r.name)} · ${esc(r.bought)}${ONJJEM_isUS() ? " · 🇬🇧 UK customer" : ""}</div>
         </div>`).join("")}
     </div>
+    <p style="text-align:center;margin-top:1rem"><a href="${ONJJEM_TRUSTPILOT}" target="_blank" rel="noopener" style="color:var(--gold,#d4af37)">Read all our reviews on Trustpilot →</a></p>
   </section>`;
 }
 

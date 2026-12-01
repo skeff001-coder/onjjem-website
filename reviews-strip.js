@@ -3,13 +3,11 @@
 // Usage: <div class="rv-strip"></div> anywhere on a page, then load this file.
 (function () {
   var R = [
-    ["My Yorkshire terrier on the Magic mug is class in the cartoon style. Kids love it!", "C. Murphy", "Magic Reveal mug"],
-    ["Very professional, fast and friendly. Would recommend to anyone!", "Worz", "Christmas gifts"],
-    ["Arrived in just 3 days, and the colours look brilliant.", "W Taylor", "cartoon prints"],
-    ["The heat-activated effect works perfectly. Really happy with it!", "Niamh", "colour-changing mug"]
+    ["Easy to order from, fast delivery and great quality.", "Louise", "blanket and wrapping paper"],
+    ["Very professional, fast and friendly. Would recommend to anyone.", "Worz", "Christmas gifts"],
+    ["Brilliant product... & well worth the money.", "Lee Jones", "personalised gift"]
   ];
   // US shop: only show reviews of products the US shop sells.
-  if (window.ONJJEM_REGION === "us" || /^\/us(\/|$)/.test(location.pathname)) R = R.filter(function (r) { return !/mug/i.test(r[2]); });
   var css = document.createElement("style");
   css.textContent =
     ".rv-strip{max-width:520px;margin:14px auto 0;text-align:center;min-height:3.2em;font-size:.92rem;line-height:1.4;color:#d9cfb8}" +
