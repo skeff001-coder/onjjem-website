@@ -1169,7 +1169,8 @@ function ONJJEM_renderLanding(P) {
       let print = await finalize(source, words, true);
       print = P.pngMaxPx ? await ONJJEM_toPng(print, P.pngMaxPx) : await ONJJEM_limitSize(print, 2600);
       const preview = await finalize(source, words, false);
-      const thumb = await ONJJEM_limitSize(preview, 240);
+      // Mugs print a wide wrap (photo on both sides, blurred middle): show the picture itself in the basket, not the squashed wrap.
+      const thumb = await ONJJEM_limitSize(o.wrap ? source : preview, 240);
       await ONJJEM_Basket.add({ sku: o.sku, name: o.name, price: o.price, cartoon, cartoonFree: !!window.ONJJEM_CARTOON_FREE, photo: print, thumb, page: location.pathname });
       onjjemGa("event", "add_to_cart", { currency: ONJJEM_cur(), value: o.price, items: [{ item_id: o.sku, item_name: o.name, price: o.price }] });
       status.textContent = "";
