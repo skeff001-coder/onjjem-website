@@ -982,10 +982,12 @@ function ONJJEM_renderLanding(P) {
     if (!cartoonBtn) {
       cartoonBtn = document.createElement("button");
       cartoonBtn.type = "button";
-      cartoonBtn.className = "btn";
+      cartoonBtn.className = "btn btn-ghost";
       cartoonBtn.id = "cartoonNowBtn";
-      cartoonBtn.style.marginTop = "0.7rem";
-      box.insertAdjacentElement("afterend", cartoonBtn);
+      cartoonBtn.style.marginTop = "0.5rem";
+      // Quiet option at the bottom, under the buy buttons, so people who want their own photo aren't pushed to a cartoon.
+      const anchorBtn = document.getElementById("buyBtn");
+      (anchorBtn || box).insertAdjacentElement("afterend", cartoonBtn);
       cartoonBtn.addEventListener("click", async () => {
         if (earlyOk()) { early = null; await refreshPhoto(); return; }
         const forPhoto = photos[0];
@@ -1010,7 +1012,7 @@ function ONJJEM_renderLanding(P) {
       cartoonBtn.textContent = "↩ Use my original photo instead";
       cartoonBtn.style.background = "transparent"; cartoonBtn.style.color = "var(--gold-light)"; cartoonBtn.style.border = "1px solid var(--gold)";
     } else {
-      cartoonBtn.textContent = "✨ See my FREE cartoon now";
+      cartoonBtn.textContent = "🎨 Or turn my photo into a cartoon";
       cartoonBtn.style.background = ""; cartoonBtn.style.color = ""; cartoonBtn.style.border = "";
     }
   }
