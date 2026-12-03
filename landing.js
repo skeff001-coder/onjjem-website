@@ -1372,6 +1372,12 @@ async function ONJJEM_openBasket() {
   const bfDisc = Math.round(bfSub * 15) / 100;
   const disc = bfDisc ? bfDisc + Math.round(items.filter(i => !bfOk(i.sku) && !/^(US-(GOLF|CANDLE|TOTE)|xmas-sack$|trick-bag|FTEE-|mug-addon$|cosy-bundle$|santa-sack-surprise$|jemzi-surprise-sack$)/.test(String(i.sku || ""))).reduce((a, i) => a + i.price + (i.cartoon ? ONJJEM_cartoonFee(i.sku, i) : 0), 0) * pct) / 100 : Math.round(eligibleSub * pct) / 100;
   const nextPct = ONJJEM_bundlePercent(items.length + 1);
+  // 3 rolls of face wrapping paper (each with its own picture) = £39.99. Those rolls skip the bundle %.
+  const rollDealK = ONJJEM_isUS() ? 0 : Math.floor(items.filter(i => i.sku === "giftwrap-roll2").length / 3);
+  const rollDealDisc = Math.round(rollDealK * 1998) / 100;
+  const rollDealSub = Math.round(rollDealK * 3 * 1999) / 100;
+  const rollEligible = rollDealK ? Math.max(0, eligibleSub - rollDealSub) : eligibleSub;
+  const discAll = rollDealK && !bfDisc ? Math.round(rollEligible * pct) / 100 : disc;
   panel.innerHTML = `
     <div class="cartoon-preview-card basket-card">
       <div class="cartoon-preview-title">Your basket 🧺</div>
@@ -1385,9 +1391,10 @@ async function ONJJEM_openBasket() {
       ${items.length ? `
         <div class="basket-sum"><span>Subtotal</span><span>${money(sub)}</span></div>
         ${bfDisc ? `<div class="basket-sum" style="color:#FFC83D"><span>🖤 Black Friday 15% off${pct ? " + bundle discount" : ""}</span><span>−${money(disc)}</span></div>` : ""}
-        ${pct && !bfDisc ? `<div class="basket-sum" style="color:#7ee2a0"><span>Bundle discount (${pct}%${eligibleSub < sub ? " off eligible gifts" : ""})</span><span>−${money(disc)}</span></div>` : ""}
+        ${rollDealK ? `<div class="basket-sum" style="color:#7ee2a0"><span>🎄 3 rolls for £39.99${rollDealK > 1 ? " ×" + rollDealK : ""}</span><span>−${money(rollDealDisc)}</span></div>` : ""}
+        ${pct && !bfDisc && discAll > 0 ? `<div class="basket-sum" style="color:#7ee2a0"><span>Bundle discount (${pct}%${eligibleSub < sub ? " off eligible gifts" : ""})</span><span>−${money(discAll)}</span></div>` : ""}
         <div class="basket-sum"><span>${ONJJEM_isUS() ? "US shipping" : "UK delivery"}</span><span>FREE</span></div>
-        <div class="basket-sum basket-total"><span>Total</span><span>${money(sub - disc)}</span></div>
+        <div class="basket-sum basket-total"><span>Total</span><span>${money(sub - discAll - rollDealDisc)}</span></div>
         ${nextPct > pct ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700">Add ${items.length === 1 ? "1 more gift to save 10%" : "1 more gift to save 12%"} 🎁</p>` : ""}
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#9fe6b4">🎄 Order by 12 December for Christmas delivery</p>` : ""}
         <button class="cartoon-btn-primary" id="basketCheckout" style="width:100%;margin-top:0.5rem;font-size:1.1rem">Checkout securely →</button>
