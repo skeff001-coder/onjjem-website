@@ -268,7 +268,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
       <button class="cartoon-btn-primary" data-s="${ps}" style="width:100%;margin-top:10px">${pl}</button>
       <button class="cartoon-btn-primary" data-s="royal" style="width:100%;margin-top:10px">👑 Royal portrait</button>
       <p class="cartoon-email-note" style="margin-top:8px">Royal: crowns, velvet robes and a palace, for pets and people!</p>
-      <button class="cartoon-btn-secondary" data-s="x" style="width:100%;margin-top:6px">Cancel</button></div>`;
+      <button class="cartoon-btn-secondary" data-s="x" style="width:100%;margin-top:6px">No cartoon: keep my original photo</button></div>`;
     document.body.appendChild(pick);
     pick.querySelectorAll("button").forEach((b) => b.onclick = () => {
       const v = b.getAttribute("data-s"); pick.remove();
