@@ -1179,7 +1179,7 @@ function ONJJEM_renderLanding(P) {
       if (!ONJJEM_isUS() && /^(H-BLA|canvas|cushion|hanger|art-print|poster|CLASSIC-POST)/.test(String(o.sku || ""))) {
         mugOffer = { photo: await ONJJEM_limitSize(source, 2000), thumb };
       }
-      ONJJEM_showAddedToast(thumb, o.name, mugOffer);
+      ONJJEM_showAddedToast(thumb, o.name, mugOffer, o.sku);
     } catch (err) {
       status.style.color = "#ffb4a8";
       status.textContent = "Sorry, that didn't add (" + (err && err.message ? err.message : "please try again") + ").";
@@ -1321,18 +1321,23 @@ function ONJJEM_updateBasketButton(items) {
   document.body.classList.toggle("has-basket", items.length > 0);
 }
 
-function ONJJEM_showAddedToast(thumb, name, mugOffer) {
+function ONJJEM_showAddedToast(thumb, name, mugOffer, sku) {
   const t = document.createElement("div");
   t.className = "cartoon-preview-overlay";
   ONJJEM_Basket.load().then(items => {
     const n = items.filter(i => i.sku !== "mug-addon").length, next = ONJJEM_bundlePercent(n + 1), now = ONJJEM_bundlePercent(n);
     const nudge = next > now ? `Add ${n === 1 ? "one more gift to save 10%" : "one more gift to save 12%"} on everything 🎁` : `You're saving ${now}% on your whole basket 🎉`;
+    // Face wrapping paper: guide the customer through 3 rolls, each with its own picture, for £39.99.
+    const rolls = items.filter(i => i.sku === "giftwrap-roll2").length, rollsLeft = (3 - (rolls % 3)) % 3;
+    const rollMode = sku === "giftwrap-roll2" && !ONJJEM_isUS();
+    const rollNudge = rollMode ? (rollsLeft ? `Roll ${3 - rollsLeft} of 3 added. Add ${rollsLeft === 1 ? "1 more roll" : "2 more rolls"}, each with a different picture, and all 3 rolls are just £39.99 🎄` : `🎉 3 rolls for £39.99 applied in your basket`) : "";
     t.innerHTML = `
       <div class="cartoon-preview-card" style="text-align:center">
         <img src="${thumb}" alt="" style="max-height:130px;margin:0 auto 0.6rem;border-radius:10px">
         <div class="cartoon-preview-title">Added to your basket 🧺</div>
         <p class="cartoon-email-note">${esc(name)}</p>
-        <p class="cartoon-email-note" style="font-weight:700;color:#F3D078">${nudge}</p>
+        <p class="cartoon-email-note" style="font-weight:700;color:#F3D078">${rollNudge || nudge}</p>
+        ${rollMode && rollsLeft ? `<button class="cartoon-btn-primary" data-a="roll" style="width:100%;margin:0.4rem 0">➕ Add roll ${4 - rollsLeft} with a different picture</button>` : ""}
         ${mugOffer ? `<div style="border:1px solid rgba(243,208,120,.5);border-radius:12px;padding:10px;margin:0.4rem 0 0.6rem">
           <div style="font-weight:800">☕ Add a matching mug with the same picture?</div>
           <div class="cartoon-email-note" style="margin:4px 0 8px">£11.99 (normally £14.99), in the same parcel</div>
@@ -1343,6 +1348,8 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer) {
       </div>`;
     document.body.appendChild(t);
     t.querySelector('[data-a="more"]').onclick = () => { t.remove(); };
+    const rb = t.querySelector('[data-a="roll"]');
+    if (rb) rb.onclick = () => { location.href = "/giftwrap?deal=3"; };
     t.querySelector('[data-a="basket"]').onclick = () => { t.remove(); ONJJEM_openBasket(); };
     const mb = t.querySelector('[data-a="mug"]');
     if (mb) mb.onclick = async () => {
