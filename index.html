@@ -28,7 +28,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261203d">
+<link rel="stylesheet" href="/landing.css?v=20261203e">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .rm-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
@@ -135,6 +135,12 @@
 .qk-grid a{display:block;position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,.35);text-decoration:none;background:#232323}
 .qk-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .qk-grid span{display:block;padding:.55rem .6rem;font-weight:800;color:#F6EBD4;font-size:.98rem}
+.qk-grid a{border:2px solid rgba(212,175,55,.7)}
+.qk-grid span:after{content:"See all gifts ›";display:block;margin-top:.2rem;font-weight:700;font-size:.78rem;color:#FFC83D}
+.xm-big{display:block;text-align:center;text-decoration:none;margin:.6rem 0 .4rem;padding:1rem .9rem;border-radius:18px;border:2px solid #FFC83D;background:linear-gradient(120deg,#8f1d1d,#14532d);box-shadow:0 0 22px rgba(255,200,61,.35)}
+.xm-big-k{display:block;color:#FFC83D;font-weight:800;font-size:.8rem;letter-spacing:.05em}
+.xm-big-t{display:block;color:#fff;font-weight:800;font-size:1.3rem;line-height:1.2;margin:.35rem 0 .6rem}
+.xm-big-b{display:inline-block;background:#FFC83D;color:#2a1a05;font-weight:800;padding:.6rem 1.3rem;border-radius:12px;font-size:1.05rem}
 @media(min-width:800px){.qk-grid{grid-template-columns:repeat(4,1fr)}}
 .home-sec{scroll-margin-top:110px}
 .home-sec-head a.top-link{font-size:.85rem}
@@ -168,8 +174,9 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
   </div></div>
 
   <section class="wrap" id="shop">
-    <h1 class="lx-shop" style="margin-top:0.4rem">What would you like to make?</h1>
-    <p class="qk-sub">Tap a category to see its gifts. Every gift is made with your photo, with free UK delivery.</p>
+    <a class="xm-big" href="/shop-christmas"><span class="xm-big-k">🎄 CHRISTMAS GIFTS · ORDER BY 12 DECEMBER</span><span class="xm-big-t">Face wrapping paper, photo sweatshirts, baubles &amp; more</span><span class="xm-big-b">Shop Christmas →</span></a>
+    <h1 class="lx-shop" style="margin-top:1rem">Choose a category 👇</h1>
+    <p class="qk-sub"><b>Each box opens up to lots more gifts.</b> Tap a box to see everything inside. Every gift is made with your photo, with free UK delivery.</p>
     <div class="qk-grid">
       <a href="/shop-wall-art"><img src="/canvas-hero.webp?v=1" alt="" fetchpriority="high"><span>🖼️ Wall art</span></a>
       <a href="/shop-christmas"><img src="/jemzi-xmas.webp" alt="" loading="lazy"><span>🎄 Christmas</span></a>
@@ -221,7 +228,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261203d"></script>
+<script src="/landing.js?v=20261203e"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();
