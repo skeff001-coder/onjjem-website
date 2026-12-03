@@ -1507,3 +1507,5 @@ if (window.PAGE) {
   });
   document.addEventListener("click", e => { const a = link(e); if (a) jump(a, e); });
 })();
+
+;(function(){var x=document.createElement("script");x.src="/xmas-decor.js?v=2";x.defer=true;document.head.appendChild(x)})();
