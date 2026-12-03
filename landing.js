@@ -840,6 +840,16 @@ function ONJJEM_renderLanding(P) {
     if (anchor) anchor.after(d);
   }
   function showVariants() { showVariantsInner(); renderDetails(); }
+  // Sizes for the chosen colour (a colour entry can list sizes it isn't made in as its 4th item).
+  function fillSizes() {
+    const o = opts[selected];
+    if (!o || !o.sizes) return;
+    const keepS = sizeSel.value;
+    const c = o.colours.find(x => x[0] === colourSel.value) || o.colours[0];
+    const no = (c && c[3]) || [];
+    sizeSel.innerHTML = `<option value="">Choose a size…</option>` + o.sizes.filter(([v]) => !no.includes(v)).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
+    if (keepS && !no.includes(keepS)) sizeSel.value = keepS;
+  }
   function showVariantsInner() {
     const o = opts[selected];
     if (!o.skuPattern) { variantWrap.style.display = "none"; return; }
@@ -851,10 +861,10 @@ function ONJJEM_renderLanding(P) {
       sizeSel.style.display = "";
       if (lbl) lbl.innerHTML = "👕 Choose " + esc(P.variantWord || "the T-shirt") + " size &amp; " + (ONJJEM_isUS() ? "color" : "colour");
     }
-    if (o.sizes) sizeSel.innerHTML = `<option value="">Choose a size…</option>` + o.sizes.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
     const keepC = colourSel.value;
     colourSel.innerHTML = (o.pickColour ? `<option value="">${esc(o.pickColour)}</option>` : "") + o.colours.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
     if (keepC && o.colours.some(x => x[0] === keepC)) colourSel.value = keepC;
+    fillSizes();
     variantWrap.style.display = "block";
     const selEl = app.querySelectorAll(".option")[selected];
     if (selEl) selEl.after(variantWrap);
@@ -886,7 +896,7 @@ function ONJJEM_renderLanding(P) {
     window.ONJJEM_THUMB_BG = c[2];
     if (img) { img.style.background = c[2]; img.style.padding = "12px"; img.style.borderRadius = "12px"; }
   }
-  colourSel.addEventListener("change", applySwatch);
+  colourSel.addEventListener("change", () => { fillSizes(); applySwatch(); });
   let photos = []; // every photo the customer picked (for collage options)
   const isMulti = () => !!opts[selected].multi;
   const emptyBox = () => `<div class="u-icon">📸</div><div class="u-text">${isMulti() ? "Add up to " + opts[selected].multi + " photos" : "Add your photo"}</div><div class="u-hint">${esc(isMulti() ? (opts[selected].multiHint || "Pick 1, 4 or 9 photos for a perfect grid.") : (P.photoHint || "Clear, bright photos print best."))}</div><span class="u-btn">${ONJJEM_pickLabel()}</span>${P.cartoon ? `<div class="u-free">✨ Free cartoon preview before you pay</div>` : ""}<div class="u-private">🔒 Your photo stays private. It's only used to make your gift.</div>`;
