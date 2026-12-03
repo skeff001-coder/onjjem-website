@@ -49,7 +49,7 @@ window.PAGE = {
   options: [
     { sku: "giftwrap-3", giftwrap: [50, 70], name: "3 sheets (50×70cm each)", note: "Enough for 3 to 6 presents", price: 16.99, badge: "MOST POPULAR", default: true },
     { sku: "giftwrap-1", giftwrap: [50, 70], name: "1 sheet (50×70cm)", note: "Perfect for one special present", price: 12.99 },
-    { sku: "giftwrap-roll2", giftwrap: [70, 200], name: "2 metre roll (70cm wide)", note: "Wrap ALL the presents in it", price: 19.99, badge: "BEST VALUE" }
+    { sku: "giftwrap-roll2", giftwrap: [70, 200], name: "2 metre roll (70cm wide)", note: Date.now() < Date.parse("2026-12-13T00:00:00Z") ? "SPECIAL: 3 rolls for £39.99 (6 metres!) until 12 Dec, a different picture on each" : "Buy 3 rolls for £44.99, a different picture on each", price: 19.99, badge: "BEST VALUE" }
   ],
   faq: [
     ["How does it look?", "Your photo is cut into a circle with a white border and repeated all over Christmas red paper, with gold stars in between. You'll see a preview of your actual paper before you pay."],
@@ -60,7 +60,37 @@ window.PAGE = {
   ]
 };
 </script>
-<script src="/landing.js?v=20261202a"></script>
+<script src="/landing.js?v=20261203w"></script>
 <script src="/cartoonify-shared.js?v=20261124a"></script>
+<script>
+// Pop-up: 3-roll super deal, shown once per visit until 12 December.
+(function () {
+  if (Date.now() >= Date.parse("2026-12-13T00:00:00Z")) return;
+  try { if (sessionStorage.getItem("wrapDealSeen")) return; sessionStorage.setItem("wrapDealSeen", "1"); } catch (e) {}
+  setTimeout(function () {
+    var o = document.createElement("div");
+    o.className = "cartoon-preview-overlay";
+    o.innerHTML =
+      '<div class="cartoon-preview-card" style="text-align:center;border:2px solid #d4af37">' +
+        '<div style="font-size:0.85rem;font-weight:800;letter-spacing:0.12em;color:#ffd66b">🎄 SUPER CHRISTMAS DEAL 🎄</div>' +
+        '<div class="cartoon-preview-title" style="font-size:2rem;margin:0.4rem 0">3 rolls for £39.99</div>' +
+        '<p style="font-size:1.15rem;font-weight:800;margin:0 0 0.5rem">That\'s <span style="color:#ffd66b">6 METRES</span> of wrapping paper with YOUR pictures on!</p>' +
+        '<p class="cartoon-email-note">Put a different picture on every roll: the dog, the kids, Nan… Make each roll and add it to your basket. The price drops to £39.99 automatically.</p>' +
+        '<p class="cartoon-email-note" style="font-weight:700;color:#9fe6b4">Normally £59.97 · Ends 12 December · Free UK delivery</p>' +
+        '<button class="cartoon-btn-primary" data-a="go" style="width:100%;margin-top:0.4rem;font-size:1.1rem">Get my 3 rolls →</button>' +
+        '<button class="cartoon-btn-secondary" data-a="no" style="width:100%;margin-top:0.5rem">Maybe later</button>' +
+      '</div>';
+    document.body.appendChild(o);
+    o.querySelector('[data-a="no"]').onclick = function () { o.remove(); };
+    o.querySelector('[data-a="go"]').onclick = function () {
+      o.remove();
+      var roll = document.querySelector('#options .option[data-i="2"]');
+      if (roll) roll.click();
+      var box = document.getElementById("order");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  }, 1500);
+})();
+</script>
 </body>
 </html>

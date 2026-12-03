@@ -1308,6 +1308,19 @@ const ONJJEM_Basket = (() => {
 
 function ONJJEM_bundlePercent(n) { return n >= 3 ? 12 : n === 2 ? 10 : 0; }
 
+// Gift wrap 3-roll deal (UK): 3+ two-metre rolls, each with its own picture.
+// £39.99 until 12 Dec, then £44.99. The backend charges the same.
+function ONJJEM_wrapPromoOn() { return Date.now() < Date.parse("2026-12-13T00:00:00Z"); }
+function ONJJEM_rollDeal(items) {
+  if (ONJJEM_isUS()) return null;
+  const rolls = items.filter(i => i.sku === "giftwrap-roll2");
+  if (rolls.length < 3) return null;
+  const set = ONJJEM_wrapPromoOn() ? 3999 : 4499, per = Math.floor(set / 3);
+  const total = (per * rolls.length + (set - per * 3)) / 100;
+  const normal = rolls.reduce((a, i) => a + i.price, 0);
+  return { count: rolls.length, total, saving: Math.round((normal - total) * 100) / 100 };
+}
+
 function ONJJEM_updateBasketButton(items) {
   let btn = document.getElementById("basketFab");
   if (!btn) {
@@ -1327,12 +1340,14 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer) {
   ONJJEM_Basket.load().then(items => {
     const n = items.filter(i => i.sku !== "mug-addon").length, next = ONJJEM_bundlePercent(n + 1), now = ONJJEM_bundlePercent(n);
     const nudge = next > now ? `Add ${n === 1 ? "one more gift to save 10%" : "one more gift to save 12%"} on everything 🎁` : `You're saving ${now}% on your whole basket 🎉`;
+    const rollsN = items.filter(i => i.sku === "giftwrap-roll2").length, rollsLeft = 3 - rollsN;
+    const rollNudge = !ONJJEM_isUS() && rollsN > 0 && rollsLeft > 0 ? `Add ${rollsLeft} more roll${rollsLeft > 1 ? "s" : ""} (a different picture on each!) and get 3 rolls for ${ONJJEM_wrapPromoOn() ? "£39.99" : "£44.99"} 🎁` : rollsN >= 3 && !ONJJEM_isUS() ? "Your 3-roll deal is on 🎉 6 metres of your wrapping paper!" : "";
     t.innerHTML = `
       <div class="cartoon-preview-card" style="text-align:center">
         <img src="${thumb}" alt="" style="max-height:130px;margin:0 auto 0.6rem;border-radius:10px">
         <div class="cartoon-preview-title">Added to your basket 🧺</div>
         <p class="cartoon-email-note">${esc(name)}</p>
-        <p class="cartoon-email-note" style="font-weight:700;color:#F3D078">${nudge}</p>
+        <p class="cartoon-email-note" style="font-weight:700;color:#F3D078">${rollNudge || nudge}</p>
         ${mugOffer ? `<div style="border:1px solid rgba(243,208,120,.5);border-radius:12px;padding:10px;margin:0.4rem 0 0.6rem">
           <div style="font-weight:800">☕ Add a matching mug with the same picture?</div>
           <div class="cartoon-email-note" style="margin:4px 0 8px">£11.99 (normally £14.99), in the same parcel</div>
@@ -1358,13 +1373,14 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer) {
 
 async function ONJJEM_openBasket() {
   const items = await ONJJEM_Basket.load();
+  const deal = ONJJEM_rollDeal(items), dealSave = deal ? deal.saving : 0;
   const old = document.getElementById("basketPanel"); if (old) old.remove();
   const panel = document.createElement("div");
   panel.id = "basketPanel"; panel.className = "cartoon-preview-overlay";
   const sub = items.reduce((a, i) => a + i.price + (i.cartoon ? ONJJEM_cartoonFee(i.sku, i) : 0), 0);
   const pct = ONJJEM_bundlePercent(items.filter(i => i.sku !== "mug-addon").length);
   // Low-margin gifts (golf balls) count towards the deal but aren't discounted themselves.
-  const eligibleSub = items.filter(i => !/^(US-(GOLF|CANDLE|TOTE)|xmas-sack$|trick-bag|FTEE-|mug-addon$|cosy-bundle$|santa-sack-surprise$|jemzi-surprise-sack$)/.test(String(i.sku || ""))).reduce((a, i) => a + i.price + (i.cartoon ? ONJJEM_cartoonFee(i.sku, i) : 0), 0);
+  const eligibleSub = items.filter(i => !(deal && i.sku === "giftwrap-roll2")).filter(i => !/^(US-(GOLF|CANDLE|TOTE)|xmas-sack$|trick-bag|FTEE-|mug-addon$|cosy-bundle$|santa-sack-surprise$|jemzi-surprise-sack$)/.test(String(i.sku || ""))).reduce((a, i) => a + i.price + (i.cartoon ? ONJJEM_cartoonFee(i.sku, i) : 0), 0);
   // Black Friday (UK, until 30 Nov): 15% off canvases, mugs, prints, posters, cushions; the bundle % still applies to the other gifts.
   const BF_ON = !ONJJEM_isUS() && Date.now() < Date.parse("2026-12-01T00:00:00Z");
   const bfOk = sku => /^(canvas-|mug-11oz$|mug-15oz$|magic-mug$|art-print-|poster-|cushion-|CLASSIC-POST)/.test(String(sku || ""));
@@ -1385,9 +1401,10 @@ async function ONJJEM_openBasket() {
       ${items.length ? `
         <div class="basket-sum"><span>Subtotal</span><span>${money(sub)}</span></div>
         ${bfDisc ? `<div class="basket-sum" style="color:#FFC83D"><span>🖤 Black Friday 15% off${pct ? " + bundle discount" : ""}</span><span>−${money(disc)}</span></div>` : ""}
-        ${pct && !bfDisc ? `<div class="basket-sum" style="color:#7ee2a0"><span>Bundle discount (${pct}%${eligibleSub < sub ? " off eligible gifts" : ""})</span><span>−${money(disc)}</span></div>` : ""}
+        ${deal ? `<div class="basket-sum" style="color:#ffd66b"><span>🎁 3-roll deal (${deal.count} rolls for ${money(deal.total)})</span><span>−${money(dealSave)}</span></div>` : ""}
+        ${pct && !bfDisc && disc > 0 ? `<div class="basket-sum" style="color:#7ee2a0"><span>Bundle discount (${pct}%${eligibleSub < sub ? " off eligible gifts" : ""})</span><span>−${money(disc)}</span></div>` : ""}
         <div class="basket-sum"><span>${ONJJEM_isUS() ? "US shipping" : "UK delivery"}</span><span>FREE</span></div>
-        <div class="basket-sum basket-total"><span>Total</span><span>${money(sub - disc)}</span></div>
+        <div class="basket-sum basket-total"><span>Total</span><span>${money(sub - disc - dealSave)}</span></div>
         ${nextPct > pct ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700">Add ${items.length === 1 ? "1 more gift to save 10%" : "1 more gift to save 12%"} 🎁</p>` : ""}
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#9fe6b4">🎄 Order by 12 December for Christmas delivery</p>` : ""}
         <button class="cartoon-btn-primary" id="basketCheckout" style="width:100%;margin-top:0.5rem;font-size:1.1rem">Checkout securely →</button>
