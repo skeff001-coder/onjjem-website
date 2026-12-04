@@ -281,7 +281,7 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-home">🏡 Home &amp; Kitchen</a><a href="/shop-clothing">👕 Clothing &amp; kids</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-deals">🏷️ Deals</a><a href="/cards">🎂 Cards</a><a href="/shop-gift-cards">🎁 Gift cards</a>
+    <a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-clothing">👕 Clothing &amp; kids</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-deals">🏷️ Deals</a><a href="/cards">🎂 Cards</a><a href="/shop-gift-cards">🎁 Gift cards</a>
   </nav>`;
 }
 
