@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="/jemzi-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon-jemzi.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jemz Platinum Gift Cards | ONJJEM</title>
+<title>Gift Cards | ONJJEM</title>
 <meta name="description" content="ONJJEM gift cards. Let them choose their perfect personalised photo gift. From £5 to £100.">
 <link rel="canonical" href="https://onjjem.com/gift-cards" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L30Q5L3MW"></script>
@@ -20,18 +20,20 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
+<link rel="stylesheet" href="/landing.css?v=20261204n">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#2a2a2a; color:#fff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-  .header { background:#3a3a3a; padding:1.2rem 1.5rem; border-bottom:2px solid #d4af37; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
-  .logo { font-size:1.5rem; font-weight:700; color:#d4af37; text-decoration:none; letter-spacing:2px; }
-  .nav { display:flex; gap:1.5rem; }
-  .nav a { color:#fff; text-decoration:none; font-weight:500; font-size:0.9rem; }
-  .nav a:hover { color:#d4af37; }
+  .gc-wrap{max-width:1100px;margin:0 auto}
+  .gc-hero{display:grid;gap:1rem;align-items:center;max-width:900px;margin:1.2rem auto 0;padding:0 1.2rem}
+  @media(min-width:720px){.gc-hero{grid-template-columns:1fr 1fr}}
+  .gc-hero img{width:100%;border-radius:18px;display:block}
+  .gc-hero h1{color:#FFC83D;font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin-bottom:.5rem}
+  .gc-hero p{color:#F6EBD4;line-height:1.5;margin-bottom:.5rem}
+  .card{border:2px solid #d4af37}
+
   .page-header { text-align:center; padding:2.5rem 1.5rem 1.5rem; }
   .page-header h1 { color:#d4af37; font-size:2rem; margin-bottom:0.5rem; }
   .page-header p { color:#ccc; max-width:600px; margin:0 auto; }
-  .products { max-width:1100px; margin:0 auto; padding:1rem 1.5rem 3rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+  .products { max-width:1100px; margin:0 auto; padding:1rem 1.2rem 2rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
   .card { background:#fff; border-radius:10px; overflow:hidden; }
   .card-body { padding:1.2rem; }
   .card h3 { color:#1a1a1a; font-size:1.1rem; margin-bottom:0.3rem; }
@@ -46,21 +48,19 @@
 </head>
 <body>
 
-<header class="header">
-  <a href="/" class="logo">ONJJEM</a>
-  <nav class="nav">
-    <a href="/">Home</a>
-    <a href="/#help">Help</a>
-  </nav>
-</header>
+<div id="hdr"></div>
 
-<div class="page-header">
-  <h1>💳 Jemz Platinum</h1>
-  <p style="text-align:center;margin:-0.4rem 0 0.8rem;color:#F6EBD4">The ONJJEM gift card. <b>Send a gift now</b>: it's emailed instantly 💛</p>
-  <img src="/products/gift-card-onjjem.jpg" alt="ONJJEM gift cards" style="display:block;width:100%;max-width:720px;margin:1rem auto 0.4rem;border-radius:14px">
-  <p style="text-align:center;font-size:0.9rem;opacity:0.8;margin:0 0 0.6rem">Perfect for Christmas, birthdays, anniversaries, thank-yous and new babies: any occasion, 365 days a year. Sent instantly by email as a unique code, so it's never too late to give one.</p>
-  <p>Let them choose their perfect personalised photo gift. Available as digital or physical card delivery.</p>
-</div>
+<main class="gc-wrap">
+<section class="gc-hero">
+  <img src="/products/gift-card-onjjem.jpg" alt="ONJJEM gift cards">
+  <div>
+    <h1>🎁 Gift Cards</h1>
+    <p><b>Birthdays, thank-yous, anniversaries, new babies and Christmas: any occasion, 365 days a year.</b></p>
+    <p>They choose their own personalised photo gift from the whole ONJJEM shop. Free UK delivery on everything.</p>
+    <p style="opacity:.85">Emailed instantly with a unique code, so it's never too late to give one.</p>
+  </div>
+</section>
+
 
 <div id="gcPersonal" style="max-width:640px;margin:0 auto 20px;padding:18px;border:1px solid #C9960C;border-radius:16px;background:#1C1A14;color:#F6EBD4;font-family:system-ui,sans-serif">
   <h2 style="margin:0 0 4px;font-family:'Playfair Display',Georgia,serif;color:#F0C040;font-size:1.35rem;text-align:center">Make it a beautiful gift</h2>
@@ -78,8 +78,10 @@
   <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">We'll email it to them the moment you pay, and send you a copy. Leave blank to have it sent to you, to forward or print.</p>
 </div>
 
+<div class="products" id="products"></div>
+
 <div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid #5a4d2e;border-radius:14px;background:#1C1A14;color:#F6EBD4;font-family:system-ui,sans-serif">
-  <p style="margin:0 0 6px;font-weight:700">💳 Paying with a Jemz Platinum gift card? <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
+  <p style="margin:0 0 6px;font-weight:700">💳 Got a gift card code? Enter it here to pay <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
   <div style="display:flex;gap:8px">
     <input id="gnCode" maxlength="40" autocapitalize="characters" placeholder="Gift card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px;text-transform:uppercase">
     <button type="button" id="gnApply" style="flex:none;padding:0 18px;border:0;border-radius:10px;background:#C9960C;color:#1a1205;font-weight:800;font-size:16px;cursor:pointer">Apply</button>
@@ -88,16 +90,14 @@
   <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">Gift card codes can be used here. Discount codes can't be used on gift cards.</p>
 </div>
 
-<div class="products" id="products"></div>
 
-<footer>
-  <a href="/delivery.html">Delivery Info</a>
-  <a href="/terms.html">Terms</a>
-  <a href="/privacy.html">Privacy</a>
-</footer>
+</main>
+<div id="ftr"></div>
+<script src="/landing.js?v=20261204n"></script>
+<script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
 
 <script>
-const API_BASE = "https://onjjem-production-5ef8.up.railway.app";
+// API_BASE comes from landing.js
 
 const ITEMS = [
   {
