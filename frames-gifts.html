@@ -4,8 +4,8 @@
 <link rel="icon" type="image/png" href="/jemzi-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon-jemzi.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frames & Gifts | ONJJEM</title>
-<meta name="description" content="Photo tattoos, iron-on patches and fun extras. Free UK shipping.">
+<title>Temporary Photo Tattoos & Iron-On Patches | ONJJEM</title>
+<meta name="description" content="Temporary photo tattoos and iron-on photo patches made from your picture. Fun stocking fillers with free UK delivery.">
 <link rel="canonical" href="https://onjjem.com/frames-gifts" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L30Q5L3MW"></script>
 <script>
@@ -49,32 +49,24 @@
 </style>
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
 <link rel="stylesheet" href="/basket.css">
+<link rel="stylesheet" href="/landing.css?v=20261205e">
 </head>
 <body>
 
-<header class="header">
-  <a href="/" class="logo">ONJJEM</a>
-  <nav class="nav">
-    <a href="/">Home</a>
-    <a href="/#help">Help</a>
-    <a href="/gift-cards.html">Gift Cards</a>
-  </nav>
-</header>
+<div id="hdr"></div>
 
 <div class="page-header">
-  <h1>Frames & Gifts</h1>
-  <p>Photo tattoos, iron-on patches and fun extras. Looking for frames? <a href="/photo-tiles" style="color:#d4af37">See our framed photo tiles →</a></p>
+  <h1>😎 Temporary Photo Tattoos &amp; Patches</h1>
+  <p>Put a face on it! Fun stocking fillers made from your photo. Free UK delivery · order by 12 December for Christmas.</p>
+  <p style="margin-top:.5rem">Looking for frames? <a href="/photo-tiles" style="color:#d4af37">See our framed photo tiles →</a></p>
 </div>
 
 <div class="products" id="products"></div>
 
-<footer>
-  <a href="/delivery.html">Delivery Info</a>
-  <a href="/terms.html">Terms</a>
-  <a href="/privacy.html">Privacy</a>
-</footer>
+<div id="ftr"></div>
 
-<script src="/landing.js?v=20261205d"></script>
+<script src="/landing.js?v=20261205e"></script>
+<script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
 <script>
 // API_BASE comes from /landing.js
 
@@ -142,6 +134,7 @@ document.querySelectorAll('input[type="file"]').forEach(input => {
       const checkoutBtn = document.querySelector(`button[data-item="${i}"][data-type="checkout"]`);
       uploadBtn.style.display = "none";
       checkoutBtn.style.display = "block";
+      try { if (window.ApplePaySession && ApplePaySession.canMakePayments() && !checkoutBtn.dataset.ap) { checkoutBtn.dataset.ap = "1"; checkoutBtn.textContent = ""; checkoutBtn.setAttribute("aria-label", "Buy with Apple Pay"); checkoutBtn.style.cssText = "-webkit-appearance:-apple-pay-button;appearance:-apple-pay-button;-apple-pay-button-type:buy;-apple-pay-button-style:black;display:block;width:100%;height:52px;border:0;border-radius:12px;cursor:pointer"; } } catch (e) {}
       status.textContent = "✅ Photo added" + (cartoonOptions ? " — with Cartoon!" : "");
       status.style.color = "#2e7d32";
     });
