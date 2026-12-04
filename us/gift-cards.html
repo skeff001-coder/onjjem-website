@@ -20,7 +20,7 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261205a">
+<link rel="stylesheet" href="/landing.css?v=20261205b">
 <style>
   .gc-wrap{max-width:1100px;margin:0 auto}
   .gc-hero{display:grid;gap:1rem;align-items:center;max-width:900px;margin:1.2rem auto 0;padding:0 1.2rem}
@@ -72,7 +72,7 @@
 </main>
 <div id="ftr"></div>
 <script>window.ONJJEM_REGION = "us";</script>
-<script src="/landing.js?v=20261205a"></script>
+<script src="/landing.js?v=20261205b"></script>
 <script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
 
 <script>
@@ -120,6 +120,9 @@ document.querySelectorAll(".buy-btn").forEach(function (btn) {
     }
   });
 });
+</script>
+<script>
+(function(){try{if(window.ApplePaySession&&ApplePaySession.canMakePayments()){var b=document.getElementById("gcBuy");if(!b)return;b.textContent="";b.setAttribute("aria-label","Buy with Apple Pay");b.style.cssText="-webkit-appearance:-apple-pay-button;appearance:-apple-pay-button;-apple-pay-button-type:buy;-apple-pay-button-style:black;display:block;width:100%;height:52px;border:0;border-radius:12px;cursor:pointer";var n=document.createElement("p");n.style.cssText="margin:.4rem 0 0;text-align:center;font-size:.85rem;color:#666";n.textContent="⚡ Pay in one tap, code emailed straight away";b.after(n);}}catch(e){}})();
 </script>
 </body>
 </html>
