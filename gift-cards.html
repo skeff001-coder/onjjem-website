@@ -20,7 +20,7 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261204n">
+<link rel="stylesheet" href="/landing.css?v=20261204o">
 <style>
   .gc-wrap{max-width:1100px;margin:0 auto}
   .gc-hero{display:grid;gap:1rem;align-items:center;max-width:900px;margin:1.2rem auto 0;padding:0 1.2rem}
@@ -93,7 +93,7 @@
 
 </main>
 <div id="ftr"></div>
-<script src="/landing.js?v=20261204n"></script>
+<script src="/landing.js?v=20261204o"></script>
 <script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
 
 <script>
@@ -131,7 +131,7 @@ const ITEMS = [
     variants: [{ sku: "giftcard-75", label: "£75 Gift Card" }]
   },
   {
-    name: "£100 Gift Card (+ £20 bonus until 30 Nov)",
+    name: "£100 Gift Card",
     desc: "The ultimate treat: blankets, wall art and gifts for the whole family. Delivered straight to your inbox as a unique code.",
     variants: [{ sku: "giftcard-100", label: "£100 Gift Card" }]
   }
@@ -187,24 +187,27 @@ function giftNote() {
 const grid = document.getElementById("products");
 window.__items = {};
 
-ITEMS.forEach((item, i) => {
-  window.__items[i] = item;
+ITEMS.forEach((item, i) => { window.__items[i] = item; });
+const money0 = (it) => { const m = it.variants[0].label.match(/£(\d+)/); return m ? m[1] : "?"; };
+(function () {
   const card = document.createElement("div");
   card.className = "card";
-  const priceMatch = item.variants[0].label.match(/£(\d+)/);
-  const price = priceMatch ? priceMatch[1] : "?";
+  card.style.cssText = "max-width:520px;margin:0 auto";
   card.innerHTML = `
-    <img src="/products/Card.png" alt="${item.name}" style="width:100%; height:180px; object-fit:cover; border-radius:6px 6px 0 0;">
+    <img src="/products/gift-card-onjjem-sq.webp" alt="ONJJEM gift card" style="width:100%;height:220px;object-fit:cover;border-radius:6px 6px 0 0;">
     <div class="card-body">
-      <h3>${item.name}</h3>
-      <p class="price">£${price}</p>
-      <p class="desc">${item.desc}</p>
-      <button class="buy-btn" data-item="${i}">Buy Now →</button>
-      <p class="status" data-status="${i}"></p>
-    </div>
-  `;
+      <label for="gcSel" style="display:block;color:#1a1a1a;font-weight:800;margin-bottom:.4rem">Choose an amount</label>
+      <select id="gcSel" style="width:100%;padding:.85rem;border:2px solid #d4af37;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">${ITEMS.map((it, i) => `<option value="${i}"${i === 3 ? " selected" : ""}>£${money0(it)} Gift Card</option>`).join("")}</select>
+      <p class="price" id="gcPrice"></p>
+      <p class="desc" id="gcDesc"></p>
+      <button class="buy-btn" id="gcBuy" data-item="3">Buy Now →</button>
+      <p class="status" id="gcStatus" data-status="3"></p>
+    </div>`;
   grid.appendChild(card);
-});
+  const sel = card.querySelector("#gcSel"), pr = card.querySelector("#gcPrice"), ds = card.querySelector("#gcDesc"), bt = card.querySelector("#gcBuy"), st = card.querySelector("#gcStatus");
+  const show = () => { const i = sel.value; pr.textContent = "£" + money0(ITEMS[i]); ds.textContent = ITEMS[i].desc; bt.dataset.item = i; st.dataset.status = i; st.textContent = ""; };
+  sel.addEventListener("change", show); show();
+})();
 
 // Coming back from the payment page (Back button) restores the page as it was,
 // with the button still greyed out. Switch them all back on.
