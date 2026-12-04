@@ -38,7 +38,7 @@
 })();
 
 (function(){
-  if(location.pathname.indexOf('/us')!==0||window.__snow)return;window.__snow=1;
+  if(window.__snow)return;window.__snow=1;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:39';document.body.appendChild(c);
   var x=c.getContext('2d'),W,H,f=[],n=45;

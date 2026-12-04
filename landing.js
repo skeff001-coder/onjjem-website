@@ -1562,7 +1562,7 @@ if (window.PAGE) {
   document.addEventListener("click", e => { const a = link(e); if (a) jump(a, e); });
 })();
 
-;(function(){var x=document.createElement("script");x.src="/xmas-decor.js?v=3";x.defer=true;document.head.appendChild(x)})();
+;(function(){var x=document.createElement("script");x.src="/xmas-decor.js?v=4";x.defer=true;document.head.appendChild(x)})();
 
 (function(){function mark(){try{var p=location.pathname.replace(/\/$/,"").replace(/\.html$/,"");document.querySelectorAll(".cat-bar a").forEach(function(a){var h=a.getAttribute("href").replace(/\/$/,"");if(h===p||(h==="/christmas"&&0)){a.classList.add("on");a.setAttribute("aria-current","page")}})}catch(e){}}
 if(document.readyState!=="loading")mark();else document.addEventListener("DOMContentLoaded",mark);setTimeout(mark,400);})();
