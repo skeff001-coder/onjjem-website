@@ -87,12 +87,24 @@ if (ONJJEM_xmasFree()) window.ONJJEM_CARTOON_FREE = true;
 // The cartoon is free in the US shop and on Christmas sweatshirts.
 function ONJJEM_cartoonFee(sku, item) { if (ONJJEM_xmasFree()) return 0; return ONJJEM_isUS() || String(sku || "").startsWith("XSWEAT-") || (item && item.cartoonFree) || (!item && window.ONJJEM_CARTOON_FREE) ? 0 : 1.99; }
 
+
+// Last order dates for UK Christmas delivery, per product (Prodigi published dates, 4 Dec 2026). Default 12 Dec.
+const ONJJEM_UK_CUTOFFS = [
+  [/^giftwrap-/, "2026-12-15", "15 December"],
+  [/^(magic-mug|mug-11oz|mug-15oz|baby-reveal-mug|wud-magic-mug)$/, "2026-12-14", "14 December"],
+];
+function ONJJEM_cutoffFor(sku) {
+  for (const [re, iso, label] of ONJJEM_UK_CUTOFFS) if (re.test(String(sku || ""))) return { end: Date.parse(iso + "T23:59:59Z"), label };
+  return { end: Date.parse("2026-12-12T23:59:59Z"), label: "12 December" };
+}
+
 function ONJJEM_offerBarHtml() {
   const t = Date.now(), us = ONJJEM_isUS();
   if (t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z")) {
     const last = Date.parse(us ? "2026-12-10T23:59:59-05:00" : "2026-12-12T23:59:59Z");
     const free = us ? "Cartoon always FREE" : "FREE Christmas cartoon on every gift";
     const msg = t <= last ? `🎄 ${free} · Order by ${us ? "December 10" : "12 December"} for Christmas delivery`
+      : (!us && t <= Date.parse("2026-12-15T23:59:59Z")) ? `🎄 Still time for Christmas: mugs by 14 December · wrapping paper by 15 December · or <a href="/gift-cards" style="color:inherit;text-decoration:underline">send a gift card instantly</a>`
       : `🎄 Too late for delivery? <a href="${us ? "/us/gift-cards" : "/gift-cards"}" style="color:inherit;text-decoration:underline">Send a gift card instantly</a>`;
     return `<div class="offer-bar">${msg}</div>`;
   }
@@ -1408,7 +1420,7 @@ async function ONJJEM_openBasket() {
         <div class="basket-sum"><span>${ONJJEM_isUS() ? "US shipping" : "UK delivery"}</span><span>FREE</span></div>
         <div class="basket-sum basket-total"><span>Total</span><span>${money(sub - discAll - rollDealDisc)}</span></div>
         ${nextPct > pct ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700">Add ${items.length === 1 ? "1 more gift to save 10%" : "1 more gift to save 12%"} 🎁</p>` : ""}
-        ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#9fe6b4">🎄 Order by 12 December for Christmas delivery</p>` : ""}
+        ${!ONJJEM_isUS() && items.length ? (() => { const cs = items.map(i => ONJJEM_cutoffFor(i.sku)).sort((x, y) => x.end - y.end)[0]; return Date.now() < cs.end ? `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#9fe6b4">🎄 Order by ${cs.label} for Christmas delivery</p>` : `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#ffb4a8">⚠️ Past the Christmas delivery date for something in your basket. It will arrive after Christmas.</p>`; })() : ""}
         <button class="cartoon-btn-primary" id="basketCheckout" style="width:100%;margin-top:0.5rem;font-size:1.1rem">Checkout securely →</button>
         ${ONJJEM_remindHtml("remindBasket")}
         <div id="basketStatus" class="cartoon-email-note" style="min-height:1.2em;margin-top:0.4rem"></div>
