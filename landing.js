@@ -760,6 +760,7 @@ function ONJJEM_renderLanding(P) {
       <div class="order-box">
         <h2>${esc(P.orderTitle || "Make yours")}</h2>
 
+        ${P.familyGuide || ""}
         <span class="order-label">1. Choose ${esc(P.optionWord || "your option")}</span>
         <div class="options" id="options">
           ${opts.map((o, i) => `
@@ -858,7 +859,7 @@ function ONJJEM_renderLanding(P) {
     const us = t => ONJJEM_isUS() ? String(t).replace(/colour/g, "color").replace(/Colour/g, "Color") : t;
     d.innerHTML = `<summary class="opt-details-title">About this item <span class="opt-more">tap to read</span></summary><ul>${facts.map(x => `<li>${esc(us(x))}</li>`).join("")}</ul>`;
     d.style.display = "block";
-    const anchor = variantWrap.style.display === "block" ? variantWrap : app.querySelectorAll(".option")[selected];
+    const anchor = variantWrap.style.display === "block" ? variantWrap : (P.familyGuide ? [...app.querySelectorAll(".option")].pop() : app.querySelectorAll(".option")[selected]);
     if (anchor) anchor.after(d);
   }
   function showVariants() { showVariantsInner(); renderDetails(); }
@@ -881,14 +882,15 @@ function ONJJEM_renderLanding(P) {
       if (lbl) lbl.textContent = P.colourLabel || ("🎨 Choose " + (P.variantWord || "the") + (ONJJEM_isUS() ? " color" : " colour"));
     } else {
       sizeSel.style.display = "";
-      if (lbl) lbl.innerHTML = "👕 Choose " + esc(P.variantWord || "the T-shirt") + " size &amp; " + (ONJJEM_isUS() ? "color" : "colour");
+      if (lbl) lbl.innerHTML = "👕 Choose " + (P.familyGuide ? "the " + (/KD/.test(o.sku) ? "KIDS'" : "ADULT") + " " : "") + esc(P.variantWord || "the T-shirt").replace(/^the /, P.familyGuide ? "" : "the ") + " size &amp; " + (ONJJEM_isUS() ? "color" : "colour");
     }
     const keepC = colourSel.value;
     colourSel.innerHTML = (o.pickColour ? `<option value="">${esc(o.pickColour)}</option>` : "") + o.colours.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
     if (keepC && o.colours.some(x => x[0] === keepC)) colourSel.value = keepC;
     fillSizes();
     variantWrap.style.display = "block";
-    const selEl = app.querySelectorAll(".option")[selected];
+    const allEls = app.querySelectorAll(".option");
+    const selEl = P.familyGuide ? allEls[allEls.length - 1] : allEls[selected];
     if (selEl) selEl.after(variantWrap);
   }
   // The option as it will be ordered, with the chosen size and colour.
