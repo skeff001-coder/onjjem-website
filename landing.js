@@ -809,7 +809,6 @@ function ONJJEM_renderLanding(P) {
         <button class="btn" id="basketBtn">🧺 Add to basket</button>
         <button class="btn btn-ghost" id="buyBtn" style="margin-top:0.5rem">Buy just this one now →</button>
         ${ONJJEM_remindHtml("remindBuy")}
-        <p class="order-note" style="margin-top:0.5rem">🎁 Bundle &amp; save: <strong>10% off 2 gifts</strong>, <strong>12% off 3 or more</strong>, applied automatically in your basket.</p>
         <div class="order-status" id="status"></div>
         ${ONJJEM_PROMO.active ? `<p class="order-note">Code <strong>${esc(ONJJEM_PROMO.code)}</strong> goes in at checkout</p>` : ""}
       </div>
@@ -1342,7 +1341,7 @@ const ONJJEM_Basket = (() => {
   };
 })();
 
-function ONJJEM_bundlePercent(n) { return n >= 3 ? 12 : n === 2 ? 10 : 0; }
+function ONJJEM_bundlePercent(n) { return 0; } // multi-buy discount switched off
 
 function ONJJEM_updateBasketButton(items) {
   let btn = document.getElementById("basketFab");
@@ -1372,7 +1371,7 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer, sku) {
         <img src="${thumb}" alt="" style="max-height:130px;margin:0 auto 0.6rem;border-radius:10px">
         <div class="cartoon-preview-title">Added to your basket 🧺</div>
         <p class="cartoon-email-note">${esc(name)}</p>
-        <p class="cartoon-email-note" style="font-weight:700;color:#F3D078">${rollNudge || nudge}</p>
+        ${(rollNudge || (next > now || now > 0)) ? `<p class="cartoon-email-note" style="font-weight:700;color:#F3D078">${rollNudge || nudge}</p>` : ""}
         ${rollMode && rollsLeft ? `<button class="cartoon-btn-primary" data-a="roll" style="width:100%;margin:0.4rem 0">➕ Add roll ${4 - rollsLeft} with a different picture</button>` : ""}
         ${mugOffer ? `<div style="border:1px solid rgba(243,208,120,.5);border-radius:12px;padding:10px;margin:0.4rem 0 0.6rem">
           <div style="font-weight:800">☕ Add a matching mug with the same picture?</div>
