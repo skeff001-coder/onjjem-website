@@ -372,3 +372,8 @@ a { color: var(--gold); }
 .l-header .l-logo{filter:drop-shadow(0 2px 0 rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(212,175,55,.35))}
 @media (max-width:420px){.l-header .l-logo{font-size:2.7rem;letter-spacing:7px;margin-right:-7px}.l-header .l-jemzi{width:48px;height:48px}}
 @media (max-width:350px){.l-header .l-logo{font-size:2.3rem;letter-spacing:5px}}
+
+/* Category bar: two tidy rows, nothing cut off */
+.cat-bar{display:grid!important;grid-template-columns:repeat(4,1fr);gap:.45rem;overflow:visible!important;position:static!important;padding:.6rem .6rem}
+.cat-bar a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal!important;line-height:1.15;font-size:.84rem!important;padding:.55rem .35rem!important;border-radius:14px!important;min-height:3.1rem}
+@media (min-width:700px){.cat-bar a{font-size:1.05rem!important;padding:.7rem .8rem!important}}
