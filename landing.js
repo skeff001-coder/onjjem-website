@@ -269,7 +269,7 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/us/shop-christmas">🎄 Christmas specials</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🛋️ Blankets &amp; home</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a><a href="/us/cards">💌 Cards</a>
+    <a href="/us/shop-christmas">🎄 Christmas specials</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a><a href="/us/cards">💌 Cards</a>
   </nav>`;
   return `
   <header class="l-header">
