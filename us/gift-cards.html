@@ -62,9 +62,6 @@
   <p>Let them choose their own personalized photo gift: mugs, blankets, tapestries, prints and more, made in the USA with free shipping.</p>
 </div>
 
-<div id="gcBonus" style="display:none;max-width:640px;margin:0 auto 18px;padding:14px 16px;border-radius:14px;color:#fff;text-align:center;font:700 16px/1.45 system-ui,sans-serif"></div>
-<script>(function(){var t=Date.now(),el=document.getElementById("gcBonus");
-if(t<Date.parse("2026-12-01T00:00:00Z")){el.innerHTML='🖤 Black Friday: buy a $100 gift card, get an extra <b>$20</b> bonus code free!<br><span style="font-weight:400;font-size:13px">$100 cards only. Ends Mon 30 Nov. The bonus code arrives in the same email.</span>';el.style.background="#111";el.style.border="2px solid #FFC83D";el.style.display="block";}})();</script>
 <div class="products" id="products"></div>
 
 <div style="max-width:700px;margin:0 auto 2.5rem;padding:0 1.5rem;color:#ccc;font-size:0.9rem;line-height:1.7">
@@ -85,7 +82,7 @@ const ITEMS = [
   { sku: "us-giftcard-25", amount: 25, desc: "Covers a photo mug or a mouse mat. Emailed instantly as a unique code." },
   { sku: "us-giftcard-50", amount: 50, desc: "Our most popular: a fleece blanket or a wall tapestry." },
   { sku: "us-giftcard-75", amount: 75, desc: "Enough for a big tapestry or a cozy photo throw. Emailed instantly." },
-  { sku: "us-giftcard-100", amount: 100, desc: "The ultimate treat for a family photo lover. Black Friday: get an extra $20 bonus code free, until Nov 30! Emailed instantly." }
+  { sku: "us-giftcard-100", amount: 100, desc: "The ultimate treat for a family photo lover. Emailed instantly." }
 ];
 const grid = document.getElementById("products");
 ITEMS.forEach(function (item, i) {

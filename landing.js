@@ -89,11 +89,6 @@ function ONJJEM_cartoonFee(sku, item) { if (ONJJEM_xmasFree()) return 0; return 
 
 function ONJJEM_offerBarHtml() {
   const t = Date.now(), us = ONJJEM_isUS();
-  if (!us && t < Date.parse("2026-12-01T00:00:00Z")) {
-    if (/^\/(index\.html)?$/.test(location.pathname)) return "";
-    const xm = t >= Date.parse("2026-11-01T00:00:00Z") ? " · 🎄 FREE Christmas cartoon" : "";
-    return `<div class="offer-bar">🚚 FREE UK delivery on everything · 🖤 Black Friday: 15% off canvases, mugs, prints &amp; cushions · 🛋️ HALF PRICE 12″ cushion with any blanket or wall art · 🎁 FREE £5 gift card with every order + a Christmas letter from Jemzi on orders £20+ · Ends 30 Nov${xm}</div>`;
-  }
   if (t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z")) {
     const last = Date.parse(us ? "2026-12-10T23:59:59-05:00" : "2026-12-12T23:59:59Z");
     const free = us ? "Cartoon always FREE" : "FREE Christmas cartoon on every gift";
@@ -1383,8 +1378,7 @@ async function ONJJEM_openBasket() {
   const pct = ONJJEM_bundlePercent(items.filter(i => i.sku !== "mug-addon").length);
   // Low-margin gifts (golf balls) count towards the deal but aren't discounted themselves.
   const eligibleSub = items.filter(i => !/^(US-(GOLF|CANDLE|TOTE)|xmas-sack$|trick-bag|FTEE-|mug-addon$|cosy-bundle$|santa-sack-surprise$|jemzi-surprise-sack$)/.test(String(i.sku || ""))).reduce((a, i) => a + i.price + (i.cartoon ? ONJJEM_cartoonFee(i.sku, i) : 0), 0);
-  // Black Friday (UK, until 30 Nov): 15% off canvases, mugs, prints, posters, cushions; the bundle % still applies to the other gifts.
-  const BF_ON = !ONJJEM_isUS() && Date.now() < Date.parse("2026-12-01T00:00:00Z");
+  const BF_ON = false;
   const bfOk = sku => /^(canvas-|mug-11oz$|mug-15oz$|magic-mug$|art-print-|poster-|cushion-|CLASSIC-POST)/.test(String(sku || ""));
   const bfSub = BF_ON ? items.filter(i => bfOk(i.sku)).reduce((a, i) => a + i.price, 0) : 0;
   const bfDisc = Math.round(bfSub * 15) / 100;
@@ -1408,7 +1402,7 @@ async function ONJJEM_openBasket() {
         </div>`).join("") : `<p class="cartoon-email-note">Your basket is empty.</p>`}
       ${items.length ? `
         <div class="basket-sum"><span>Subtotal</span><span>${money(sub)}</span></div>
-        ${bfDisc ? `<div class="basket-sum" style="color:#FFC83D"><span>🖤 Black Friday 15% off${pct ? " + bundle discount" : ""}</span><span>−${money(disc)}</span></div>` : ""}
+        
         ${rollDealK ? `<div class="basket-sum" style="color:#7ee2a0"><span>🎄 3 rolls for £39.99${rollDealK > 1 ? " ×" + rollDealK : ""}</span><span>−${money(rollDealDisc)}</span></div>` : ""}
         ${pct && !bfDisc && discAll > 0 ? `<div class="basket-sum" style="color:#7ee2a0"><span>Bundle discount (${pct}%${eligibleSub < sub ? " off eligible gifts" : ""})</span><span>−${money(discAll)}</span></div>` : ""}
         <div class="basket-sum"><span>${ONJJEM_isUS() ? "US shipping" : "UK delivery"}</span><span>FREE</span></div>
@@ -1507,7 +1501,7 @@ if (window.PAGE) {
   document.addEventListener("click", e => { const a = link(e); if (a) jump(a, e); });
 })();
 
-;(function(){var x=document.createElement("script");x.src="/xmas-decor.js?v=2";x.defer=true;document.head.appendChild(x)})();
+;(function(){var x=document.createElement("script");x.src="/xmas-decor.js?v=3";x.defer=true;document.head.appendChild(x)})();
 
 (function(){function mark(){try{var p=location.pathname.replace(/\/$/,"").replace(/\.html$/,"");document.querySelectorAll(".cat-bar a").forEach(function(a){var h=a.getAttribute("href").replace(/\/$/,"");if(h===p||(h==="/christmas"&&0)){a.classList.add("on");a.setAttribute("aria-current","page")}})}catch(e){}}
 if(document.readyState!=="loading")mark();else document.addEventListener("DOMContentLoaded",mark);setTimeout(mark,400);})();

@@ -28,7 +28,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261204e">
+<link rel="stylesheet" href="/landing.css?v=20261204f">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .rm-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
@@ -152,17 +152,6 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </script>
 </head>
 <body>
-<script>
-// Black Friday (UK): 15% off canvases, mugs, prints & cushions, automatic at checkout, until Mon 30 Nov.
-(function(){
-  if (new Date() >= new Date("2026-12-01T00:00:00Z")) return;
-  var b=document.createElement('a'); b.href='/canvas';
-  b.setAttribute('style','display:block;max-width:620px;margin:14px auto 0;background:#111;color:#fff;font:800 14px/1.4 system-ui,sans-serif;text-align:center;padding:12px 14px;text-decoration:none;border:2px solid #FFC83D;border-radius:14px');
-  b.innerHTML='🖤 <span style="color:#FFC83D">BLACK FRIDAY</span> · 15% off + a FREE £5 gift card with every order <u>Shop →</u>';
-  b.onclick=function(){try{gtag('event','bf_banner_click');}catch(e){}};
-  document.addEventListener('DOMContentLoaded',function(){var s=document.querySelector('#shop .lx-trust');if(s)s.parentNode.insertBefore(b,s.nextSibling);});
-})();
-</script>
 <div id="hdr"></div>
 
 <main>
@@ -228,7 +217,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261204e"></script>
+<script src="/landing.js?v=20261204f"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();
