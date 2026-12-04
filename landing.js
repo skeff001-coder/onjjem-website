@@ -1380,10 +1380,10 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer, sku) {
           <button class="cartoon-btn-primary" data-a="mug" style="width:100%">Yes, add the mug</button>
         </div>` : ""}
         <button class="cartoon-btn-primary" data-a="basket" style="width:100%;margin-top:0.4rem">Checkout now (${n} ${n === 1 ? "gift" : "gifts"}) →</button>
-        <button class="cartoon-btn-secondary" data-a="more" style="width:100%;margin-top:0.5rem">Keep shopping</button>
+        <button class="${/^XSWEAT/.test(String(sku||"")) ? "cartoon-btn-primary" : "cartoon-btn-secondary"}" data-a="more" style="width:100%;margin-top:0.5rem">${/^XSWEAT/.test(String(sku||"")) ? "➕ Add another family member" : "Keep shopping"}</button>
       </div>`;
     document.body.appendChild(t);
-    t.querySelector('[data-a="more"]').onclick = () => { t.remove(); };
+    t.querySelector('[data-a="more"]').onclick = () => { t.remove(); if (/^XSWEAT/.test(String(sku || ""))) { const o = document.getElementById("order"); if (o) o.scrollIntoView({ behavior: "smooth", block: "start" }); } };
     const rb = t.querySelector('[data-a="roll"]');
     if (rb) rb.onclick = () => { location.href = "/giftwrap?deal=3"; };
     t.querySelector('[data-a="basket"]').onclick = () => { t.remove(); ONJJEM_openBasket(); };
