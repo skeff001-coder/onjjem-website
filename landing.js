@@ -746,7 +746,7 @@ function ONJJEM_renderLanding(P) {
   app.innerHTML = `
   ${ONJJEM_headerHtml()}
   <main>
-    <section class="wrap l-hero">
+    ${P.noHero ? "" : `<section class="wrap l-hero">
       ${P.cartoon && window.ONJJEM_CARTOON_STYLE ? `<div class="quick-cta"><button type="button" class="btn quick-cta-btn" id="quickCartoonBtn">${window.ONJJEM_CARTOON_STYLE === "christmas" ? "🎄 See YOUR Christmas cartoon FREE" : "✨ See YOUR cartoon FREE"}</button><div class="quick-cta-sub">Pick a photo of your kids, family or pet. Ready in seconds, nothing to pay.</div></div>` : ""}
       <div class="l-hero-img" style="max-height:${P.heroVideo ? "42vh;aspect-ratio:auto" : "30vh"};overflow:hidden;border-radius:16px">${P.heroVideo ? `<video src="${P.heroVideo}" poster="${P.heroImg}" autoplay muted loop playsinline preload="auto" aria-label="${esc(P.heroAlt || P.title)}" style="width:100%;height:42vh;object-fit:cover;display:block"></video>` : `<img src="${P.heroImg}" alt="${esc(P.heroAlt || P.title)}" style="width:100%;height:30vh;object-fit:cover">`}</div>
       <div>
@@ -754,7 +754,7 @@ function ONJJEM_renderLanding(P) {
         <h1>${esc(P.title)}</h1>
         <div class="l-price">${P.heroPrice ? P.heroPrice : (opts.length > 1 ? "From " : "") + money(fromPrice)} <small>· ${ONJJEM_deliveryWord()}</small></div>
       </div>
-    </section>
+    </section>`}
 
     <section class="l-section wrap" id="order">
       <div class="order-box">

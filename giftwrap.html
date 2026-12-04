@@ -23,7 +23,7 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261205i">
+<link rel="stylesheet" href="/landing.css?v=20261205j">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
 </head>
 <body>
@@ -47,6 +47,7 @@ window.PAGE = {
   captionPlaceholder: "e.g. BISCUIT or Merry Christmas Nan!",
   captionBelow: true,
   noApplePay: true,
+  noHero: true,
   topGuide: `<div style="background:#2b2a22;border:1px solid #FFC83D;border-radius:14px;padding:.8rem 1rem;margin:0 0 1rem;font-size:.97rem;line-height:1.5"><strong style="color:#FFC83D;font-size:1.05rem">🎁 Best deal: 3 rolls for £39.99 <span style="color:#7ee2a0">(save £20)</span></strong><br>Each roll can have a different picture.<br>1️⃣ Pick <strong>2 metre roll</strong>, add a photo, tap <strong>Add to basket</strong><br>2️⃣ Tap <strong>Add roll 2</strong> and do the same with another picture<br>3️⃣ Same again for <strong>roll 3</strong>. The price drops to £39.99 in your basket 🎉</div>`,
   options: [
     { sku: "giftwrap-3", giftwrap: [50, 70], name: "3 sheets (50×70cm each)", note: "Enough for 3 to 6 presents", price: 16.99, badge: "MOST POPULAR", default: true },
@@ -66,7 +67,8 @@ window.PAGE = {
 <script>
 if (/[?&]deal=3/.test(location.search)) { window.PAGE.options.forEach(function (o) { o.default = o.sku === "giftwrap-roll2"; }); }
 </script>
-<script src="/landing.js?v=20261205i"></script>
+<script src="/landing.js?v=20261205j"></script>
 <script src="/cartoonify-shared.js?v=20261203w"></script>
+<script>window.addEventListener("load",function(){setTimeout(function(){try{if(location.hash||window.pageYOffset>50)return;var o=document.getElementById("order");if(o)window.scrollTo({top:o.getBoundingClientRect().top+window.pageYOffset-12,behavior:"smooth"})}catch(e){}},400)});</script>
 </body>
 </html>
