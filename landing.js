@@ -280,7 +280,7 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-clothing">👕 Clothing &amp; kids</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-deals">🏷️ Deals</a><a href="/cards">🎂 Cards</a><a href="/shop-gift-cards">🎁 Gift cards</a>
+    <a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-clothing">👕 Clothing &amp; kids</a><a href="/shop-pets">🐾 Pets</a><a href="/cards">🎂 Cards</a><a href="/shop-gift-cards">🎁 Gift cards</a>
   </nav>`;
 }
 
@@ -1508,3 +1508,6 @@ if (window.PAGE) {
 })();
 
 ;(function(){var x=document.createElement("script");x.src="/xmas-decor.js?v=2";x.defer=true;document.head.appendChild(x)})();
+
+(function(){function mark(){try{var p=location.pathname.replace(/\/$/,"").replace(/\.html$/,"");document.querySelectorAll(".cat-bar a").forEach(function(a){var h=a.getAttribute("href").replace(/\/$/,"");if(h===p||(h==="/christmas"&&0)){a.classList.add("on");a.setAttribute("aria-current","page")}})}catch(e){}}
+if(document.readyState!=="loading")mark();else document.addEventListener("DOMContentLoaded",mark);setTimeout(mark,400);})();
