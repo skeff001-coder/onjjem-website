@@ -177,7 +177,7 @@ const ONJJEM_GIFTS_UK = [
   ["Cartoon stickers", "/stickers", "sticker cartoon decal"],
   ["Photo pin badges", "/badges", "badge pin button"],
   ["Temporary photo tattoos & patches", "/frames-gifts.html", "tattoo tattoos temporary patch iron on"],
-  ["Christmas sweatshirts", "/christmas-sweatshirt", "christmas xmas jumper sweatshirt family"],
+  ["Christmas jumpers", "/christmas-sweatshirt", "christmas xmas jumper sweatshirt family"],
   ["Christmas baubles & Santa sacks", "/christmas", "christmas xmas bauble santa sack stocking ornament"],
   ["Your dog on a Christmas bauble", "/bauble", "bauble dog pet ornament christmas tree"],
   ["Gift cards", "/gift-cards.html", "gift card voucher present"]
@@ -303,7 +303,7 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/christmas-sweatshirt">🎅 Christmas sweatshirts</a><a href="/shop-gift-cards">🎁 Gift cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-clothing">👕 Clothing &amp; kids</a><a href="/shop-pets">🐾 Pets</a>
+    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/christmas-sweatshirt">🎅 Christmas jumpers</a><a href="/shop-gift-cards">🎁 Gift cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-clothing">👕 Clothing &amp; kids</a><a href="/shop-pets">🐾 Pets</a>
   </nav>`;
 }
 
