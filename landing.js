@@ -306,7 +306,6 @@ function ONJJEM_headerHtml() {
     <a href="/us/shop-christmas">🎄 Christmas specials</a><a href="/us/gift-cards">🎁 Gift cards</a><a href="/us/cards">💌 Cards</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a>
   </nav>`;
   return `
-  ${ONJJEM_countdownHtml()}
   <header class="l-header">
     ${atHome ? "" : `<a href="/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
@@ -314,6 +313,7 @@ function ONJJEM_headerHtml() {
     <nav class="l-nav"><a href="/us/" class="region-pill" title="Go to the US shop"><img src="/flag-us.svg" alt="" width="25" height="13">US<span class="rp-word"> shop</span></a></nav>
     ${ONJJEM_searchHtml()}
   </header>
+  ${ONJJEM_countdownHtml()}
   <nav class="cat-bar" aria-label="Gift categories">
     <a href="/shop-christmas">🎄 Christmas specials</a><a href="/christmas-sweatshirt">🎅 Christmas jumpers</a><a href="/shop-gift-cards">🎁 Gift cards</a><a href="/cards">💌 Cards</a><a href="/shop-games">🧩 Games &amp; puzzles</a><a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-clothing">👕 Clothing &amp; kids</a><a href="/shop-pets">🐾 Pets</a>
   </nav>`;
