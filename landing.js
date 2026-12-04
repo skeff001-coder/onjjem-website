@@ -113,6 +113,17 @@ function ONJJEM_cutoffFor(sku) {
   return { end: Date.parse("2026-12-12T23:59:59Z"), label: "12 December" };
 }
 
+function ONJJEM_countdownHtml() {
+  if (ONJJEM_isUS()) return "";
+  const t = Date.now(), end = Date.parse("2026-12-25T00:00:00Z");
+  if (t >= end) return "";
+  const last = Date.parse("2026-12-12T23:59:59Z");
+  const sleeps = Math.max(1, Math.ceil((end - t) / 864e5));
+  const left = Math.ceil((last - t) / 864e5);
+  const dl = t <= last ? ` · ⏰ ${left <= 1 ? "LAST DAY" : left + " days left"} to order` : ` · 🎁 <a href="/gift-cards" style="color:inherit;text-decoration:underline">Gift cards arrive instantly</a>`;
+  return `<div class="xm-countdown">🎅 <b>${sleeps} ${sleeps === 1 ? "sleep" : "sleeps"} to Christmas</b>${dl}</div>`;
+}
+
 function ONJJEM_offerBarHtml() {
   const t = Date.now(), us = ONJJEM_isUS();
   if (t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z")) {
@@ -295,6 +306,7 @@ function ONJJEM_headerHtml() {
     <a href="/us/shop-christmas">🎄 Christmas specials</a><a href="/us/gift-cards">🎁 Gift cards</a><a href="/us/cards">💌 Cards</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a>
   </nav>`;
   return `
+  ${ONJJEM_countdownHtml()}
   <header class="l-header">
     ${atHome ? "" : `<a href="/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
