@@ -1142,7 +1142,7 @@ function ONJJEM_renderLanding(P) {
   const confirmOk = () => !confirmBox || confirmBox.checked;
   // Apple devices with a card in Wallet: show the native "Buy with Apple Pay" button first (opens secure checkout, Apple Pay ready).
   try {
-    if (window.ApplePaySession && ApplePaySession.canMakePayments()) {
+    if (!P.noApplePay && window.ApplePaySession && ApplePaySession.canMakePayments()) {
       buyBtn.className = "btn apple-pay-btn";
       buyBtn.textContent = "";
       buyBtn.setAttribute("aria-label", "Buy now with Apple Pay");
