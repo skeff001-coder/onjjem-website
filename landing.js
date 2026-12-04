@@ -1140,6 +1140,20 @@ function ONJJEM_renderLanding(P) {
   const basketBtn = document.getElementById("basketBtn");
   const confirmBox = document.getElementById("confirmBox");
   const confirmOk = () => !confirmBox || confirmBox.checked;
+  // Apple devices with a card in Wallet: show the native "Buy with Apple Pay" button first (opens secure checkout, Apple Pay ready).
+  try {
+    if (window.ApplePaySession && ApplePaySession.canMakePayments()) {
+      buyBtn.className = "btn apple-pay-btn";
+      buyBtn.textContent = "";
+      buyBtn.setAttribute("aria-label", "Buy now with Apple Pay");
+      buyBtn.style.cssText = "-webkit-appearance:-apple-pay-button;appearance:-apple-pay-button;-apple-pay-button-type:buy;-apple-pay-button-style:white-outline;-apple-pay-button-style:black;width:100%;height:52px;border-radius:12px;margin:0 0 0.5rem;cursor:pointer;border:0;display:block";
+      basketBtn.before(buyBtn);
+      const note = document.createElement("p"); note.className = "order-note"; note.style.cssText = "margin:0 0 0.5rem;text-align:center"; note.textContent = "⚡ Pay in one tap, no typing needed";
+      buyBtn.after(note);
+      basketBtn.className = "btn btn-ghost";
+    }
+  } catch (e) {}
+
   if (confirmBox) { basketBtn.disabled = true; buyBtn.disabled = true; confirmBox.addEventListener("change", () => { basketBtn.disabled = buyBtn.disabled = !confirmOk(); }); }
   function startFlow(then) {
     if (!confirmOk()) return;
