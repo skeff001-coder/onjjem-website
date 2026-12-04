@@ -129,7 +129,6 @@ function ONJJEM_reviewsHtml() {
 const ONJJEM_GIFTS_UK = [
   ["Fridge magnets", "/magnets", "magnet fridge photo grid acrylic"],
   ["The Cosy JemBox (blanket, cushion & mug)", "/jembox", "jembox bundle box set blanket cushion mug gift set"],
-  ["Your Own Jemzi poster (your photos with Jemzi)", "/your-jemzi", "jemzi hedgehog collage poster kids nursery photos"],
   ["Jemzsaw: find-Jemzi photo jigsaw", "/jemzsaw", "jemzsaw jigsaw puzzle game family hedgehog jemzi"],
   ["Metal pet tag (name & phone)", "/pet-tag", "pet tag dog tag cat collar name id identity"],
   ["Personalised pet bandana", "/pet-bandana", "pet dog cat bandana scarf collar puppy"],
