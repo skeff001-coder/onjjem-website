@@ -89,13 +89,7 @@ function ONJJEM_cartoonFee(sku, item) { if (ONJJEM_xmasFree()) return 0; return 
 
 
 // Last order dates for UK Christmas delivery, per product (Prodigi published dates, 4 Dec 2026). Default 12 Dec.
-const ONJJEM_UK_CUTOFFS = [
-  [/^giftwrap-/, "2026-12-15", "15 December"],
-  [/^cushion-/, "2026-12-16", "16 December"],
-  [/^(card-7x5|card-giant-a4)$/, "2026-12-15", "15 December"],
-  [/^(canvas-|ECO-CAN|GLOBAL-SLIMCAN)/, "2026-12-14", "14 December"],
-  [/^(magic-mug|mug-11oz|mug-15oz|baby-reveal-mug|wud-magic-mug)$/, "2026-12-14", "14 December"],
-];
+const ONJJEM_UK_CUTOFFS = [];
 function ONJJEM_cutoffFor(sku) {
   for (const [re, iso, label] of ONJJEM_UK_CUTOFFS) if (re.test(String(sku || ""))) return { end: Date.parse(iso + "T23:59:59Z"), label };
   return { end: Date.parse("2026-12-12T23:59:59Z"), label: "12 December" };
@@ -107,7 +101,6 @@ function ONJJEM_offerBarHtml() {
     const last = Date.parse(us ? "2026-12-10T23:59:59-05:00" : "2026-12-12T23:59:59Z");
     const free = us ? "Cartoon always FREE" : "FREE Christmas cartoon on every gift";
     const msg = t <= last ? `🎄 ${free} · Order by ${us ? "December 10" : "12 December"} for Christmas delivery`
-      : (!us && t <= Date.parse("2026-12-15T23:59:59Z")) ? `🎄 Still time for Christmas: mugs &amp; canvases by 14 December · cards &amp; wrapping paper by 15 December · cushions by 16 December · or <a href="/gift-cards" style="color:inherit;text-decoration:underline">send a gift card instantly</a>`
       : `🎄 Too late for delivery? <a href="${us ? "/us/gift-cards" : "/gift-cards"}" style="color:inherit;text-decoration:underline">Send a gift card instantly</a>`;
     return `<div class="offer-bar">${msg}</div>`;
   }

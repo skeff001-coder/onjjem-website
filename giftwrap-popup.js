@@ -26,7 +26,7 @@
         '<div style="font-size:1rem;margin:10px 0 4px;max-width:min(92vw,460px)">3 rolls, 4.2 square metres, and every roll can have a different picture: your pet, your kids, Nan, a place, a love heart with two people in, anything you like. The funniest gift on Christmas Day, or send it to your loved ones.</div>' +
         '<div style="font-size:1.3rem;font-weight:800;color:#FFC83D;margin:8px 0 16px">All 3 rolls only £39.99</div>' +
         '<a id="gwGo" href="/giftwrap?deal=3" style="display:block;width:min(86vw,360px);background:#FFC83D;color:#2a1a05;font-weight:800;font-size:1.2rem;padding:16px;border-radius:14px;text-decoration:none">Make my wrapping paper →</a>' +
-        '<div style="font-size:.85rem;margin-top:12px;opacity:.9">Single roll £19.99 · Free UK delivery · Order by 15 December</div>' +
+        '<div style="font-size:.85rem;margin-top:12px;opacity:.9">Single roll £19.99 · Free UK delivery · Order by 12 December</div>' +
         '<button id="gwNo" type="button" style="margin-top:14px;background:none;border:none;color:#fff;opacity:.75;text-decoration:underline;font-size:.95rem;cursor:pointer">No thanks</button>';
       document.body.appendChild(o);
       document.documentElement.style.overflow = "hidden";
