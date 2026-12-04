@@ -28,7 +28,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261203p">
+<link rel="stylesheet" href="/landing.css?v=20261203r">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .rm-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
@@ -104,6 +104,14 @@
 @media(min-width:800px){.rm-list{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 <style>
+.gc-promo{display:flex;align-items:stretch;max-width:640px;margin:.8rem auto;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff8e6;border:2px solid #d4af37;background:linear-gradient(180deg,#8f1d1d,#5a0d12);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.gc-promo img{width:42%;object-fit:cover;display:block}
+.gc-b{flex:1;padding:.8rem .8rem;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.gc-t{font-family:"Mountains of Christmas","Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(1.4rem,6vw,2rem);color:#ffd66b;line-height:1.1;margin:.3rem 0 .2rem}
+.gc-s{font-size:.9rem;margin:0 0 .4rem;line-height:1.3}
+.gc-promo .gw-k{display:inline-block;background:#1f6b3a;border:1px solid #d4af37;border-radius:99px;padding:.2rem .6rem;font-weight:800;font-size:.68rem;letter-spacing:.08em}
+.gc-promo .gw-btn{display:inline-block;border-radius:99px;font-weight:900;color:#2a0508;background:linear-gradient(135deg,#f5d78e,#d4af37 50%,#f5d78e);box-shadow:0 4px 0 #8b6200}
+.gc-btn{margin-top:.3rem!important;padding:.55rem 1rem!important;font-size:.95rem!important}
 .gw-promo{display:block;position:relative;overflow:hidden;margin:1rem 0;border-radius:22px;text-decoration:none;color:#fff8e6;border:2px solid #d4af37;background:#8f1d1d;box-shadow:0 0 0 4px rgba(212,175,55,.18),0 14px 34px rgba(0,0,0,.45)}
 .gw-promo img{display:block;width:100%;aspect-ratio:1/0.62;object-fit:cover;object-position:center 65%}
 .gw-promo .gw-b{padding:.9rem 1rem 1.1rem;text-align:center;background:linear-gradient(180deg,#8f1d1d,#5a0d12)}
@@ -156,7 +164,7 @@
     </div>
     <a class="gw-promo" href="/christmas?pick=card-giant-a4" style="margin-top:.6rem" onclick="try{gtag('event','xmas_card_promo')}catch(e){}"><img src="/christmas-card-hero.jpg?v=1" alt="Giant Christmas cards with a family photo and Merry Christmas message" style="aspect-ratio:1/1;object-position:center"><div class="gw-b"><span class="gw-k">💌 CHRISTMAS CARDS</span><div class="gw-t">Send YOUR family as the Christmas card!</div><p class="gw-s">Your photo (or pet!) on the front, with your own words like “Merry Christmas from the Smiths”. Giant A4 or standard size, envelope included.</p><div class="gw-p">From just £5.99 · Giant A4 £8.99 · free UK delivery</div><span class="gw-btn">Make my Christmas card 💌</span></div></a>
     <a class="gw-promo" href="/christmas-sweatshirt" style="margin-top:.6rem"><img src="/christmas-sweatshirt-hero-photo.jpg?v=4" alt="A smiling family in Santa hats wearing matching red Christmas sweatshirts with their photo printed on the front" style="aspect-ratio:1/0.75;object-position:center"><div class="gw-b"><span class="gw-k">📸 NEW FOR CHRISTMAS</span><div class="gw-t">Your photo on a Christmas sweatshirt</div><p class="gw-s">Your family, your pet or anyone you love, printed on the front. Adults and kids, free name added.</p><div class="gw-p">From £23.99 · free UK delivery</div><span class="gw-btn">Make my sweatshirt 📸</span></div></a>
-    <a class="gw-promo" href="/gift-cards.html" style="margin-top:.6rem" onclick="try{gtag('event','xmas_giftcard_promo')}catch(e){}"><img src="/products/gift-cards-hero.jpg" alt="ONJJEM gift cards" style="aspect-ratio:1/0.7;object-position:center"><div class="gw-b"><span class="gw-k">🎁 LAST-MINUTE GIFT</span><div class="gw-t">ONJJEM Gift Cards</div><p class="gw-s">Can't decide? Email them a gift card in minutes and let them choose their own gift.</p><div class="gw-p">From £5 · arrives by email in minutes</div><span class="gw-btn">Send a gift card 🎁</span></div></a>
+    <a class="gc-promo" href="/gift-cards.html" onclick="try{gtag('event','xmas_giftcard_promo')}catch(e){}"><img src="/products/gift-card-onjjem-sq.webp" alt="ONJJEM gift cards"><div class="gc-b"><span class="gw-k">🎁 LAST-MINUTE GIFT</span><div class="gc-t">ONJJEM Gift Cards</div><p class="gc-s">Email them a gift card in minutes. From £5.</p><span class="gw-btn gc-btn">Send a gift card 🎁</span></div></a>
     <a class="gw-promo" href="/cards" style="margin-top:.6rem" onclick="try{gtag('event','xmas_greeting_promo')}catch(e){}"><img src="/cards-hero.jpg?v=10" alt="Personalised greeting cards with your own photo" style="aspect-ratio:1/0.75;object-position:center"><div class="gw-b"><span class="gw-k">💌 GREETING CARDS</span><div class="gw-t">Birthday &amp; greeting cards from £5.99</div><p class="gw-s">Your photo on the front for birthdays, thank yous, anniversaries and more. Giant A4 £8.99 or standard 7×5″ £5.99, envelope included.</p><div class="gw-p">From just £5.99 · free UK delivery</div><span class="gw-btn">Make a greeting card 💌</span></div></a>
     <h2 class="xm-wrap-h" style="margin:1.6rem 0 .2rem;text-align:center">🦔 Bundles &amp; surprise sacks</h2>
     <div class="xs-mount"></div>
@@ -171,7 +179,7 @@
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261203p"></script>
+<script src="/landing.js?v=20261203r"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();
