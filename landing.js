@@ -760,7 +760,7 @@ function ONJJEM_renderLanding(P) {
       <div class="order-box">
         <h2>${esc(P.orderTitle || "Make yours")}</h2>
 
-        ${P.familyGuide || ""}
+        ${P.topGuide || P.familyGuide || ""}
         <span class="order-label">1. Choose ${esc(P.optionWord || "your option")}</span>
         <div class="options" id="options">
           ${opts.map((o, i) => `
@@ -1447,6 +1447,7 @@ async function ONJJEM_openBasket() {
       ${items.length ? `
         <div class="basket-sum"><span>Subtotal</span><span>${money(sub)}</span></div>
         
+        ${!ONJJEM_isUS() && (items.filter(i => i.sku === "giftwrap-roll2").length % 3) ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700;text-align:center">🎁 ${items.filter(i => i.sku === "giftwrap-roll2").length % 3} of 3 rolls. <a href="/giftwrap?deal=3" style="color:#FFC83D">Add ${3 - items.filter(i => i.sku === "giftwrap-roll2").length % 3} more roll${3 - items.filter(i => i.sku === "giftwrap-roll2").length % 3 === 1 ? "" : "s"}</a> (a different picture on each) and all 3 are £39.99</p>` : ""}
         ${rollDealK ? `<div class="basket-sum" style="color:#7ee2a0"><span>🎄 3 rolls for £39.99${rollDealK > 1 ? " ×" + rollDealK : ""}</span><span>−${money(rollDealDisc)}</span></div>` : ""}
         ${pct && !bfDisc && discAll > 0 ? `<div class="basket-sum" style="color:#7ee2a0"><span>Bundle discount (${pct}%${eligibleSub < sub ? " off eligible gifts" : ""})</span><span>−${money(discAll)}</span></div>` : ""}
         <div class="basket-sum"><span>${ONJJEM_isUS() ? "US shipping" : "UK delivery"}</span><span>FREE</span></div>
