@@ -1,3 +1,7 @@
+;(function(){try{var h=document.head;if(!h)return;var has=function(n){return !!document.querySelector('link[href*="'+n+'"]')};
+if(!has("fonts.gstatic.com")){var p=document.createElement("link");p.rel="preconnect";p.href="https://fonts.gstatic.com";p.crossOrigin="";h.appendChild(p)}
+var fams=[];if(!has("Playfair")&&!has("Playfair+Display"))fams.push("family=Playfair+Display:wght@600;700");if(!has("Mountains"))fams.push("family=Mountains+of+Christmas:wght@700");
+if(fams.length){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+fams.join("&")+"&display=swap";h.appendChild(l)}}catch(e){}})();
 // Funnel tracking for Google Analytics: photo_added (a photo was chosen) and begin_checkout (went to payment).
 (function(){try{var f=window.fetch;if(f&&!f.__onj){var w=function(u,o){try{var s=String((u&&u.url)||u);if(/\/api\/stripe\/(cart-)?checkout/.test(s)&&window.gtag)gtag('event','begin_checkout',{page:location.pathname});}catch(e){}return f.apply(this,arguments)};w.__onj=1;window.fetch=w;}
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.type==='file'&&t.files&&t.files.length&&window.gtag)gtag('event','photo_added',{page:location.pathname});},true);}catch(e){}})();
