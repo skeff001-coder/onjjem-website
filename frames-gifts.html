@@ -4,9 +4,12 @@
 <link rel="icon" type="image/png" href="/jemzi-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon-jemzi.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Temporary Photo Tattoos & Iron-On Patches | ONJJEM</title>
+<title>Temporary Photo Tattoos &amp; Iron-On Patches | ONJJEM</title>
 <meta name="description" content="Temporary photo tattoos and iron-on photo patches made from your picture. Fun stocking fillers with free UK delivery.">
-<link rel="canonical" href="https://onjjem.com/frames-gifts" />
+<link rel="canonical" href="https://onjjem.com/frames-gifts">
+<meta property="og:title" content="Temporary Photo Tattoos &amp; Iron-On Patches | ONJJEM">
+<meta property="og:description" content="Put a face on it! Fun stocking fillers made from your photo, with free UK delivery.">
+<meta property="og:image" content="https://onjjem.com/products/tattoo-arm.jpg">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L30Q5L3MW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -20,184 +23,49 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#2a2a2a; color:#fff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-  .header { background:#3a3a3a; padding:1.2rem 1.5rem; border-bottom:2px solid #d4af37; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
-  .logo { font-size:1.5rem; font-weight:700; color:#d4af37; text-decoration:none; letter-spacing:2px; }
-  .nav { display:flex; gap:1.5rem; }
-  .nav a { color:#fff; text-decoration:none; font-weight:500; font-size:0.9rem; }
-  .nav a:hover { color:#d4af37; }
-  .page-header { text-align:center; padding:2.5rem 1.5rem 1.5rem; }
-  .page-header h1 { color:#d4af37; font-size:2rem; margin-bottom:0.5rem; }
-  .page-header p { color:#ccc; max-width:600px; margin:0 auto; }
-  .products { max-width:1100px; margin:0 auto; padding:1rem 1.5rem 3rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
-  .card { background:#fff; border-radius:10px; overflow:hidden; }
-  .card img { width:100%; height:200px; object-fit:cover; display:block; background:#eee; }
-  .card-body { padding:1.2rem; }
-  .card h3 { color:#1a1a1a; font-size:1.1rem; margin-bottom:0.3rem; }
-  .card .price { color:#b8892a; font-weight:700; margin-bottom:0.6rem; }
-  .card .desc { color:#666; font-size:0.85rem; line-height:1.5; margin-bottom:1rem; }
-  select.variant { width:100%; padding:0.6rem; border-radius:6px; border:1px solid #ccc; margin-bottom:0.8rem; font-size:0.85rem; }
-  input[type=file] { width:100%; font-size:0.8rem; margin-bottom:0.8rem; }
-  .buy-btn { display:block; width:100%; background:#d4af37; color:#1a1a1a; font-weight:700; padding:0.8rem; border:none; border-radius:6px; cursor:pointer; }
-  .buy-btn:hover { background:#e5c158; }
-  .buy-btn:disabled { opacity:0.5; cursor:not-allowed; }
-  .status { font-size:0.8rem; margin-top:0.5rem; min-height:14px; text-align:center; }
-  footer { text-align:center; padding:2rem; color:#999; border-top:1px solid #444; font-size:0.85rem; }
-  footer a { color:#d4af37; text-decoration:none; margin:0 8px; }
-</style>
-<link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
-<link rel="stylesheet" href="/basket.css">
 <link rel="stylesheet" href="/landing.css?v=20261205q">
+<link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
 </head>
 <body>
-
-<div id="hdr"></div>
-
-<div class="page-header">
-  <h1>😎 Temporary Photo Tattoos &amp; Patches</h1>
-  <p>Put a face on it! Fun stocking fillers made from your photo. Free UK delivery · order by 12 December for Christmas.</p>
-  <p style="margin-top:.5rem">Looking for frames? <a href="/photo-tiles" style="color:#d4af37">See our framed photo tiles →</a></p>
-</div>
-
-<div class="products" id="products"></div>
-
-<div id="ftr"></div>
-
-<script src="/landing.js?v=20261205q"></script>
-<script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
+<div id="app"></div>
 <script>
-// API_BASE comes from /landing.js
-
-const ITEMS = [
-  {
-    name: "Personalised Patch (Iron-On)",
-    img: "/products/Patch.png",
-    desc: "Custom iron-on patch with your photo. Stick it on a bag, jacket, or cushion cover. Heat-transfer adhesive.",
-    variants: [
-      { sku: "PATCH-ROUND", label: "Round - £8.99" },
-      { sku: "PATCH-SQUARE", label: "Square - £8.99" }
-    ]
-  },
-  {
-    name: "Photo Tattoos (Temporary)",
-    img: "/products/tattoo-arm.jpg",
-    desc: "Temporary photo tattoos featuring your image. Fun, harmless, and great for festivals or parties.",
-    variants: [
-      { sku: "tattoo-s", label: "Small - £7.99" },
-      { sku: "tattoo-m", label: "Medium - £8.49" },
-      { sku: "tattoo-l", label: "Large - £9.49" },
-      { sku: "tattoo-xl", label: "Extra Large - £11.99" },
-      { sku: "tattoo-xxl", label: "XXL - £20.49" }
-    ]
-  },
-];
-
-const grid = document.getElementById("products");
-window.__items = {};
-
-ITEMS.forEach((item, i) => {
-  window.__items[i] = item;
-  const showDropdown = item.variants.length > 1;
-  const options = item.variants.map(v => `<option value="${v.sku}">${v.label}</option>`).join("");
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = `
-    <img src="${item.img}" alt="${item.name}" loading="lazy">
-    <div class="card-body">
-      <h3>${item.name}</h3>
-      ${showDropdown ? `<select class="variant" data-item="${i}">${options}</select>` : `<p class="price">${item.variants[0].label}</p>`}
-      <p class="desc">${item.desc}</p>
-      ${item.name !== "Gift Cards (Digital & Physical)" ? `<input type="file" accept="image/*" data-item="${i}" style="display:none;">` : ''}
-      <button class="buy-btn" style="background:#8e7cc3; margin-bottom:0.5rem;" data-item="${i}" data-type="upload">📸 Pick your pic and click</button>
-      <button class="buy-btn" data-item="${i}" data-type="checkout" style="display:none;">Buy Now</button>
-      <p class="status" data-status="${i}"></p>
-    </div>
-  `;
-  grid.appendChild(card);
-});
-
-let itemPendingCartoonOptions = {};
-
-document.querySelectorAll('input[type="file"]').forEach(input => {
-  input.addEventListener("change", async () => {
-    const i = input.dataset.item;
-    const status = document.querySelector(`[data-status="${i}"]`);
-    if (input.files.length === 0) return;
-    const photoBase64 = await toBase64(input.files[0]);
-    input.dataset.photo = photoBase64;
-    status.textContent = "";
-    ONJJEM_showPhotoPreview(photoBase64, (cartoonOptions) => {
-      itemPendingCartoonOptions[i] = cartoonOptions;
-      const uploadBtn = document.querySelector(`button[data-item="${i}"][data-type="upload"]`);
-      const checkoutBtn = document.querySelector(`button[data-item="${i}"][data-type="checkout"]`);
-      uploadBtn.style.display = "none";
-      checkoutBtn.style.display = "block";
-      try { if (window.ApplePaySession && ApplePaySession.canMakePayments() && !checkoutBtn.dataset.ap) { checkoutBtn.dataset.ap = "1"; checkoutBtn.textContent = ""; checkoutBtn.setAttribute("aria-label", "Buy with Apple Pay"); checkoutBtn.style.cssText = "-webkit-appearance:-apple-pay-button;appearance:-apple-pay-button;-apple-pay-button-type:buy;-apple-pay-button-style:black;display:block;width:100%;height:52px;border:0;border-radius:12px;cursor:pointer"; } } catch (e) {}
-      status.textContent = "✅ Photo added" + (cartoonOptions ? " — with Cartoon!" : "");
-      status.style.color = "#2e7d32";
-    });
-  });
-});
-
-document.querySelectorAll('button[data-type="upload"]').forEach(btn => {
-  btn.addEventListener("click", () => {
-    const i = btn.dataset.item;
-    const fileInput = document.querySelector(`input[type="file"][data-item="${i}"]`);
-    fileInput.click();
-  });
-});
-
-function toBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-document.querySelectorAll('button[data-type="checkout"]').forEach(btn => {
-  btn.addEventListener("click", async () => {
-    const i = btn.dataset.item;
-    const item = window.__items[i];
-    const select = document.querySelector(`select[data-item="${i}"]`);
-    const sku = select ? select.value : item.variants[0].sku;
-    
-    const status = document.querySelector(`[data-status="${i}"]`);
-    const fileInput = document.querySelector(`input[type="file"][data-item="${i}"]`);
-    const photoBase64 = fileInput.dataset.photo;
-    if (!photoBase64) { status.textContent = "Please choose a photo first"; return; }
-
-    btn.disabled = true;
-    status.textContent = "Preparing checkout...";
-
-    const cartoonOptions = itemPendingCartoonOptions[i];
-
-    try {
-      const res = await fetch(`${API_BASE}/api/stripe/checkout`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sku,
-          photoBase64,
-          successUrl: window.location.origin + "/?order=success&session_id={CHECKOUT_SESSION_ID}",
-          cancelUrl: window.location.href,
-          ...(cartoonOptions || {})
-        })
-      });
-      const data = await res.json();
-      if (data.url) window.location.href = data.url;
-      else { status.textContent = data.error || "Something went wrong"; btn.disabled = false; }
-    } catch (err) {
-      status.textContent = "Could not connect. Please try again.";
-      btn.disabled = false;
-    }
-  });
-});
+window.PAGE = {
+  kicker: "Stocking fillers",
+  title: "Put a face on it: photo tattoos and patches",
+  sub: "Temporary tattoos and iron-on patches made from your photo. Silly, sweet and perfect for stocking fillers. Order by 12 December for Christmas.",
+  heroImg: "/products/tattoo-arm.jpg",
+  heroAlt: "Temporary photo tattoo on an arm",
+  ticks: [
+    "Your photo printed as a temporary tattoo or an iron-on patch",
+    "Great stocking fillers and party gifts",
+    "See your design before you pay",
+    "Made to order in the UK with free delivery"
+  ],
+  cta: "Make mine",
+  optionWord: "your stocking filler",
+  orderTitle: "Make your tattoo or patch",
+  cartoon: true,
+  photoHint: "Clear, bright photos work best. Use the original photo, not a screenshot.",
+  options: [
+    { sku: "tattoo-s", ratio: [5, 8], name: "Temporary tattoo, small (5×8cm)", note: "Perfect for a face or a name", price: 7.99, default: true },
+    { sku: "tattoo-m", ratio: [8, 10], name: "Temporary tattoo, medium (8×10cm)", note: "Your photo, made for skin", price: 8.49 },
+    { sku: "tattoo-l", ratio: [10, 15], name: "Temporary tattoo, large (10×15cm)", note: "Big enough to turn heads", price: 9.49 },
+    { sku: "tattoo-xl", ratio: [1, 1], name: "Temporary tattoo, extra large (20×20cm)", note: "A proper statement piece", price: 11.99 },
+    { sku: "tattoo-xxl", ratio: [1, 1], name: "Temporary tattoo, XXL (30×30cm)", note: "Go big for a party or festival", price: 20.49 },
+    { sku: "PATCH-ROUND", ratio: [1, 1], name: "Iron-on patch, round", note: "Heat-transfer adhesive. For bags, jackets or cushion covers", price: 8.99, badge: "PATCH" },
+    { sku: "PATCH-SQUARE", ratio: [1, 1], name: "Iron-on patch, square", note: "Heat-transfer adhesive. For bags, jackets or cushion covers", price: 8.99, badge: "PATCH" }
+  ],
+  faq: [
+    ["Are the tattoos permanent?", "No. They are temporary photo tattoos, made for fun, parties and festivals."],
+    ["How do the patches go on?", "They are iron-on patches with heat-transfer adhesive. Stick one on a bag, a jacket or a cushion cover."],
+    ["How long does it take?", "Made to order in the UK, then posted with free delivery. Order by 12 December for Christmas."],
+    ["Is there anything you can't print?", "Please only send pictures and words you have the right to use. We can't print football club badges, brand logos or cartoon characters from films and TV, or anything offensive."],
+    ["Looking for frames?", "See our framed photo tiles at onjjem.com/photo-tiles."],
+    ["What if something's wrong?", "Email hello@onjjem.com with a photo and we'll put it right with a replacement or refund."]
+  ]
+};
 </script>
+<script src="/landing.js?v=20261205q"></script>
 <script src="/cartoonify-shared.js?v=20261203w"></script>
-<script src="/basket-bridge.js"></script>
 </body>
 </html>
