@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap");
 /* ONJJEM landing pages — shared styles (mug, magnets, blanket, tiktok, home) */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -401,16 +402,7 @@ a { color: var(--gold); }
 @media (max-width:600px){.l-header .l-nav a.region-pill{font-size:.8rem;padding:.32rem .5rem;gap:.3rem}.l-nav a.region-pill .rp-sw{font-size:.75em}}
 @media (max-width:600px){.l-nav a.region-pill .rp-cc{display:none}}
 
-/* Bold, colourful category buttons (6 Dec 2026) */
-.cat-bar a{color:#fff!important;font-weight:800!important;text-shadow:0 1px 3px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.28)!important;background:linear-gradient(135deg,#7a1f2b,#b3364a)}
-.cat-bar a:nth-child(2){background:linear-gradient(135deg,#3b2a7a,#6f4fd1)}
-.cat-bar a:nth-child(3){background:linear-gradient(135deg,#0f5b66,#1fa3b3)}
-.cat-bar a:nth-child(4){background:linear-gradient(135deg,#8a4b08,#d98a1f)}
-.cat-bar a:nth-child(5){background:linear-gradient(135deg,#8a1c6b,#d6459f)}
-.cat-bar a:nth-child(6){background:linear-gradient(135deg,#1f3f8f,#3f7be0)}
-.cat-bar a:nth-child(7){background:linear-gradient(135deg,#14532d,#2f8f55)}
-.cat-bar a:nth-child(8){background:linear-gradient(135deg,#5a2a7a,#a24fd1)}
-.cat-bar a:nth-child(9){background:linear-gradient(135deg,#7a5a08,#d4af37)}
-.cat-bar a:nth-child(10){background:linear-gradient(135deg,#a02c1c,#e06a3a)}
-.cat-bar a[href="/shop-christmas"],.cat-bar a[href="/us/shop-christmas"]{background:linear-gradient(120deg,#8f1d1d,#14532d)!important;border-color:#FFC83D!important}
-.cat-bar a.on{border-color:#FFC83D!important}
+/* Category buttons: elegant serif lettering, same site colours (6 Dec 2026) */
+.cat-bar a{font-family:'Playfair Display',Georgia,'Times New Roman',serif!important;font-weight:700!important;letter-spacing:.02em;color:#F6EBD4!important;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cat-bar a[href="/shop-christmas"],.cat-bar a[href="/us/shop-christmas"]{color:#FFE9A8!important}
+@media (max-width:699px){.cat-bar a{font-size:.95rem!important}}
