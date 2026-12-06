@@ -325,17 +325,31 @@ function ONJJEM_headerHtml() {
 
 function ONJJEM_footerHtml() {
   const offers = ONJJEM_offersCardHtml();
-  if (ONJJEM_isUS()) return offers + `
-  <footer class="l-footer">
-    <p style="margin-bottom:0.5rem">Personalized gifts, made to order in the USA · <a href="mailto:hello@onjjem.com">hello@onjjem.com</a></p>
-<p class="l-social" style="margin:0.4rem 0 0.7rem"><a href="https://www.tiktok.com/@onjjem123" target="_blank" rel="noopener">▶ Watch us on TikTok</a><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
-    <a href="/us/shipping">Shipping</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/?uk=1">🇬🇧 UK shop</a>
-  </footer>`;
+  const us = ONJJEM_isUS();
+  const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
+  const shop = us
+    ? [["/us/shop-christmas","Christmas specials"],["/us/gift-cards","Gift cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
+    : [["/shop-christmas","Christmas specials"],["/shop-jumpers","Jumpers &amp; clothing"],["/shop-wall-art","Wall art"],["/shop-home","Home &amp; kitchen"],["/shop-fun","Games, fun &amp; party"],["/shop-pets","Pets"],["/shop-deals","Deals"],["/shop-gift-cards","Gift cards"],["/cards","Cards"]];
+  const ideas = us ? [] : [["/christmas-stocking","Stocking fillers"],["/playing-cards","Gifts for him: playing cards"],["/baby-reveal","Baby gifts"],["/mug","Mugs"],["/cushions","Cushions"],["/blanket","Photo blankets"],["/shop-pets","Gifts for pet lovers"]];
+  const help = us
+    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["mailto:hello@onjjem.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
+    : [["/delivery.html","Delivery"],["mailto:hello@onjjem.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["/us/","🇺🇸 US shop"]];
   return offers + `
-  <footer class="l-footer">
-    <p style="margin-bottom:0.5rem">Personalised gifts, handmade to order in the UK · <a href="mailto:hello@onjjem.com">hello@onjjem.com</a></p>
-<p class="l-social" style="margin:0.4rem 0 0.7rem"><a href="https://www.tiktok.com/@onjjem123" target="_blank" rel="noopener">▶ Watch us on TikTok</a><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
-    <a href="/delivery.html">Delivery</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a>
+  <footer class="l-footer lf-rich">
+    <div class="lf-cols">
+      ${col("Shop", shop)}
+      ${ideas.length ? col("Gift ideas", ideas) : ""}
+      ${col("Help", help)}
+    </div>
+    <div class="lf-block"><h4>Pay securely with</h4>
+      <div class="lf-pay"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span></div>
+      <p class="lf-sub">🔒 Payments processed securely by Stripe. We never store your card details.</p>
+    </div>
+    <div class="lf-block"><h4>Follow us</h4>
+      <p class="l-social"><a href="https://www.tiktok.com/@onjjem123" target="_blank" rel="noopener">▶ TikTok</a><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
+    </div>
+    <p class="lf-about">${us ? "Personalized gifts, made to order in the USA" : "Personalised gifts, handmade to order by a UK family business"} · <a href="mailto:hello@onjjem.com">hello@onjjem.com</a></p>
+    <p class="lf-copy">© 2026 ONJJEM</p>
   </footer>`;
 }
 
