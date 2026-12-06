@@ -397,3 +397,6 @@ a { color: var(--gold); }
 .lf-rich .l-social a { display: inline-block; margin: 0 0.6rem 0.4rem 0; background: #26221b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #f0e8d6; font-size: 0.88rem; }
 .lf-about { max-width: 900px; margin: 0 auto 0.4rem; font-size: 0.85rem; color: #a89f8c; text-align: left; }
 .lf-copy { max-width: 900px; margin: 0 auto; font-size: 0.78rem; color: #7d7565; }
+.l-nav a.region-pill .rp-sw{font-size:.8em;font-weight:700;opacity:.9}
+@media (max-width:600px){.l-header .l-nav a.region-pill{font-size:.8rem;padding:.32rem .5rem;gap:.3rem}.l-nav a.region-pill .rp-sw{font-size:.75em}}
+@media (max-width:600px){.l-nav a.region-pill .rp-cc{display:none}}

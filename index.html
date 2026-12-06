@@ -31,7 +31,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261206a">
+<link rel="stylesheet" href="/landing.css?v=20261206b">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .rm-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
@@ -220,15 +220,18 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
       <div class="dl-rows" id="dlRows"></div>
       <a class="dl-btn" href="/shop-christmas">Shop Christmas gifts</a>
     </div>
+    <a href="/cartoon" onclick="try{gtag('event','home_cartoon_strip')}catch(e){}" style="display:block;margin:0.8rem 0 0.2rem;padding:0.8rem 1rem;border-radius:14px;text-align:center;font-weight:800;font-size:1.05rem;text-decoration:none;color:#1a1208;background:linear-gradient(90deg,#ffd76a,#ff9ec4)">🐶 Turn any photo into a cartoon · FREE preview →</a>
     <h1 class="lx-shop" style="margin-top:1rem">Choose a category 👇</h1>
     <p class="qk-sub"><b>Each box opens up to lots more gifts.</b> Tap a box to see everything inside. Every gift is made with your photo, with free UK delivery.</p>
     <div class="qk-grid">
       <a href="/shop-wall-art"><img src="/canvas-hero.webp?v=1" alt="" fetchpriority="high"><span>🖼️ Wall art</span></a>
       <a href="/shop-christmas"><img src="/christmas-sweatshirt-hero-photo.jpg?v=4" alt="" loading="lazy" style="object-position:center 30%"><span>🎄 Christmas specials</span></a>
+      <a href="/mug"><img src="/magic-mug-hero.jpg" alt="" loading="lazy"><span>☕ Mugs</span></a>
+      <a href="/shop-pets"><img src="/bandana-hero.webp" alt="" loading="lazy"><span>🐾 Pets</span></a>
       <a href="/shop-home"><img src="/products/IMG_8759.webp" alt="" loading="lazy"><span>🏡 Home by room</span></a>
       <a href="/shop-jumpers"><img src="/kids-hoodie-hero.webp?v=1" alt="" loading="lazy"><span>🎅 Jumpers &amp; clothing</span></a>
+      <a href="/phone-case"><img src="/phone-case-hero.webp" alt="" loading="lazy"><span>📱 Phone cases</span></a>
       <a href="/shop-fun"><img src="/home/jigsaw.webp?v=1" alt="" loading="lazy"><span>🧩 Games, fun &amp; party</span></a>
-      <a href="/shop-pets"><img src="/bandana-hero.webp" alt="" loading="lazy"><span>🐾 Pets</span></a>
       <a href="/cards"><img src="/cards-giant-sq.webp" alt="" loading="lazy"><span>💌 Cards</span></a>
       <a href="/shop-gift-cards"><img src="/products/gift-card-onjjem-sq.webp" alt="" loading="lazy"><span>🎁 Gift Cards</span></a>
     </div>
@@ -297,7 +300,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261206a"></script>
+<script src="/landing.js?v=20261206b"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();

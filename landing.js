@@ -303,7 +303,7 @@ function ONJJEM_headerHtml() {
     ${atHome ? "" : `<a href="/us/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/us/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
-    <nav class="l-nav"><a href="/?uk=1" class="region-pill" title="Go to the UK shop"><img src="/flag-uk.svg" alt="" width="26" height="13">UK<span class="rp-word"> shop</span></a></nav>
+    <nav class="l-nav"><a href="/?uk=1" class="region-pill" title="Go to the UK shop"><span class="rp-sw">Switch to</span><img src="/flag-uk.svg" alt="" width="26" height="13"><span class="rp-cc">UK</span></a></nav>
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
@@ -314,12 +314,12 @@ function ONJJEM_headerHtml() {
     ${atHome ? "" : `<a href="/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
-    <nav class="l-nav"><a href="/us/" class="region-pill" title="Go to the US shop"><img src="/flag-us.svg" alt="" width="25" height="13">US<span class="rp-word"> shop</span></a></nav>
+    <nav class="l-nav"><a href="/us/" class="region-pill" title="Go to the US shop"><span class="rp-sw">Switch to</span><img src="/flag-us.svg" alt="" width="25" height="13"><span class="rp-cc">US</span></a></nav>
     ${ONJJEM_searchHtml()}
   </header>
   ${ONJJEM_countdownHtml()}
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Wall art</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a><a href="/shop-pets">🐾 Pets</a>
+    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/mug">☕ Mugs</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Wall art</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a>
   </nav>`;
 }
 
