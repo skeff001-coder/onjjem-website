@@ -124,7 +124,7 @@ function ONJJEM_countdownHtml() {
   const last = Date.parse("2026-12-12T23:59:59Z");
   const sleeps = Math.max(1, Math.ceil((end - t) / 864e5));
   const left = Math.ceil((last - t) / 864e5);
-  const dl = t <= last ? ` · ⏰ ${left <= 1 ? "LAST DAY" : left + " days left"} to order` : ` · 🎁 <a href="/gift-cards" style="color:inherit;text-decoration:underline">Gift cards arrive instantly</a>`;
+  const dl = t <= last ? ` · ⏰ ${left <= 1 ? "LAST DAY" : left + " days left"} to order` : ` · 🎁 <a href="/gift-cards" style="color:inherit;text-decoration:underline">Gift e-cards arrive instantly</a>`;
   return `<div class="xm-countdown">🎅 <b>${sleeps} ${sleeps === 1 ? "sleep" : "sleeps"} to Christmas</b>${dl}</div>`;
 }
 
@@ -195,7 +195,7 @@ const ONJJEM_GIFTS_UK = [
   ["Christmas jumpers", "/christmas-sweatshirt", "christmas xmas jumper sweatshirt family"],
   ["Christmas baubles & Santa sacks", "/christmas", "christmas xmas bauble santa sack stocking ornament"],
   ["Your dog on a Christmas bauble", "/bauble", "bauble dog pet ornament christmas tree"],
-  ["Gift cards", "/gift-cards.html", "gift card voucher present"]
+  ["Gift e-cards", "/gift-cards.html", "gift card voucher present"]
 ];
 const ONJJEM_GIFTS_US = [
   ["Wall tapestries (scenery or your photo)", "/us/tapestry", "tapestry wall hanging scenery landscape santorini alps"],
@@ -307,7 +307,7 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/us/shop-christmas">🎄 Christmas specials</a><a href="/us/gift-cards">🎁 Gift cards</a><a href="/us/cards">💌 Cards</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a>
+    <a href="/us/shop-christmas">🎄 Christmas specials</a><a href="/us/gift-cards">🎁 Gift e-cards</a><a href="/us/cards">💌 Cards</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a>
   </nav>`;
   return `
   <header class="l-header">
@@ -319,7 +319,7 @@ function ONJJEM_headerHtml() {
   </header>
   ${ONJJEM_countdownHtml()}
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/mug">☕ Mugs</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Wall art</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a>
+    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/mug">☕ Mugs</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift e-cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Wall art</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a>
   </nav>`;
 }
 
@@ -328,8 +328,8 @@ function ONJJEM_footerHtml() {
   const us = ONJJEM_isUS();
   const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
   const shop = us
-    ? [["/us/shop-christmas","Christmas specials"],["/us/gift-cards","Gift cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
-    : [["/shop-christmas","Christmas specials"],["/shop-jumpers","Jumpers &amp; clothing"],["/shop-wall-art","Wall art"],["/shop-home","Home &amp; kitchen"],["/shop-fun","Games, fun &amp; party"],["/shop-pets","Pets"],["/shop-deals","Deals"],["/shop-gift-cards","Gift cards"],["/cards","Cards"]];
+    ? [["/us/shop-christmas","Christmas specials"],["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
+    : [["/shop-christmas","Christmas specials"],["/shop-jumpers","Jumpers &amp; clothing"],["/shop-wall-art","Wall art"],["/shop-home","Home &amp; kitchen"],["/shop-fun","Games, fun &amp; party"],["/shop-pets","Pets"],["/shop-deals","Deals"],["/shop-gift-cards","Gift e-cards"],["/cards","Cards"]];
   const ideas = us ? [] : [["/christmas-stocking","Stocking fillers"],["/playing-cards","Gifts for him: playing cards"],["/baby-reveal","Baby gifts"],["/mug","Mugs"],["/cushions","Cushions"],["/blanket","Photo blankets"],["/shop-pets","Gifts for pet lovers"]];
   const help = us
     ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["mailto:hello@onjjem.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]

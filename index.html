@@ -74,7 +74,7 @@
 #rmList .rm-p{padding:.3rem .5rem .65rem;text-align:center}
 #rmList .home-sec{grid-column:1/-1}
 #rmList .rm-xmas{padding:0}
-/* Gift card: a slim full-width line, so the grid ends neatly */
+/* Gift e-card: a slim full-width line, so the grid ends neatly */
 #rmList .rm-row.rm-wide{grid-column:1/-1;flex-direction:row;align-items:center;text-align:left}
 #rmList .rm-row.rm-wide img{width:84px;height:84px;aspect-ratio:auto;flex:none}
 #rmList .rm-row.rm-wide .rm-txt{text-align:left;padding:0 .4rem 0 .9rem}
@@ -233,7 +233,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
       <a href="/phone-case"><img src="/phone-case-hero.webp" alt="" loading="lazy"><span>📱 Phone cases</span></a>
       <a href="/shop-fun"><img src="/home/jigsaw.webp?v=1" alt="" loading="lazy"><span>🧩 Games, fun &amp; party</span></a>
       <a href="/cards"><img src="/cards-giant-sq.webp" alt="" loading="lazy"><span>💌 Cards</span></a>
-      <a href="/shop-gift-cards"><img src="/products/gift-card-onjjem-sq.webp" alt="" loading="lazy"><span>🎁 Gift Cards</span></a>
+      <a href="/shop-gift-cards"><img src="/products/gift-card-onjjem-sq.webp" alt="" loading="lazy"><span>🎁 Gift E-Cards</span></a>
     </div>
     <h2 class="wf-h">Who's it for? 🎁</h2>
     <p class="wf-s">Start with the person, we'll show you what works.</p>
@@ -258,7 +258,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
       <a class="cp-cta" href="/cartoon" onclick="try{gtag('event','home_cartoon_cta')}catch(e){}">Cartoon my pet, free preview →</a>
       <p class="cp-fine">Free UK delivery on gifts · See it before you pay</p>
     </section>
-<a class="yr-strip" href="/shop-gift-cards"><span class="yr-k">🎁 GIFT CARDS · ANY OCCASION · 365 DAYS A YEAR</span><span class="yr-t">Birthdays, thank-yous, anniversaries, new babies, “just because”. Emailed in minutes, never too late. They choose their own personalised gift.</span><span class="yr-b">Send a gift card →</span></a>
+<a class="yr-strip" href="/shop-gift-cards"><span class="yr-k">🎁 GIFT E-CARDS · ANY OCCASION · 365 DAYS A YEAR</span><span class="yr-t">Birthdays, thank-yous, anniversaries, new babies, “just because”. Emailed in minutes, never too late. They choose their own personalised gift.</span><span class="yr-b">Send a gift card →</span></a>
     <div class="lx-trust"><span>✓ See your design before you pay</span><span>✓ Free UK delivery</span><span>✓ Secure checkout</span><span>✓ Family business, UK</span></div>
     <div class="rv-strip"></div>
   </section>
@@ -362,15 +362,15 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
       var d=Math.floor(left/864e5), hh=Math.floor(left%864e5/36e5), mm=Math.floor(left%36e5/6e4), ss=Math.floor(left%6e4/1e3);
       h.textContent="FREE UK delivery ends 12 December";
       cd.innerHTML=[[d,"days"],[hh,"hrs"],[mm,"mins"],[ss,"secs"]].map(function(x){return "<div><b>"+String(x[0]).padStart(2,"0")+"</b><small>"+x[1]+"</small></div>"}).join("");
-      rows.innerHTML='<div class="dl-r"><i>🚚</i><span><b>Order by 12 December</b> for free UK delivery before Christmas.</span></div><div class="dl-r"><i>⏳</i><span>Miss it? <b>Late Christmas delivery +£7.99</b> at checkout keeps some gifts in time.</span></div><div class="dl-r"><i>🎁</i><span><b>Gift cards</b> arrive by email in minutes, never too late.</span></div>';
+      rows.innerHTML='<div class="dl-r"><i>🚚</i><span><b>Order by 12 December</b> for free UK delivery before Christmas.</span></div><div class="dl-r"><i>⏳</i><span>Miss it? <b>Late Christmas delivery +£7.99</b> at checkout keeps some gifts in time.</span></div><div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, never too late.</span></div>';
     } else if(t>Date.parse("2026-12-18T23:59:59Z")){
       h.textContent="Too late for delivery? Send a gift card";
       cd.innerHTML="";
-      rows.innerHTML='<div class="dl-r"><i>🎁</i><span><b>Gift cards</b> arrive by email in minutes, so they are never too late.</span></div>';
+      rows.innerHTML='<div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, so they are never too late.</span></div>';
     } else {
       h.textContent="Late Christmas delivery is on";
       cd.innerHTML="";
-      rows.innerHTML=late.map(function(x){return '<div class="dl-r"><i>'+x[0]+'</i><span><b>'+x[1]+'</b>: order by '+x[2]+' with <b>Late Christmas delivery +£7.99</b></span></div>'}).join("")+'<div class="dl-r"><i>🎁</i><span><b>Gift cards</b> arrive by email in minutes, never too late.</span></div>';
+      rows.innerHTML=late.map(function(x){return '<div class="dl-r"><i>'+x[0]+'</i><span><b>'+x[1]+'</b>: order by '+x[2]+' with <b>Late Christmas delivery +£7.99</b></span></div>'}).join("")+'<div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, never too late.</span></div>';
     }
     box.hidden=false;
   }

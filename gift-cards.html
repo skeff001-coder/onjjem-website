@@ -4,8 +4,8 @@
 <link rel="icon" type="image/png" href="/jemzi-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon-jemzi.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gift Cards | ONJJEM</title>
-<meta name="description" content="ONJJEM gift cards. Let them choose their perfect personalised photo gift. From £5 to £100.">
+<title>Gift E-Cards | ONJJEM</title>
+<meta name="description" content="ONJJEM gift e-cards. Let them choose their perfect personalised photo gift. From £5 to £100.">
 <link rel="canonical" href="https://onjjem.com/gift-cards" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L30Q5L3MW"></script>
 <script>
@@ -52,9 +52,9 @@
 
 <main class="gc-wrap">
 <section class="gc-hero">
-  <img src="/products/gift-card-onjjem.jpg" alt="ONJJEM gift cards">
+  <img src="/products/gift-card-onjjem.jpg" alt="ONJJEM gift e-cards">
   <div>
-    <h1>🎁 Gift Cards</h1>
+    <h1>🎁 Gift E-Cards</h1>
     <p><b>Birthdays, thank-yous, anniversaries, new babies and Christmas: any occasion, 365 days a year.</b></p>
     <p>They choose their own personalised photo gift from the whole ONJJEM shop. Free UK delivery on everything.</p>
     <p style="opacity:.85">Emailed instantly with a unique code, so it's never too late to give one.</p>
@@ -64,7 +64,7 @@
 
 <div id="gcPersonal" style="max-width:640px;margin:0 auto 20px;padding:18px;border:1px solid #C9960C;border-radius:16px;background:#1C1A14;color:#F6EBD4;font-family:system-ui,sans-serif">
   <h2 style="margin:0 0 4px;font-family:'Playfair Display',Georgia,serif;color:#F0C040;font-size:1.35rem;text-align:center">Make it a beautiful gift</h2>
-  <p style="margin:0 0 14px;text-align:center;font-size:.92rem;color:#d9cfb8">Choose one of our own verses and add a message. We'll present it with the gift card, emailed instantly.</p>
+  <p style="margin:0 0 14px;text-align:center;font-size:.92rem;color:#d9cfb8">Choose one of our own verses and add a message. We'll present it with the gift e-card, emailed instantly.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
     <input id="gnTo" maxlength="40" placeholder="Who's it for? (name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px">
     <input id="gnFrom" maxlength="40" placeholder="From (your name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px">
@@ -81,13 +81,13 @@
 <div class="products" id="products"></div>
 
 <div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid #5a4d2e;border-radius:14px;background:#1C1A14;color:#F6EBD4;font-family:system-ui,sans-serif">
-  <p style="margin:0 0 6px;font-weight:700">💳 Got a gift card code? Enter it here to pay <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
+  <p style="margin:0 0 6px;font-weight:700">💳 Got a gift e-card code? Enter it here to pay <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
   <div style="display:flex;gap:8px">
-    <input id="gnCode" maxlength="40" autocapitalize="characters" placeholder="Gift card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px;text-transform:uppercase">
+    <input id="gnCode" maxlength="40" autocapitalize="characters" placeholder="Gift e-card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px;text-transform:uppercase">
     <button type="button" id="gnApply" style="flex:none;padding:0 18px;border:0;border-radius:10px;background:#C9960C;color:#1a1205;font-weight:800;font-size:16px;cursor:pointer">Apply</button>
   </div>
   <p id="gnCodeMsg" style="margin:8px 0 0;font-weight:700;min-height:1px"></p>
-  <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">Gift card codes can be used here. Discount codes can't be used on gift cards.</p>
+  <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">Gift e-card codes can be used here. Discount codes can't be used on gift e-cards.</p>
 </div>
 
 
@@ -101,39 +101,39 @@
 
 const ITEMS = [
   {
-    name: "£5 Gift Card",
+    name: "£5 Gift E-Card",
     desc: "A little treat: perfect for a sticker, magnet or card. Delivered straight to your inbox as a unique code.",
-    variants: [{ sku: "giftcard-5", label: "£5 Gift Card" }]
+    variants: [{ sku: "giftcard-5", label: "£5 Gift E-Card" }]
   },
   {
-    name: "£10 Gift Card",
+    name: "£10 Gift E-Card",
     desc: "Put it towards a giant birthday card or a Magic Reveal mug. Delivered straight to your inbox as a unique code.",
-    variants: [{ sku: "giftcard-10", label: "£10 Gift Card" }]
+    variants: [{ sku: "giftcard-10", label: "£10 Gift E-Card" }]
   },
   {
-    name: "£20 Gift Card",
+    name: "£20 Gift E-Card",
     desc: "Delivered straight to your inbox as a unique code, ready to redeem against any ONJJEM product.",
-    variants: [{ sku: "giftcard-20", label: "£20 Gift Card" }]
+    variants: [{ sku: "giftcard-20", label: "£20 Gift E-Card" }]
   },
   {
-    name: "£30 Gift Card",
+    name: "£30 Gift E-Card",
     desc: "Delivered straight to your inbox as a unique code, ready to redeem against any ONJJEM product.",
-    variants: [{ sku: "giftcard-30", label: "£30 Gift Card" }]
+    variants: [{ sku: "giftcard-30", label: "£30 Gift E-Card" }]
   },
   {
-    name: "£50 Gift Card",
+    name: "£50 Gift E-Card",
     desc: "Delivered straight to your inbox as a unique code, ready to redeem against any ONJJEM product.",
-    variants: [{ sku: "giftcard-50", label: "£50 Gift Card" }]
+    variants: [{ sku: "giftcard-50", label: "£50 Gift E-Card" }]
   },
   {
-    name: "£75 Gift Card",
+    name: "£75 Gift E-Card",
     desc: "Enough for a luxury photo throw and more. Delivered straight to your inbox as a unique code.",
-    variants: [{ sku: "giftcard-75", label: "£75 Gift Card" }]
+    variants: [{ sku: "giftcard-75", label: "£75 Gift E-Card" }]
   },
   {
-    name: "£100 Gift Card",
+    name: "£100 Gift E-Card",
     desc: "The ultimate treat: blankets, wall art and gifts for the whole family. Delivered straight to your inbox as a unique code.",
-    variants: [{ sku: "giftcard-100", label: "£100 Gift Card" }]
+    variants: [{ sku: "giftcard-100", label: "£100 Gift E-Card" }]
   }
 ];
 
@@ -169,7 +169,7 @@ let appliedCode = "", appliedValue = 0;
   inp.addEventListener("input", () => { appliedCode = ""; appliedValue = 0; msg.textContent = ""; });
   btn.addEventListener("click", async () => {
     const code = (inp.value || "").trim().toUpperCase();
-    if (!code) { msg.style.color = "#ffb4a8"; msg.textContent = "Type your gift card code first."; return; }
+    if (!code) { msg.style.color = "#ffb4a8"; msg.textContent = "Type your gift e-card code first."; return; }
     btn.disabled = true; msg.style.color = "#d9cfb8"; msg.textContent = "Checking…";
     try {
       const r = await fetch(`${API_BASE}/api/giftcode-check?code=${encodeURIComponent(code)}`); const j = await r.json();
@@ -194,10 +194,10 @@ const money0 = (it) => { const m = it.variants[0].label.match(/£(\d+)/); return
   card.className = "card";
   card.style.cssText = "max-width:520px;margin:0 auto";
   card.innerHTML = `
-    <img src="/products/gift-card-onjjem-sq.webp" alt="ONJJEM gift card" style="width:100%;height:220px;object-fit:cover;border-radius:6px 6px 0 0;">
+    <img src="/products/gift-card-onjjem-sq.webp" alt="ONJJEM gift e-card" style="width:100%;height:220px;object-fit:cover;border-radius:6px 6px 0 0;">
     <div class="card-body">
       <label for="gcSel" style="display:block;color:#1a1a1a;font-weight:800;margin-bottom:.4rem">Choose an amount</label>
-      <select id="gcSel" style="width:100%;padding:.85rem;border:2px solid #d4af37;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">${ITEMS.map((it, i) => `<option value="${i}">£${money0(it)} Gift Card</option>`).join("")}</select>
+      <select id="gcSel" style="width:100%;padding:.85rem;border:2px solid #d4af37;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">${ITEMS.map((it, i) => `<option value="${i}">£${money0(it)} Gift E-Card</option>`).join("")}</select>
       <p class="price" id="gcPrice"></p>
       <p class="desc" id="gcDesc"></p>
       <button class="buy-btn" id="gcBuy" data-item="0">Buy Now →</button>
@@ -222,7 +222,7 @@ document.querySelectorAll(".buy-btn").forEach(btn => {
     const item = window.__items[i];
     const sku = item.variants[0].sku;
     const status = document.querySelector(`[data-status="${i}"]`);
-    if ((document.getElementById("gnCode").value || "").trim() && !appliedCode) { status.style.color = "#ffb4a8"; status.textContent = "⚠️ Tap Apply next to your gift card code first."; document.getElementById("gnCode").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if ((document.getElementById("gnCode").value || "").trim() && !appliedCode) { status.style.color = "#ffb4a8"; status.textContent = "⚠️ Tap Apply next to your gift e-card code first."; document.getElementById("gnCode").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     const em = (document.getElementById("gnEmail").value || "").trim();
     if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { status.textContent = "⚠️ Please check their email address above (or leave it blank)."; status.style.color = "#ffb4a8"; document.getElementById("gnEmail").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
 
