@@ -171,6 +171,7 @@
 .cp-ba figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
 .cp-ba img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 .cp-ba figcaption{position:absolute;left:.4rem;bottom:.4rem;background:rgba(0,0,0,.65);padding:.25rem .55rem;border-radius:999px;font:700 .72rem/1 system-ui,sans-serif}
+.cp-vid{max-width:300px;margin:.2rem auto .7rem;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.45)}.cp-vid video{display:block;width:100%;aspect-ratio:9/10;object-fit:cover}
 .cp-more{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
 .cp-more img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.2)}
 .cp-steps{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 1rem;font-size:.82rem;color:#e6def6}
@@ -245,10 +246,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
       <span class="cp-tag">✨ FREE PREVIEW</span>
       <h2 class="cp-h">Turn your pet into a <em>cartoon star</em></h2>
       <p class="cp-p">Upload a photo and see your dog, cat or any pet as a polished cartoon in seconds. Love it? Put it on a mug, cushion, jigsaw, blanket and more.</p>
-      <div class="cp-ba">
-        <figure><img src="/example-fish-photo.jpg" alt="Original photo of a fish" loading="lazy"><figcaption>Your photo</figcaption></figure>
-        <figure><img src="/example-fish-cartoon.jpg" alt="The same fish as a cartoon" loading="lazy"><figcaption>Your cartoon ✨</figcaption></figure>
-      </div>
+      <div class="cp-vid"><video src="/cartoon-fish-demo.mp4?v=2" poster="/cartoon-fish-demo-poster.jpg?v=2" muted autoplay loop playsinline preload="metadata" aria-label="A giant fish turned into a cartoon"></video></div>
       <div class="cp-more">
         <img src="/wud-cartoon-dog.jpg" alt="Dog cartoon example" loading="lazy">
         <img src="/hamster-cartoon.jpg" alt="Hamster cartoon on a jigsaw" loading="lazy">
