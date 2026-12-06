@@ -52,7 +52,7 @@
 
 <main class="gc-wrap">
 <section class="gc-hero">
-  <img src="/products/gift-card-onjjem.jpg" alt="ONJJEM gift e-cards">
+  <img src="/products/gift-ecard.jpg" alt="ONJJEM gift e-cards">
   <div>
     <h1>🎁 Gift E-Cards</h1>
     <p><b>Birthdays, thank-yous, anniversaries, new babies and Christmas: any occasion, 365 days a year.</b></p>
@@ -194,7 +194,7 @@ const money0 = (it) => { const m = it.variants[0].label.match(/£(\d+)/); return
   card.className = "card";
   card.style.cssText = "max-width:520px;margin:0 auto";
   card.innerHTML = `
-    <img src="/products/gift-card-onjjem-sq.webp" alt="ONJJEM gift e-card" style="width:100%;height:220px;object-fit:cover;border-radius:6px 6px 0 0;">
+    <img src="/products/gift-ecard-sq.webp" alt="ONJJEM gift e-card" style="width:100%;height:220px;object-fit:cover;object-position:center 38%;border-radius:6px 6px 0 0;">
     <div class="card-body">
       <label for="gcSel" style="display:block;color:#1a1a1a;font-weight:800;margin-bottom:.4rem">Choose an amount</label>
       <select id="gcSel" style="width:100%;padding:.85rem;border:2px solid #d4af37;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">${ITEMS.map((it, i) => `<option value="${i}">£${money0(it)} Gift E-Card</option>`).join("")}</select>
