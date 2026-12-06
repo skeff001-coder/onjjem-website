@@ -145,6 +145,39 @@
 .wf-row span{display:block;padding:.5rem .55rem;font-weight:800;color:#F6EBD4;font-size:.92rem;text-align:center}
 .wf-h{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.35rem;color:#F6EBD4;margin:1.1rem 0 .1rem}
 .wf-s{margin:0 0 .6rem;color:#b9b09c;font-size:.9rem}
+/* Christmas deadline strip */
+.dl-box{margin:.9rem 0;border-radius:18px;padding:1rem .9rem;background:linear-gradient(160deg,#7f0f23,#3d0711);border:1px solid rgba(243,211,107,.55);color:#fff;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.dl-k{font:800 .72rem/1 system-ui,sans-serif;letter-spacing:.14em;color:#f3d36b;margin:0 0 .35rem}
+.dl-h{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.45rem;margin:0 0 .6rem;color:#fff}
+.dl-cd{display:flex;justify-content:center;gap:.5rem;margin:.2rem 0 .8rem}
+.dl-cd div{background:rgba(0,0,0,.35);border:1px solid rgba(243,211,107,.4);border-radius:12px;padding:.5rem .3rem;min-width:62px}
+.dl-cd b{display:block;font-size:1.7rem;line-height:1;color:#ffe08a;font-variant-numeric:tabular-nums}
+.dl-cd small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#f0d9de}
+.dl-rows{display:grid;gap:.45rem;text-align:left}
+.dl-r{display:flex;gap:.6rem;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:12px;padding:.55rem .7rem;font-size:.9rem;line-height:1.3}
+.dl-r i{font-style:normal;font-size:1.25rem}
+.dl-r b{color:#ffe08a}
+.dl-btn{display:inline-block;margin-top:.8rem;background:linear-gradient(90deg,#d4af37,#f3d36b);color:#2a1a05;font-weight:800;text-decoration:none;padding:.75rem 1.4rem;border-radius:999px}
+/* Cartoon-your-pet showcase */
+.cp-box{position:relative;margin:1.4rem 0;border-radius:22px;padding:1.1rem .9rem 1.2rem;background:radial-gradient(120% 90% at 20% 0%,#3b2468 0%,#1c1236 60%,#120a26 100%);border:2px solid transparent;background-clip:padding-box;color:#fff;text-align:center;overflow:hidden}
+.cp-box::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:24px;background:conic-gradient(from var(--a,0deg),#f3d36b,#ff6fb1,#7be0ff,#b7ff8a,#f3d36b);animation:cpSpin 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes cpSpin{to{--a:360deg}}
+.cp-tag{display:inline-block;font:800 .7rem/1 system-ui,sans-serif;letter-spacing:.12em;color:#1c1236;background:linear-gradient(90deg,#f3d36b,#ffb3d9);padding:.4rem .7rem;border-radius:999px}
+.cp-h{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.75rem;line-height:1.15;margin:.7rem 0 .3rem}
+.cp-h em{font-style:italic;background:linear-gradient(90deg,#ffe08a,#ff9ed0,#8ee8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cp-p{margin:0 auto .9rem;max-width:420px;color:#d9d0ee;font-size:.95rem}
+.cp-ba{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.2rem 0 .6rem}
+.cp-ba figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.cp-ba img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.cp-ba figcaption{position:absolute;left:.4rem;bottom:.4rem;background:rgba(0,0,0,.65);padding:.25rem .55rem;border-radius:999px;font:700 .72rem/1 system-ui,sans-serif}
+.cp-more{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.9rem}
+.cp-more img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.2)}
+.cp-steps{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 1rem;font-size:.82rem;color:#e6def6}
+.cp-steps span{background:rgba(255,255,255,.1);padding:.4rem .7rem;border-radius:999px}
+.cp-cta{display:block;background:linear-gradient(90deg,#ff6fb1,#ffb347);color:#2a0f1f;font-weight:900;font-size:1.05rem;text-decoration:none;padding:.95rem 1rem;border-radius:16px;box-shadow:0 6px 20px rgba(255,111,177,.35)}
+.cp-fine{margin:.6rem 0 0;font-size:.78rem;color:#b9aedb}
+@media (prefers-reduced-motion:reduce){.cp-box::before{animation:none}}
 .qk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
 .qk-grid a{display:block;position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(212,175,55,.35);text-decoration:none;background:#232323}
 .qk-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -179,6 +212,13 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 
   <section class="wrap" id="shop">
     <a class="xm-big" href="/shop-christmas"><span class="xm-big-k">🎄 ORDER BY 12 DECEMBER · FREE UK DELIVERY 🎅</span><span class="xm-big-t">🎄 CHRISTMAS SPECIALS 🎅</span><span class="xm-big-s">💌 Christmas cards · 🎁 6m face wrapping paper · 👕 family sweatshirts · 🎄 baubles · 🎅 Santa sacks · ☕ mugs · 🛏️ blankets · 🧩 and more. Pick the gift, choose any picture: your family, pet, kids, anyone.</span><span class="xm-big-b">Shop all Christmas gifts →</span></a>
+    <div class="dl-box" id="dlBox" hidden>
+      <p class="dl-k">GET IT IN TIME FOR CHRISTMAS</p>
+      <h2 class="dl-h" id="dlH"></h2>
+      <div class="dl-cd" id="dlCd"></div>
+      <div class="dl-rows" id="dlRows"></div>
+      <a class="dl-btn" href="/shop-christmas">Shop Christmas gifts</a>
+    </div>
     <h1 class="lx-shop" style="margin-top:1rem">Choose a category 👇</h1>
     <p class="qk-sub"><b>Each box opens up to lots more gifts.</b> Tap a box to see everything inside. Every gift is made with your photo, with free UK delivery.</p>
     <div class="qk-grid">
@@ -201,6 +241,22 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
       <a href="/baby-reveal"><img src="/baby-reveal-hero.webp" alt="" loading="lazy"><span>For Baby</span></a>
       <a href="/shop-pets"><img src="/bandana-hero.webp" alt="" loading="lazy"><span>For Pet Lovers</span></a>
     </div>
+    <section class="cp-box" aria-label="Turn your pet into a cartoon">
+      <span class="cp-tag">✨ FREE PREVIEW</span>
+      <h2 class="cp-h">Turn your pet into a <em>cartoon star</em></h2>
+      <p class="cp-p">Upload a photo and see your dog, cat or any pet as a polished cartoon in seconds. Love it? Put it on a mug, cushion, jigsaw, blanket and more.</p>
+      <div class="cp-ba">
+        <figure><img src="/example-fish-photo.jpg" alt="Original photo of a fish" loading="lazy"><figcaption>Your photo</figcaption></figure>
+        <figure><img src="/example-fish-cartoon.jpg" alt="The same fish as a cartoon" loading="lazy"><figcaption>Your cartoon ✨</figcaption></figure>
+      </div>
+      <div class="cp-more">
+        <img src="/wud-cartoon-dog.jpg" alt="Dog cartoon example" loading="lazy">
+        <img src="/hamster-cartoon.jpg" alt="Hamster cartoon on a jigsaw" loading="lazy">
+      </div>
+      <div class="cp-steps"><span>1 · Upload a photo</span><span>2 · See it as a cartoon, free</span><span>3 · Put it on a gift</span></div>
+      <a class="cp-cta" href="/cartoon" onclick="try{gtag('event','home_cartoon_cta')}catch(e){}">Cartoon my pet, free preview →</a>
+      <p class="cp-fine">Free UK delivery on gifts · See it before you pay</p>
+    </section>
 <a class="yr-strip" href="/shop-gift-cards"><span class="yr-k">🎁 GIFT CARDS · ANY OCCASION · 365 DAYS A YEAR</span><span class="yr-t">Birthdays, thank-yous, anniversaries, new babies, “just because”. Emailed in minutes, never too late. They choose their own personalised gift.</span><span class="yr-b">Send a gift card →</span></a>
     <div class="lx-trust"><span>✓ See your design before you pay</span><span>✓ Free UK delivery</span><span>✓ Secure checkout</span><span>✓ Family business, UK</span></div>
     <div class="rv-strip"></div>
@@ -292,5 +348,33 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
 <script src="/reviews-strip.js?v=8" defer></script>
 <script src="/xmas-sack-hero.js?v=1" defer></script>
 <script src="/giftwrap-popup.js?v=5" defer></script>
+<script>
+(function(){
+  var box=document.getElementById("dlBox"); if(!box) return;
+  var now=Date.now(), free=Date.parse("2026-12-12T23:59:59Z"), end=Date.parse("2026-12-25T00:00:00Z");
+  if(now>=end) return;
+  var h=document.getElementById("dlH"), cd=document.getElementById("dlCd"), rows=document.getElementById("dlRows");
+  var late=[["🎅","Jumpers &amp; clothing","14 Dec"],["☕","Mugs","16 Dec"],["🎁","Wrapping paper &amp; cards","17 Dec"],["🖼️","Small canvases","18 Dec"]];
+  function render(){
+    var t=Date.now(), left=free-t;
+    if(left>0){
+      var d=Math.floor(left/864e5), hh=Math.floor(left%864e5/36e5), mm=Math.floor(left%36e5/6e4), ss=Math.floor(left%6e4/1e3);
+      h.textContent="FREE UK delivery ends 12 December";
+      cd.innerHTML=[[d,"days"],[hh,"hrs"],[mm,"mins"],[ss,"secs"]].map(function(x){return "<div><b>"+String(x[0]).padStart(2,"0")+"</b><small>"+x[1]+"</small></div>"}).join("");
+      rows.innerHTML='<div class="dl-r"><i>🚚</i><span><b>Order by 12 December</b> for free UK delivery before Christmas.</span></div><div class="dl-r"><i>⏳</i><span>Miss it? <b>Late Christmas delivery +£7.99</b> at checkout keeps some gifts in time.</span></div><div class="dl-r"><i>🎁</i><span><b>Gift cards</b> arrive by email in minutes, never too late.</span></div>';
+    } else if(t>Date.parse("2026-12-18T23:59:59Z")){
+      h.textContent="Too late for delivery? Send a gift card";
+      cd.innerHTML="";
+      rows.innerHTML='<div class="dl-r"><i>🎁</i><span><b>Gift cards</b> arrive by email in minutes, so they are never too late.</span></div>';
+    } else {
+      h.textContent="Late Christmas delivery is on";
+      cd.innerHTML="";
+      rows.innerHTML=late.map(function(x){return '<div class="dl-r"><i>'+x[0]+'</i><span><b>'+x[1]+'</b>: order by '+x[2]+' with <b>Late Christmas delivery +£7.99</b></span></div>'}).join("")+'<div class="dl-r"><i>🎁</i><span><b>Gift cards</b> arrive by email in minutes, never too late.</span></div>';
+    }
+    box.hidden=false;
+  }
+  render(); setInterval(render,1000);
+})();
+</script>
 </body>
 </html>
