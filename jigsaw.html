@@ -70,6 +70,12 @@
     <h2>1. Choose your photo</h2>
     <input type="file" id="file" accept="image/*" style="display:none">
     <button class="jg-btn jg-alt" id="pick">📸 Pick your photo</button>
+    <div class="jg-cartoon" id="cbox" style="display:none">
+      <label style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:700;color:#fff">
+        <input type="checkbox" id="cb" style="width:20px;height:20px"> ✨ Turn it into a cartoon (FREE until 24 Dec, then £1.99)
+      </label>
+      <p class="jg-status" id="cstatus"></p>
+    </div>
   </div>
 
   <div class="jg-step">
@@ -93,7 +99,6 @@
     <div class="jg-perks"><span>🇬🇧 UK family business</span><span>🚚 Free UK delivery</span><span>🧩 Printed and cut to order</span></div>
   </div>
 
-  <div class="jg-cartoon">Want your photo turned into a <b>cartoon</b> first? <a href="/kids.html">Add the cartoon option here →</a></div>
 </div>
 
 <div id="ftr"></div>
@@ -112,7 +117,7 @@ const SIZES = [
 let cur = SIZES[1];
 const W = 900, H = 675;
 const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
-let img = null, photoData = null, anim = null;
+let img = null, origImg = null, photoData = null, anim = null, cartoonOn = false;
 
 // ---------- jigsaw geometry ----------
 function rng(seed){ let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -243,14 +248,30 @@ SIZES.forEach(s => {
 const buy = document.getElementById("buy"), status = document.getElementById("status");
 function updateBuy(){
   if (!photoData){ buy.disabled = true; buy.textContent = "Pick a photo to order"; return; }
-  buy.disabled = false; buy.textContent = `Order this ${cur.pieces}-piece jigsaw — ${cur.price}`;
+  buy.disabled = false; buy.textContent = `Order this ${cur.pieces}-piece ${cartoonOn ? 'cartoon ' : ''}jigsaw — ${cur.price}`;
 }
 document.getElementById("pick").onclick = () => document.getElementById("file").click();
 document.getElementById("file").onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;
   photoData = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
-  const im = new Image(); im.onload = () => { img = im; document.getElementById("note").textContent = "Your photo, cut into a jigsaw. Tap “Piece it together” to watch it build."; updateBuy(); showCut(); setTimeout(play, 500); try{gtag('event','jigsaw_photo')}catch(e){} };
+  const im = new Image(); im.onload = () => { img = im; origImg = im; cartoonOn = false; document.getElementById("cb").checked = false; document.getElementById("cstatus").textContent = ""; document.getElementById("cbox").style.display = "block"; document.getElementById("note").textContent = "Your photo, cut into a jigsaw. Tap “Piece it together” to watch it build."; updateBuy(); showCut(); setTimeout(play, 500); try{gtag('event','jigsaw_photo')}catch(e){} };
   im.src = photoData; status.textContent = "";
+};
+document.getElementById("cb").onchange = async (e) => {
+  const st = document.getElementById("cstatus"); st.style.color = "#ccc";
+  if (!e.target.checked){ cartoonOn = false; img = origImg; st.textContent = ""; updateBuy(); showCut(); return; }
+  if (!photoData){ e.target.checked = false; st.textContent = "Please pick a photo first."; return; }
+  cartoonOn = true; updateBuy(); st.textContent = "Making your free cartoon preview...";
+  try {
+    const mime = (photoData.match(/^data:([^;]+);/) || [])[1] || "image/jpeg";
+    const res = await fetch(`${API_BASE}/api/cartoonify`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ base64Image: photoData, mimeType: mime, watermark: true }) });
+    const data = await res.json();
+    if (data.alreadyUsed){ st.textContent = "You've used your free preview. The cartoon will still be added to your jigsaw when you order."; return; }
+    if (!res.ok || !data.base64Image) throw new Error(data.error || "No preview");
+    const ci = new Image(); ci.onload = () => { if (cartoonOn){ img = ci; st.style.color = "#8bc34a"; st.textContent = "✅ Here's your cartoon jigsaw preview!"; showCut(); setTimeout(play, 400); } };
+    ci.src = `data:${data.mimeType};base64,${data.base64Image}`;
+  } catch (err){ st.textContent = "Couldn't make a preview just now. The cartoon will still be added to your jigsaw when you order."; }
 };
 document.getElementById("cut").onclick = showCut;
 document.getElementById("play").onclick = play;
@@ -261,7 +282,7 @@ buy.onclick = async () => {
     try{gtag('event','jigsaw_buy',{pieces:cur.pieces})}catch(e){}
     const res = await fetch(`${API_BASE}/api/stripe/checkout`, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sku: cur.sku, photoBase64: photoData,
+      body: JSON.stringify({ sku: cur.sku, photoBase64: photoData, ...(cartoonOn ? { addCartoon: true } : {}),
         successUrl: window.location.origin + "/?order=success&session_id={CHECKOUT_SESSION_ID}", cancelUrl: window.location.href })
     });
     const data = await res.json();
