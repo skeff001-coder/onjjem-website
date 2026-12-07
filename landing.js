@@ -131,10 +131,9 @@ function ONJJEM_countdownHtml() {
 function ONJJEM_offerBarHtml() {
   const t = Date.now(), us = ONJJEM_isUS();
   if (t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z")) {
-    const last = Date.parse(us ? "2026-12-08T23:59:59-05:00" : "2026-12-12T23:59:59Z");
+    const last = Date.parse(us ? "2026-12-06T23:59:59-05:00" : "2026-12-12T23:59:59Z");
     const free = us ? "Cartoon always FREE" : "FREE Christmas cartoon on every gift";
     const msg = t <= last ? `🎄 ${free} · Order by ${us ? "December 8 (hoodies, T-shirts &amp; mugs: December 10)" : "12 December"} for Christmas delivery`
-      : (us && t <= Date.parse("2026-12-10T23:59:59-05:00")) ? `🎄 Still time for Christmas: hoodies, T-shirts &amp; mugs by December 10 · or <a href="/us/gift-cards" style="color:inherit;text-decoration:underline">send a gift card instantly</a>`
       : (!us && t <= Date.parse("2026-12-18T23:59:59Z")) ? `🎄 Missed free delivery? Choose <b>Late Christmas delivery +£7.99</b> at checkout: jumpers by 14 Dec · mugs by 16 Dec · wrapping paper &amp; cards by 17 Dec · small canvases by 18 Dec · or <b>Next-day delivery +£14.99</b> on cards &amp; wrapping paper until 19 Dec`
       : `🎄 Too late for delivery? <a href="${us ? "/us/gift-cards" : "/gift-cards"}" style="color:inherit;text-decoration:underline">Send a gift card instantly</a>`;
     return `<div class="offer-bar">${msg}</div>`;
