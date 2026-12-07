@@ -26,28 +26,28 @@
   .page-header { text-align:center; padding:2.2rem 1.5rem 1rem; }
   .page-header h1 { color:#d4af37; font-size:2rem; margin-bottom:0.5rem; }
   .page-header p { color:#ccc; max-width:620px; margin:0 auto; }
-  .wrap { max-width:860px; margin:0 auto; padding:0.5rem 1.2rem 3rem; }
-  .stage { background:#1d1d1d; border:2px solid #d4af37; border-radius:14px; padding:12px; }
+  .jg-wrap { max-width:860px; margin:0 auto; padding:0.5rem 1.2rem 3rem; }
+  .jg-stage { background:#1d1d1d; border:2px solid #d4af37; border-radius:14px; padding:12px; }
   canvas#cv { width:100%; height:auto; display:block; border-radius:8px; background:#111; }
-  .note { color:#aaa; font-size:0.78rem; text-align:center; margin-top:0.6rem; line-height:1.4; }
-  .step { margin-top:1.4rem; }
-  .step h2 { color:#d4af37; font-size:1.05rem; margin-bottom:0.6rem; }
-  .btn { display:block; width:100%; background:#d4af37; color:#1a1a1a; font-weight:800; padding:0.95rem; border:none; border-radius:8px; cursor:pointer; font-size:1rem; }
-  .btn:hover { background:#e5c158; }
-  .btn.alt { background:#8e7cc3; color:#fff; }
-  .btn.ghost { background:transparent; color:#d4af37; border:2px solid #d4af37; }
-  .btn:disabled { opacity:0.5; cursor:not-allowed; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
-  .sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.6rem; }
-  .size { background:#3a3a3a; border:2px solid #555; color:#fff; border-radius:10px; padding:0.7rem 0.5rem; cursor:pointer; text-align:center; }
-  .size b { display:block; font-size:1.05rem; }
-  .size small { display:block; color:#bbb; font-size:0.72rem; margin-top:2px; }
-  .size span { display:block; color:#d4af37; font-weight:700; margin-top:4px; }
-  .size.on { border-color:#d4af37; background:#4a4430; }
-  .status { font-size:0.85rem; margin-top:0.6rem; min-height:16px; text-align:center; }
-  .perks { display:flex; flex-wrap:wrap; gap:0.5rem 1rem; justify-content:center; color:#ccc; font-size:0.82rem; margin-top:1rem; }
-  .cartoon { margin-top:1.4rem; background:#333; border-radius:10px; padding:0.9rem; text-align:center; font-size:0.88rem; color:#ddd; }
-  .cartoon a { color:#d4af37; font-weight:700; }
+  .jg-note { color:#aaa; font-size:0.78rem; text-align:center; margin-top:0.6rem; line-height:1.4; }
+  .jg-step { margin-top:1.4rem; }
+  .jg-step h2 { color:#d4af37; font-size:1.05rem; margin-bottom:0.6rem; }
+  .jg-btn { display:block; width:100%; background:#d4af37; color:#1a1a1a; font-weight:800; padding:0.95rem; border:none; border-radius:8px; cursor:pointer; font-size:1rem; }
+  .jg-btn:hover { background:#e5c158; }
+  .jg-btn.jg-alt { background:#8e7cc3; color:#fff; }
+  .jg-btn.jg-ghost { background:transparent; color:#d4af37; border:2px solid #d4af37; }
+  .jg-btn:disabled { opacity:0.5; cursor:not-allowed; }
+  .jg-row { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
+  .jg-sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.6rem; }
+  .jg-size { background:#3a3a3a; border:2px solid #555; color:#fff; border-radius:10px; padding:0.7rem 0.5rem; cursor:pointer; text-align:center; }
+  .jg-size b { display:block; font-size:1.05rem; }
+  .jg-size small { display:block; color:#bbb; font-size:0.72rem; margin-top:2px; }
+  .jg-size span { display:block; color:#d4af37; font-weight:700; margin-top:4px; }
+  .jg-size.jg-on { border-color:#d4af37; background:#4a4430; }
+  .jg-status { font-size:0.85rem; margin-top:0.6rem; min-height:16px; text-align:center; }
+  .jg-perks { display:flex; flex-wrap:wrap; gap:0.5rem 1rem; justify-content:center; color:#ccc; font-size:0.82rem; margin-top:1rem; }
+  .jg-cartoon { margin-top:1.4rem; background:#333; border-radius:10px; padding:0.9rem; text-align:center; font-size:0.88rem; color:#ddd; }
+  .jg-cartoon a { color:#d4af37; font-weight:700; }
 </style>
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
 <link rel="stylesheet" href="/basket.css">
@@ -62,38 +62,38 @@
   <p>Pick a photo, see it cut into a jigsaw, then watch it come together. Your photo stays on your device until you order.</p>
 </div>
 
-<div class="wrap">
-  <div class="stage"><canvas id="cv" width="900" height="675"></canvas></div>
-  <p class="note" id="note">This is a sample picture. Choose your own photo below.</p>
+<div class="jg-wrap">
+  <div class="jg-stage"><canvas id="cv" width="900" height="675"></canvas></div>
+  <p class="jg-note" id="note">This is a sample picture. Choose your own photo below.</p>
 
-  <div class="step">
+  <div class="jg-step">
     <h2>1. Choose your photo</h2>
     <input type="file" id="file" accept="image/*" style="display:none">
-    <button class="btn alt" id="pick">📸 Pick your photo</button>
+    <button class="jg-btn jg-alt" id="pick">📸 Pick your photo</button>
   </div>
 
-  <div class="step">
+  <div class="jg-step">
     <h2>2. Choose how many pieces</h2>
-    <div class="sizes" id="sizes"></div>
+    <div class="jg-sizes" id="sizes"></div>
   </div>
 
-  <div class="step">
+  <div class="jg-step">
     <h2>3. Watch it come together</h2>
-    <div class="row">
-      <button class="btn ghost" id="cut">See the cut lines</button>
-      <button class="btn" id="play">▶ Piece it together</button>
+    <div class="jg-row">
+      <button class="jg-btn jg-ghost" id="cut">See the cut lines</button>
+      <button class="jg-btn" id="play">▶ Piece it together</button>
     </div>
-    <p class="note">The animation is an illustration of how it comes together. The cut lines show your chosen piece count. Your photo is cropped to fit, so keep the important part near the middle.</p>
+    <p class="jg-note">The animation is an illustration of how it comes together. The cut lines show your chosen piece count. Your photo is cropped to fit, so keep the important part near the middle.</p>
   </div>
 
-  <div class="step">
+  <div class="jg-step">
     <h2>4. Order it</h2>
-    <button class="btn" id="buy" disabled>Pick a photo to order</button>
-    <p class="status" id="status"></p>
-    <div class="perks"><span>🇬🇧 UK family business</span><span>🚚 Free UK delivery</span><span>🧩 Printed and cut to order</span></div>
+    <button class="jg-btn" id="buy" disabled>Pick a photo to order</button>
+    <p class="jg-status" id="status"></p>
+    <div class="jg-perks"><span>🇬🇧 UK family business</span><span>🚚 Free UK delivery</span><span>🧩 Printed and cut to order</span></div>
   </div>
 
-  <div class="cartoon">Want your photo turned into a <b>cartoon</b> first? <a href="/kids.html">Add the cartoon option here →</a></div>
+  <div class="jg-cartoon">Want your photo turned into a <b>cartoon</b> first? <a href="/kids.html">Add the cartoon option here →</a></div>
 </div>
 
 <div id="ftr"></div>
@@ -235,9 +235,9 @@ function play(){
 // ---------- UI ----------
 const sizesEl = document.getElementById("sizes");
 SIZES.forEach(s => {
-  const b = document.createElement("button"); b.type = "button"; b.className = "size" + (s === cur ? " on" : "");
+  const b = document.createElement("button"); b.type = "button"; b.className = "jg-size" + (s === cur ? " jg-on" : "");
   b.innerHTML = `<b>${s.pieces} pieces</b><small>${s.name}</small><span>${s.price}</span>`;
-  b.onclick = () => { cur = s; [...sizesEl.children].forEach(c => c.classList.remove("on")); b.classList.add("on"); updateBuy(); showCut(); try{gtag('event','jigsaw_size',{pieces:s.pieces})}catch(e){} };
+  b.onclick = () => { cur = s; [...sizesEl.children].forEach(c => c.classList.remove("jg-on")); b.classList.add("jg-on"); updateBuy(); showCut(); try{gtag('event','jigsaw_size',{pieces:s.pieces})}catch(e){} };
   sizesEl.appendChild(b);
 });
 const buy = document.getElementById("buy"), status = document.getElementById("status");
