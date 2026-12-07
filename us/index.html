@@ -169,7 +169,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/us/"+m[h]);
 </main>
 
 <div id="ftr"></div>
-<script>(function(){var el=document.getElementById("usCount");if(!el)return;var d=Math.ceil((Date.parse("2026-12-25T00:00:00-05:00")-Date.now())/864e5),o=Math.ceil((Date.parse("2026-12-08T23:59:59-05:00")-Date.now())/864e5);if(d>0)el.textContent="🎅 "+d+" sleeps till Christmas!"+(o>0?" · "+o+"d to order":"");})();</script>
+<script>(function(){var el=document.getElementById("usCount");if(!el)return;var d=Math.ceil((Date.parse("2026-12-25T00:00:00-05:00")-Date.now())/864e5),n=new Date(),o=Math.round((Date.UTC(2026,11,8)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);if(d>0)el.textContent="🎅 "+d+" sleeps till Christmas!"+(o>1?" · "+o+" days left to order":o==1?" · 1 day left to order":o==0?" · LAST DAY to order":"");})();</script>
 <script>window.ONJJEM_REGION = "us";</script>
 <script src="/landing.js?v=20261206b"></script>
 <script>
