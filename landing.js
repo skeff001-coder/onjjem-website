@@ -763,6 +763,12 @@ function ONJJEM_openTextMaker(aspect, onDone) {
 }
 
 function ONJJEM_renderLanding(P) {
+  // P.scenic: offer the shared scenery pictures behind one small "tap to browse" box.
+  if (P.scenic && window.ONJJEM_SCENIC && !P.designs) {
+    P.designs = window.ONJJEM_SCENIC; P.designsCollapsed = true;
+    P.designsLabel = P.designsLabel || "🏔️ Scenic pictures available, tap to browse";
+    P.options.forEach(o => { if (o.designs === undefined) o.designs = true; });
+  }
   const app = document.getElementById("app");
   const opts = P.options;
   let selected = Math.max(0, opts.findIndex(o => o.default));
@@ -813,8 +819,8 @@ function ONJJEM_renderLanding(P) {
         <div class="upload" id="uploadBox" role="button" tabindex="0"${P.designsOnly ? ' style="display:none"' : ""}></div>
         ${P.textButton ? `<button type="button" class="btn btn-ghost" id="typeBtn" style="width:100%;margin-top:0.6rem">✏️ ${esc(P.textButton)}</button>` : ""}
         ${P.designs ? `<div id="designWrap" style="display:none;margin-top:0.9rem">
-          <span style="font-weight:700;display:block;margin-bottom:0.45rem">${esc(P.designsLabel || "…or pick one of our designs 👇")}</span>
-          <div class="design-grid">${P.designs.map((d, i) => `<button type="button" class="design-tile" data-d="${i}"><img src="${d.thumb}" alt="${esc(d.name)}" loading="lazy"${P.designAspect ? ` style="aspect-ratio:${P.designAspect}"` : ""}><span>${esc(d.name)}</span></button>`).join("")}</div>
+          ${P.designsCollapsed ? `<button type="button" class="btn btn-ghost" id="designToggle" style="width:100%;padding:0.7rem;font-size:0.95rem">${esc(P.designsLabel)} ▾</button>` : `<span style="font-weight:700;display:block;margin-bottom:0.45rem">${esc(P.designsLabel || "…or pick one of our designs 👇")}</span>`}
+          <div class="design-grid"${P.designsCollapsed ? ' id="designGrid" style="display:none;margin-top:0.6rem"' : ""}>${P.designs.map((d, i) => `<button type="button" class="design-tile" data-d="${i}"><img src="${d.thumb}" alt="${esc(d.name)}" loading="lazy"${P.designAspect ? ` style="aspect-ratio:${P.designAspect}"` : ""}><span>${esc(d.name)}</span></button>`).join("")}</div>
         </div>` : ""}
         <div id="orientWrap" style="display:none;margin-top:0.7rem">
           <span style="font-weight:700;display:block;margin-bottom:0.35rem">Which way round?</span>
@@ -968,6 +974,8 @@ function ONJJEM_renderLanding(P) {
       refreshPhoto();
     }
   }
+  const designToggle = document.getElementById("designToggle");
+  if (designToggle) designToggle.addEventListener("click", () => { const g = document.getElementById("designGrid"); g.style.display = g.style.display === "none" ? "" : "none"; });
   if (designWrap) designWrap.querySelectorAll(".design-tile").forEach(t => t.addEventListener("click", async () => {
     const d = P.designs[Number(t.dataset.d)];
     designWrap.querySelectorAll(".design-tile").forEach(x => x.classList.toggle("picked", x === t));
