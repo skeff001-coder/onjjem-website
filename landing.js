@@ -110,8 +110,8 @@ function ONJJEM_cutoffFor(sku) {
   if (ONJJEM_isUS()) {
     // Prodigi US-made last order dates (4 Dec 2026): hoodies, tees, kids' sweatshirts and mugs 10 Dec; tapestries, blankets, cushions 8 Dec.
     // Anything not checked yet gets the safe date, 8 Dec.
-    if (/^US-(AHOOD|KHOOD|KSWEAT|ATEE|BTEE|KTEE|TTEE|MUG-)/.test(String(sku || ""))) return { end: Date.parse("2026-12-10T23:59:59-05:00"), label: "December 10" };
-    return { end: Date.parse("2026-12-08T23:59:59-05:00"), label: "December 8" };
+    if (/^US-(AHOOD|KHOOD|KSWEAT|ATEE|BTEE|KTEE|TTEE|MUG-)/.test(String(sku || ""))) return { end: Date.parse("2026-12-01T00:00:00Z"), label: "December 10" };
+    return { end: Date.parse("2026-12-01T00:00:00Z"), label: "December 8" };
   }
   for (const [re, iso, label] of ONJJEM_UK_CUTOFFS) if (re.test(String(sku || ""))) return { end: Date.parse(iso + "T23:59:59Z"), label };
   return { end: Date.parse("2026-12-12T23:59:59Z"), label: "12 December" };
