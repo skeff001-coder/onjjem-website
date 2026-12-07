@@ -50,10 +50,25 @@ window.PAGE = {
   cartoon: true,
   photoFirst: true,
   photoHint: "A clear, bright photo works best. Bigger blankets need a sharper photo.",
+  designsLabel: "…or pick one of our scenery designs 👇",
+  designs: [
+    { name: "Irish cliffs at sunset", img: "/products/designs/tap-cliffs-1.jpg", thumb: "/products/designs/tap-cliffs-1-thumb.jpg" }
+    ,{ name: "Tower Bridge at sunset", img: "/products/designs/tap-tower-bridge.jpg", thumb: "/products/designs/tap-tower-bridge-thumb.jpg" }
+    ,{ name: "Iceland northern lights", img: "/products/designs/tap-iceland.jpg", thumb: "/products/designs/tap-iceland-thumb.jpg" }
+    ,{ name: "Swiss Alps village", img: "/products/designs/tap-swiss.jpg", thumb: "/products/designs/tap-swiss-thumb.jpg" }
+    ,{ name: "Santorini sunset", img: "/products/designs/tap-santorini.jpg", thumb: "/products/designs/tap-santorini-thumb.jpg" }
+    ,{ name: "Canadian mountain lake", img: "/products/designs/tap-lake.jpg", thumb: "/products/designs/tap-lake-thumb.jpg" }
+    ,{ name: "Grand Canyon sunset", img: "/products/designs/tap-canyon.jpg", thumb: "/products/designs/tap-canyon-thumb.jpg" }
+    ,{ name: "Isle of Skye", img: "/products/designs/tap-skye.jpg", thumb: "/products/designs/tap-skye-thumb.jpg" }
+    ,{ name: "Cherry blossom and Mount Fuji", img: "/products/designs/tap-fuji.jpg", thumb: "/products/designs/tap-fuji-thumb.jpg" }
+    ,{ name: "Amalfi Coast lemons", img: "/products/designs/tap-amalfi.jpg", thumb: "/products/designs/tap-amalfi-thumb.jpg" }
+    ,{ name: "English countryside", img: "/products/designs/tap-cotswold.jpg", thumb: "/products/designs/tap-cotswold-thumb.jpg" }
+    ,{ name: "Scottish Highlands", img: "/products/designs/tap-highlands.jpg", thumb: "/products/designs/tap-highlands-thumb.jpg" }
+  ],
   options: [
-    { sku: "US-BLANKET-M", ratio: [5, 6], orient: true, name: "Fleece blanket — Medium 50×60″", note: "Couch size, super soft premium fleece", price: 69.99, badge: "MOST POPULAR", default: true },
-    { sku: "US-BLANKET-S", ratio: [3, 4], orient: true, name: "Fleece blanket — Small 30×40″", note: "Baby, kids and lap size", price: 49.99 },
-    { sku: "US-BLANKET-L", ratio: [3, 4], orient: true, name: "Fleece blanket — Large 60×80″", note: "Big enough for the whole family", price: 89.99 }
+    { sku: "US-BLANKET-M", ratio: [5, 6], orient: true, designs: true, name: "Fleece blanket — Medium 50×60″", note: "Couch size, super soft premium fleece", price: 69.99, badge: "MOST POPULAR", default: true },
+    { sku: "US-BLANKET-S", ratio: [3, 4], orient: true, designs: true, name: "Fleece blanket — Small 30×40″", note: "Baby, kids and lap size", price: 49.99 },
+    { sku: "US-BLANKET-L", ratio: [3, 4], orient: true, designs: true, name: "Fleece blanket — Large 60×80″", note: "Big enough for the whole family", price: 89.99 }
   ],
   faq: [
     ["Is there anything you can't print?", "Please only send photos you have the right to use. We can't print sports team logos, brand logos, characters from movies and TV, or anything offensive."],
