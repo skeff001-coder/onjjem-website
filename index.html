@@ -226,7 +226,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 
   <section class="wrap" id="shop">
     <div class="dl-box" id="dlBox" hidden>
-      <p class="dl-k">GET IT IN TIME FOR CHRISTMAS</p>
+      <p class="dl-k">ORDER FOR CHRISTMAS</p>
       <h2 class="dl-h" id="dlH"></h2>
       <div class="dl-cd" id="dlCd"></div>
       <div class="dl-rows" id="dlRows"></div>
@@ -323,7 +323,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261207e"></script>
+<script src="/landing.js?v=20261209a"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();
@@ -370,7 +370,7 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
 })();
 </script>
 <script src="/reviews-strip.js?v=8" defer></script>
-<script src="/xmas-sack-hero.js?v=1" defer></script>
+<script src="/xmas-sack-hero.js?v=20261209a" defer></script>
 <script src="/giftwrap-popup.js?v=7" defer></script>
 <script>
 (function(){
@@ -385,7 +385,7 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
       var d=Math.floor(left/864e5), hh=Math.floor(left%864e5/36e5), mm=Math.floor(left%36e5/6e4), ss=Math.floor(left%6e4/1e3);
       h.textContent="FREE UK delivery ends 12 December";
       cd.innerHTML=[[d,"days"],[hh,"hrs"],[mm,"mins"],[ss,"secs"]].map(function(x){return "<div><b>"+String(x[0]).padStart(2,"0")+"</b><small>"+x[1]+"</small></div>"}).join("");
-      rows.innerHTML='<div class="dl-r"><i>🚚</i><span><b>Order by 12 December</b> for free UK delivery before Christmas.</span></div><div class="dl-r"><i>⏳</i><span>Miss it? <b>Late Christmas delivery +£7.99</b> at checkout keeps some gifts in time.</span></div><div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, never too late.</span></div>';
+      rows.innerHTML='<div class="dl-r"><i>🚚</i><span><b>Order by 12 December</b> for the best chance of free UK delivery before Christmas.</span></div><div class="dl-r"><i>⏳</i><span>Miss it? <b>Late Christmas delivery +£7.99</b> at checkout gives some gifts the best chance of arriving in time.</span></div><div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, never too late.</span></div>';
     } else if(t>Date.parse("2026-12-18T23:59:59Z")){
       h.textContent="Too late for delivery? Send a gift card";
       cd.innerHTML="";

@@ -133,7 +133,7 @@ function ONJJEM_offerBarHtml() {
   if (t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z")) {
     const last = Date.parse(us ? "2026-12-01T00:00:00Z" : "2026-12-12T23:59:59Z");
     const free = us ? "Cartoon always FREE" : "FREE Christmas cartoon on every gift";
-    const msg = t <= last ? `🎄 ${free} · Order by ${us ? "December 8 (hoodies, T-shirts &amp; mugs: December 10)" : "12 December"} for Christmas delivery`
+    const msg = t <= last ? `🎄 ${free} · Order by ${us ? "December 8 (hoodies, T-shirts &amp; mugs: December 10)" : "12 December"} for the best chance of Christmas delivery`
       : (!us && t <= Date.parse("2026-12-18T23:59:59Z")) ? `🎄 Missed free delivery? Choose <b>Late Christmas delivery +£7.99</b> at checkout: jumpers by 14 Dec · mugs by 16 Dec · wrapping paper &amp; cards by 17 Dec · small canvases by 18 Dec · or <b>Next-day delivery +£14.99</b> on cards &amp; wrapping paper until 19 Dec`
       : `🎄 Too late for delivery? <a href="${us ? "/us/gift-cards" : "/gift-cards"}" style="color:inherit;text-decoration:underline">Send a gift card instantly</a>`;
     return `<div class="offer-bar">${msg}</div>`;
@@ -1492,9 +1492,9 @@ async function ONJJEM_openBasket() {
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700;text-align:center">🎁 Order by 12 December and we'll email you a code for 10% off your next order</p>` : ""}
         ${nextPct > pct ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700">Add ${items.length === 1 ? "1 more gift to save 10%" : "1 more gift to save 12%"} 🎁</p>` : ""}
         ${items.length ? (() => { const cs = items.map(i => ONJJEM_cutoffFor(i.sku)).sort((x, y) => x.end - y.end)[0]; const now = Date.now();
-          if (now < cs.end) return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#9fe6b4">🎄 Order by ${cs.label} for Christmas delivery</p>`;
-          if (!ONJJEM_isUS()) { const lates = items.map(i => ONJJEM_lateFor(i.sku)); if (lates.every(Boolean)) { const le = lates.sort((x, y) => x.end - y.end)[0]; if (now < le.end) return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#ffd66b">🚚 Free delivery arrives after Christmas. Choose <b>Late Christmas delivery +£7.99</b> at checkout to get it by Christmas (order by ${le.label}).</p>`; } }
-          return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#ffb4a8">⚠️ Past the Christmas delivery date for something in your basket. It will arrive after Christmas.</p>`; })() : ""}
+          if (now < cs.end) return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#9fe6b4">🎄 Order by ${cs.label} for the best chance of Christmas delivery</p>`;
+          if (!ONJJEM_isUS()) { const lates = items.map(i => ONJJEM_lateFor(i.sku)); if (lates.every(Boolean)) { const le = lates.sort((x, y) => x.end - y.end)[0]; if (now < le.end) return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#ffd66b">🚚 Free delivery arrives after Christmas. Choose <b>Late Christmas delivery +£7.99</b> at checkout for the best chance of getting it by Christmas (order by ${le.label}). Delivery dates are estimates.</p>`; } }
+          return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#ffb4a8">⚠️ Past the Christmas delivery date for something in your basket. It is likely to arrive after Christmas.</p>`; })() : ""}
         <button class="cartoon-btn-primary" id="basketCheckout" style="width:100%;margin-top:0.5rem;font-size:1.1rem">Checkout securely →</button>
         ${ONJJEM_remindHtml("remindBasket")}
         <div id="basketStatus" class="cartoon-email-note" style="min-height:1.2em;margin-top:0.4rem"></div>

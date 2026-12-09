@@ -50,7 +50,7 @@
     '</ul>' +
     '<div class="xs-price"><span>Worth over £100, yours for</span> <b>£79.99</b></div>' +
     '<span class="xs-btn">Fill my sack 🎁</span>' +
-    '<span class="xs-small">Every gift made with YOUR photos · Free UK delivery · Order by 12 Dec for Christmas</span>' +
+    '<span class="xs-small">Every gift made with YOUR photos · Free UK delivery · Order by 12 Dec for the best chance of Christmas delivery</span>' +
     '</a>';
   document.querySelectorAll(".xs-mount").forEach(function (m) { m.innerHTML = html; });
 })();
