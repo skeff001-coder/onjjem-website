@@ -788,6 +788,7 @@ function ONJJEM_renderLanding(P) {
         <div class="l-kicker">${esc(P.kicker)}</div>
         <h1>${esc(P.title)}</h1>
         <div class="l-price">${P.heroPrice ? P.heroPrice : (opts.length > 1 ? "From " : "") + money(fromPrice)} <small>· ${ONJJEM_deliveryWord()}</small></div>
+        ${(P.about || P.sub) ? `<p class="l-about">${esc(P.about || P.sub)}</p>` : ""}
       </div>
     </section>`}
 
