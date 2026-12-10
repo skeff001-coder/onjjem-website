@@ -316,8 +316,11 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   ${ONJJEM_countdownHtml()}
-  <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-mugs">☕ Drinkware</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift e-cards</a><a href="/shop-stationery">✏️ Stationery</a><a href="/shop-tattoos">🎨 Tattoos &amp; badges</a><a href="/shop-wall-art">🖼️ Fine wall art</a><a href="/poster-sale">🎸 Posters</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a><a href="/kids">🧸 Kids</a>
+  <button type="button" class="cat-open" aria-expanded="false" aria-controls="catDrawer"><span class="cat-ham">☰</span> Shop by category <span class="cat-arr">›</span></button>
+  <div class="cat-shade" hidden></div>
+  <nav class="cat-drawer" id="catDrawer" aria-label="Gift categories" hidden>
+    <div class="cd-top"><a href="/" class="cd-logo">ONJJEM</a><button type="button" class="cd-x" aria-label="Close menu">×</button></div>
+    <a href="/shop-christmas"><span>Christmas specials</span><i>›</i></a><a href="/shop-mugs"><span>Drinkware</span><i>›</i></a><a href="/shop-pets"><span>Pets</span><i>›</i></a><a href="/shop-jumpers"><span>Jumpers &amp; clothing</span><i>›</i></a><a href="/shop-gift-cards"><span>Gift e-cards</span><i>›</i></a><a href="/shop-stationery"><span>Stationery</span><i>›</i></a><a href="/shop-tattoos"><span>Tattoos &amp; badges</span><i>›</i></a><a href="/shop-wall-art"><span>Fine wall art</span><i>›</i></a><a href="/poster-sale"><span>Posters</span><i>›</i></a><a href="/phone-case"><span>Phone cases</span><i>›</i></a><a href="/shop-home"><span>Home by room</span><i>›</i></a><a href="/shop-fun"><span>Games, fun &amp; party</span><i>›</i></a><a href="/kids"><span>Kids</span><i>›</i></a>
   </nav>`;
 }
 
@@ -1591,3 +1594,17 @@ if (window.PAGE) {
 
 (function(){function mark(){try{var p=location.pathname.replace(/\/$/,"").replace(/\.html$/,"");document.querySelectorAll(".cat-bar a").forEach(function(a){var h=a.getAttribute("href").replace(/\/$/,"");if(h===p||(h==="/christmas"&&0)){a.classList.add("on");a.setAttribute("aria-current","page")}})}catch(e){}}
 if(document.readyState!=="loading")mark();else document.addEventListener("DOMContentLoaded",mark);setTimeout(mark,400);})();
+
+// Slide-out category menu (UK header)
+(function(){
+  function el(s){return document.querySelector(s)}
+  function set(open){var d=el(".cat-drawer"),s=el(".cat-shade"),b=el(".cat-open");if(!d)return;
+    if(open){d.hidden=false;s.hidden=false;requestAnimationFrame(function(){d.classList.add("on");s.classList.add("on")});document.documentElement.style.overflow="hidden"}
+    else{d.classList.remove("on");s.classList.remove("on");setTimeout(function(){d.hidden=true;s.hidden=true},250);document.documentElement.style.overflow=""}
+    if(b)b.setAttribute("aria-expanded",open?"true":"false");
+    if(open){try{gtag("event","menu_open")}catch(e){}}}
+  document.addEventListener("click",function(e){
+    if(e.target.closest(".cat-open")){e.preventDefault();set(true)}
+    else if(e.target.closest(".cd-x")||e.target.closest(".cat-shade")){set(false)}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+})();
