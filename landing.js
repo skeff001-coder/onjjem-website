@@ -85,8 +85,8 @@ function money(p) { return (ONJJEM_isUS() ? "$" : "£") + Number(p).toFixed(2); 
 function ONJJEM_cur() { return ONJJEM_isUS() ? "USD" : "GBP"; }
 function ONJJEM_home() { return ONJJEM_isUS() ? "/us/" : "/"; }
 function ONJJEM_deliveryWord() { return ONJJEM_isUS() ? "free US shipping" : "free UK delivery"; }
-// Christmas special: the cartoon is free on every UK gift from 1 Nov to 24 Dec.
-function ONJJEM_xmasFree() { const t = Date.now(); return t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z"); }
+// Christmas special: the cartoon is free on every UK gift from 1 Nov to 12 Dec.
+function ONJJEM_xmasFree() { const t = Date.now(); return t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-13T00:00:00Z"); }
 if (ONJJEM_xmasFree()) window.ONJJEM_CARTOON_FREE = true;
 // The cartoon is free in the US shop and on Christmas sweatshirts.
 function ONJJEM_cartoonFee(sku, item) { if (ONJJEM_xmasFree()) return 0; return ONJJEM_isUS() || String(sku || "").startsWith("XSWEAT-") || (item && item.cartoonFree) || (!item && window.ONJJEM_CARTOON_FREE) ? 0 : 1.99; }
