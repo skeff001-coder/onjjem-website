@@ -213,6 +213,11 @@
 (function(){var m={"cat-walls":"shop-wall-art","cat-christmas":"shop-christmas","cat-living":"shop-home","cat-home":"shop-home","cat-kitchen":"shop-home","cat-desk":"shop-home","cat-clothing":"shop-clothing","cat-kids":"shop-clothing","cat-games":"shop-clothing","cat-pets":"shop-pets","cat-deals":"shop-christmas","cat-giftcards":"shop-gift-cards"};
 function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g();window.addEventListener("hashchange",g);})();
 </script>
+<style>
+/* Home page: the photo category boxes below do the same job as the 10 text buttons, so show photos first. */
+.cat-bar { display: none !important; }
+.dl-box { margin-top: 1.4rem; }
+</style>
 </head>
 <body>
 <div id="hdr"></div>
@@ -225,13 +230,6 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
   </div></div>
 
   <section class="wrap" id="shop">
-    <div class="dl-box" id="dlBox" hidden>
-      <p class="dl-k">ORDER FOR CHRISTMAS</p>
-      <h2 class="dl-h" id="dlH"></h2>
-      <div class="dl-cd" id="dlCd"></div>
-      <div class="dl-rows" id="dlRows"></div>
-      <a class="dl-btn" href="/shop-christmas">Shop Christmas gifts</a>
-    </div>
         <h1 class="lx-shop" style="margin-top:1rem">Choose a category 👇</h1>
     <p class="qk-sub"><b>Each box opens up to lots more gifts.</b> Tap a box to see everything inside. Every gift is made with your photo, with free UK delivery.</p>
     <div class="qk-grid">
@@ -245,6 +243,13 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
       <a href="/shop-fun"><img src="/home/jigsaw.webp?v=1" alt="" loading="lazy"><span>🧩 Games, fun &amp; party</span></a>
       <a href="/cards"><img src="/cards-giant-sq.webp" alt="" loading="lazy"><span>💌 Cards</span></a>
       <a href="/shop-gift-cards"><img src="/products/gift-ecard-sq.webp" alt="" loading="lazy"><span>🎁 Gift E-Cards</span></a>
+    </div>
+    <div class="dl-box" id="dlBox" hidden>
+      <p class="dl-k">ORDER FOR CHRISTMAS</p>
+      <h2 class="dl-h" id="dlH"></h2>
+      <div class="dl-cd" id="dlCd"></div>
+      <div class="dl-rows" id="dlRows"></div>
+      <a class="dl-btn" href="/shop-christmas">Shop Christmas gifts</a>
     </div>
     <h2 class="wf-h">Who's it for? 🎁</h2>
     <p class="wf-s">Start with the person, we'll show you what works.</p>
@@ -371,7 +376,7 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
 </script>
 <script src="/reviews-strip.js?v=8" defer></script>
 <script src="/xmas-sack-hero.js?v=20261209a" defer></script>
-<script src="/giftwrap-popup.js?v=7" defer></script>
+<script src="/giftwrap-popup.js?v=8" defer></script>
 <script>
 (function(){
   var box=document.getElementById("dlBox"); if(!box) return;
@@ -383,7 +388,7 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
     var t=Date.now(), left=free-t;
     if(left>0){
       var d=Math.floor(left/864e5), hh=Math.floor(left%864e5/36e5), mm=Math.floor(left%36e5/6e4), ss=Math.floor(left%6e4/1e3);
-      h.textContent="FREE UK delivery ends 12 December";
+      h.textContent="Order by 12 December for Christmas";
       cd.innerHTML=[[d,"days"],[hh,"hrs"],[mm,"mins"],[ss,"secs"]].map(function(x){return "<div><b>"+String(x[0]).padStart(2,"0")+"</b><small>"+x[1]+"</small></div>"}).join("");
       rows.innerHTML='<div class="dl-r"><i>🚚</i><span><b>Order by 12 December</b> for the best chance of free UK delivery before Christmas.</span></div><div class="dl-r"><i>⏳</i><span>Miss it? <b>Late Christmas delivery +£7.99</b> at checkout gives some gifts the best chance of arriving in time.</span></div><div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, never too late.</span></div>';
     } else if(t>Date.parse("2026-12-18T23:59:59Z")){

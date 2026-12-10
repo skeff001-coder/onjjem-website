@@ -1,5 +1,7 @@
-/* Homepage popup for the face wrapping paper deal (UK only, until 12 Dec 2026).
-   Shows once a day per visitor, a couple of seconds after the page opens. */
+/* Homepage offer card for the face wrapping paper deal (UK only, until 12 Dec 2026).
+   A small card slides up at the bottom of the screen once the visitor has started
+   browsing (scrolled a little, or after 12 seconds). It never covers the page.
+   Shows once a day per visitor. */
 (function () {
   try {
     if (Date.now() > Date.parse("2026-12-13T00:00:00Z")) return;
@@ -10,29 +12,55 @@
     try { last = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) {}
     if (Date.now() - last < 24 * 3600 * 1000) return;
 
-    setTimeout(function () {
-      if (document.getElementById("gwPopup") || document.getElementById("basketPanel")) return;
+    var shown = false, timer = null;
+    function onScroll() { if (window.pageYOffset > 500) show(); }
+
+    function show() {
+      if (shown) return;
+      shown = true;
+      window.removeEventListener("scroll", onScroll);
+      if (timer) clearTimeout(timer);
+      if (document.getElementById("gwCard") || document.getElementById("basketPanel")) return;
+
+      var st = document.createElement("style");
+      st.textContent =
+        "#gwCard{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9990;max-width:460px;margin:0 auto;" +
+        "display:flex;align-items:center;gap:.7rem;padding:.6rem 2.2rem .6rem .6rem;background:#3a120c;border:1.5px solid #FFC83D;border-radius:14px;" +
+        "box-shadow:0 10px 30px rgba(0,0,0,.55);color:#fff;font-family:inherit;transform:translateY(140%);transition:transform .35s ease}" +
+        "#gwCard.on{transform:translateY(0)}" +
+        "#gwCard img{width:62px;height:62px;border-radius:10px;object-fit:cover;flex:none}" +
+        "#gwCard .gw-t{font-weight:800;font-size:1rem;line-height:1.2;margin:0}" +
+        "#gwCard .gw-s{font-size:.85rem;color:#f3e3c0;margin:.15rem 0 0;line-height:1.3}" +
+        "#gwCard .gw-go{flex:none;background:#FFC83D;color:#2a1a00;font-weight:800;font-size:.9rem;padding:.55rem .8rem;border-radius:10px;text-decoration:none;white-space:nowrap}" +
+        "#gwCard .gw-x{position:absolute;top:4px;right:4px;width:30px;height:30px;border:none;background:transparent;color:#f3e3c0;font-size:1.3rem;line-height:1;cursor:pointer}" +
+        "@media (prefers-reduced-motion:reduce){#gwCard{transition:none}}";
+      document.head.appendChild(st);
+
       var o = document.createElement("div");
-      o.id = "gwPopup";
-      o.setAttribute("role", "dialog");
-      o.setAttribute("aria-modal", "true");
+      o.id = "gwCard";
+      o.setAttribute("role", "region");
       o.setAttribute("aria-label", "Face wrapping paper offer");
-      o.style.cssText = "position:fixed;inset:0;z-index:99999;background:#1a0d08;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden";
       o.innerHTML =
-        '<button id="gwClose" type="button" aria-label="Close" style="position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font-size:28px;line-height:1;cursor:pointer">×</button>' +
-        '<a id="gwGo" href="/giftwrap?deal=3" aria-label="Make my wrapping paper" style="display:block;height:100%;max-width:100%;aspect-ratio:900/1449;position:relative"><picture><source srcset="/giftwrap-popup-v2.webp" type="image/webp"><img src="/giftwrap-popup-v2.jpg" alt="Wrap it in their face: 3 giant rolls, 3 different photos, free UK delivery, only £39.99, save £20" style="display:block;width:100%;height:100%;object-fit:contain"></picture></a>' +
-        '<button id="gwNo" type="button" style="position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;background:rgba(0,0,0,.55);border:none;color:#fff;text-decoration:underline;font-size:.95rem;padding:8px 16px;border-radius:999px;cursor:pointer">No thanks</button>';
+        '<img src="/giftwrap-dog.jpg?v=1" alt="">' +
+        '<div style="flex:1;min-width:0"><p class="gw-t">🎁 Wrap it in their face!</p>' +
+        '<p class="gw-s">3 rolls, 3 different photos: £39.99. Free UK delivery.</p></div>' +
+        '<a class="gw-go" href="/giftwrap?deal=3">See it</a>' +
+        '<button class="gw-x" type="button" aria-label="Close">×</button>';
       document.body.appendChild(o);
-      document.documentElement.style.overflow = "hidden";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { o.className = "on"; }); });
+
       try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-      try { gtag("event", "view_promotion", { promotion_name: "giftwrap_popup" }); } catch (e) {}
-      function close() { o.remove(); document.documentElement.style.overflow = ""; }
-      o.querySelector("#gwClose").onclick = close;
-      o.querySelector("#gwNo").onclick = close;
-      o.querySelector("#gwGo").addEventListener("click", function () {
-        try { gtag("event", "select_promotion", { promotion_name: "giftwrap_popup" }); } catch (e) {}
+      try { gtag("event", "view_promotion", { promotion_name: "giftwrap_card" }); } catch (e) {}
+
+      function close() { o.className = ""; setTimeout(function () { o.remove(); }, 400); }
+      o.querySelector(".gw-x").onclick = close;
+      o.querySelector(".gw-go").addEventListener("click", function () {
+        try { gtag("event", "select_promotion", { promotion_name: "giftwrap_card" }); } catch (e) {}
       });
       document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
-    }, 2500);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    timer = setTimeout(show, 12000);
   } catch (e) {}
 })();
