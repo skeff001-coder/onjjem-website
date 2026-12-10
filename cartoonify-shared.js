@@ -1,3 +1,5 @@
+// Christmas cartoon style is offered on every product until Boxing Day.
+function ONJJEM_xmasSeason() { return Date.now() < Date.parse("2026-12-26T00:00:00Z"); }
 // Giveaway entrants get the cartoon free until 30 Nov 2026 (server double-checks the email).
 (function(){try{var g=JSON.parse(localStorage.getItem('onjjem_gw')||'null');if(g&&g.email&&Date.now()<Date.parse('2026-11-30T23:59:59Z')){window.ONJJEM_CARTOON_FREE=true;window.ONJJEM_GW_EMAIL=g.email;}}catch(e){}})();
 // ── Faster cartoons: send a smaller copy of the photo to the cartoon maker ──
@@ -130,6 +132,7 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
       <p class="cartoon-email-note">Free to preview first. No obligation, no risk — just tap below and see the magic.</p>
       ${canPick ? `<div data-role="stylepick" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px">
         <button type="button" data-style="${baseStyle}" class="cartoon-btn-secondary" style="border:2px solid #F3D078;font-weight:800">${baseLabel}</button>
+        ${ONJJEM_xmasSeason() && !isChristmas && !isHalloween ? `<button type="button" data-style="christmas" class="cartoon-btn-secondary" style="font-weight:800">🎄 Christmas</button>` : ""}
         <button type="button" data-style="royal" class="cartoon-btn-secondary" style="font-weight:800">👑 Royal</button>
       </div><p class="cartoon-email-note" style="margin:0 0 4px;font-size:12px">Royal: crowns, velvet robes and a palace, for pets and people!</p>` : ""}
       <button class="cartoon-btn-primary cartoon-btn-glow" data-role="generate" style="width:100%; margin-top:10px;">✨ Show Me My Cartoon! ✨</button>
@@ -265,7 +268,9 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
     pick.className = "cartoon-preview-overlay";
     pick.innerHTML = `<div class="cartoon-preview-card">
       <div class="cartoon-preview-title">Choose your cartoon style ✨</div>
+      ${ONJJEM_xmasSeason() && ps !== "christmas" ? `<button class="cartoon-btn-primary" data-s="christmas" style="width:100%;margin-top:10px">🎄 Christmas cartoon</button>` : ""}
       <button class="cartoon-btn-primary" data-s="${ps}" style="width:100%;margin-top:10px">${pl}</button>
+      ${ps === "christmas" ? `<button class="cartoon-btn-primary" data-s="" style="width:100%;margin-top:10px">✨ Classic cartoon</button>` : ""}
       <button class="cartoon-btn-primary" data-s="royal" style="width:100%;margin-top:10px">👑 Royal portrait</button>
       <p class="cartoon-email-note" style="margin-top:8px">Royal: crowns, velvet robes and a palace, for pets and people!</p>
       <button class="cartoon-btn-secondary" data-s="x" style="width:100%;margin-top:6px">No cartoon: keep my original photo</button></div>`;
