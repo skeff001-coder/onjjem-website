@@ -318,7 +318,7 @@ function ONJJEM_headerHtml() {
   </header>
   ${ONJJEM_countdownHtml()}
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-mugs">✨ Magic mugs</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift e-cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Fine wall art</a><a href="/poster-sale">🎸 Posters</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a><a href="/kids">🧸 Kids</a>
+    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-mugs">☕ Drinkware</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift e-cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Fine wall art</a><a href="/poster-sale">🎸 Posters</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a><a href="/kids">🧸 Kids</a>
   </nav>`;
 }
 
