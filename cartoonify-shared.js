@@ -303,6 +303,13 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
         card.querySelector('[data-role="ok"]').onclick = close;
         return;
       }
+      if (data.noImage) {
+        card.innerHTML = `<div class="cartoon-preview-title">This photo can't be cartooned</div>
+          <p class="cartoon-email-note">Our cartoon tool couldn't use this photo. Try a different photo, or keep your original photo. It prints perfectly as it is.</p>
+          <button class="cartoon-btn-primary" data-role="ok" style="width:100%;margin-top:10px">OK</button>`;
+        card.querySelector('[data-role="ok"]').onclick = close;
+        return;
+      }
       if (!res.ok || !data.base64Image) throw new Error("preview failed");
       const src = `data:${data.mimeType};base64,${data.base64Image}`;
       card.innerHTML = `<div class="cartoon-preview-title">Here's your cartoon! ✨</div>
