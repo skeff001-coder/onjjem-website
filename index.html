@@ -214,8 +214,6 @@
 function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g();window.addEventListener("hashchange",g);})();
 </script>
 <style>
-/* Home page: the photo category boxes below do the same job as the 10 text buttons, so show photos first. */
-.cat-bar { display: none !important; }
 .dl-box { margin-top: 1.4rem; }
 </style>
 </head>
@@ -230,24 +228,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
   </div></div>
 
   <section class="wrap" id="shop">
-        <h1 class="lx-shop" style="margin-top:1rem">Choose a category 👇</h1>
-    <p class="qk-sub"><b>Each box opens up to lots more gifts.</b> Tap a box to see everything inside. Every gift is made with your photo, with free UK delivery.</p>
-    <div class="qk-grid">
-      <a href="/shop-wall-art"><img src="/canvas-hero.webp?v=1" alt="" fetchpriority="high"><span>🖼️ Fine wall art</span></a>
-      <a href="/poster-sale"><img src="/posters-hero.webp?v=3" alt="" loading="lazy"><span>🎸 Posters</span></a>
-      <a href="/shop-christmas"><img src="/christmas-sweatshirt-hero-photo.jpg?v=4" alt="" loading="lazy" style="object-position:center 30%"><span>🎄 Christmas specials</span></a>
-      <a href="/shop-mugs"><img src="/magic-mug-hero.jpg" alt="" loading="lazy"><span>☕ Drinkware</span></a>
-      <a href="/shop-pets"><img src="/bandana-hero.webp" alt="" loading="lazy"><span>🐾 Pets</span></a>
-      <a href="/shop-home"><img src="/cushion-dog.jpg?v=1" alt="" loading="lazy" style="object-position:center 40%"><span>🏡 Home by room</span></a>
-      <a href="/shop-jumpers"><img src="/kids-hoodie-hero.webp?v=1" alt="" loading="lazy"><span>🎅 Jumpers &amp; clothing</span></a>
-      <a href="/phone-case"><img src="/phone-case-hero.webp" alt="" loading="lazy"><span>📱 Phone cases</span></a>
-      <a href="/shop-fun"><img src="/home/jigsaw.webp?v=1" alt="" loading="lazy"><span>🧩 Games, fun &amp; party</span></a>
-      <a href="/shop-stationery"><img src="/cards-giant-sq.webp" alt="" loading="lazy"><span>✏️ Stationery</span></a>
-      <a href="/shop-tattoos"><img src="/products/tattoo-arm-sq.jpg" alt="" loading="lazy"><span>🎨 Tattoos &amp; badges</span></a>
-      <a href="/shop-gift-cards"><img src="/products/gift-ecard-sq.webp" alt="" loading="lazy"><span>🎁 Gift E-Cards</span></a>
-      <a href="/kids"><img src="/products/girl-tshirt.jpg" alt="" loading="lazy"><span>🧸 Kids</span></a>
-    </div>
-    <div class="dl-box" id="dlBox" hidden>
+        <div class="dl-box" id="dlBox" hidden>
       <p class="dl-k">ORDER FOR CHRISTMAS</p>
       <h2 class="dl-h" id="dlH"></h2>
       <div class="dl-cd" id="dlCd"></div>
@@ -331,7 +312,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261210e"></script>
+<script src="/landing.js?v=20261210f"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();
@@ -378,7 +359,6 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
 })();
 </script>
 <script src="/reviews-strip.js?v=8" defer></script>
-<script src="/xmas-sack-hero.js?v=20261209a" defer></script>
 <script>
 (function(){
   var box=document.getElementById("dlBox"); if(!box) return;
