@@ -318,7 +318,7 @@ function ONJJEM_headerHtml() {
   </header>
   ${ONJJEM_countdownHtml()}
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-mugs">☕ Drinkware</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift e-cards</a><a href="/cards">💌 Cards</a><a href="/shop-wall-art">🖼️ Fine wall art</a><a href="/poster-sale">🎸 Posters</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a><a href="/kids">🧸 Kids</a>
+    <a href="/shop-christmas">🎄 Christmas specials</a><a href="/shop-mugs">☕ Drinkware</a><a href="/shop-pets">🐾 Pets</a><a href="/shop-jumpers">🎅 Jumpers &amp; clothing</a><a href="/shop-gift-cards">🎁 Gift e-cards</a><a href="/shop-stationery">✏️ Stationery</a><a href="/shop-tattoos">🎨 Tattoos &amp; badges</a><a href="/shop-wall-art">🖼️ Fine wall art</a><a href="/poster-sale">🎸 Posters</a><a href="/phone-case">📱 Phone cases</a><a href="/shop-home">🏡 Home by room</a><a href="/shop-fun">🧩 Games, fun &amp; party</a><a href="/kids">🧸 Kids</a>
   </nav>`;
 }
 
@@ -328,7 +328,7 @@ function ONJJEM_footerHtml() {
   const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
   const shop = us
     ? [["/us/shop-christmas","Christmas specials"],["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
-    : [["/shop-christmas","Christmas specials"],["/shop-jumpers","Jumpers &amp; clothing"],["/shop-wall-art","Fine wall art"],["/poster-sale","Posters"],["/wall-stickers","Wall stickers"],["/kids","Kids"],["/shop-home","Home &amp; kitchen"],["/shop-fun","Games, fun &amp; party"],["/shop-pets","Pets"],["/shop-deals","Deals"],["/shop-gift-cards","Gift e-cards"],["/cards","Cards"]];
+    : [["/shop-christmas","Christmas specials"],["/shop-jumpers","Jumpers &amp; clothing"],["/shop-wall-art","Fine wall art"],["/poster-sale","Posters"],["/wall-stickers","Wall stickers"],["/kids","Kids"],["/shop-home","Home &amp; kitchen"],["/shop-fun","Games, fun &amp; party"],["/shop-pets","Pets"],["/shop-deals","Deals"],["/shop-gift-cards","Gift e-cards"],["/shop-stationery","Stationery"],["/shop-tattoos","Tattoos &amp; badges"]];
   const ideas = us ? [] : [["/christmas-stocking","Stocking fillers"],["/playing-cards","Gifts for him: playing cards"],["/baby-reveal","Baby gifts"],["/mug","Mugs"],["/cushions","Cushions"],["/blanket","Photo blankets"],["/shop-pets","Gifts for pet lovers"]];
   const help = us
     ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["mailto:hello@onjjem.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
