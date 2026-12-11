@@ -88,6 +88,55 @@ function ONJJEM_deliveryWord() { return ONJJEM_isUS() ? "free US shipping" : "fr
 // Christmas special: the cartoon is free on every UK gift from 1 Nov to 12 Dec.
 function ONJJEM_xmasFree() { const t = Date.now(); return t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-13T00:00:00Z"); }
 if (ONJJEM_xmasFree()) window.ONJJEM_CARTOON_FREE = true;
+// After the 12 Dec cut-off, old "Order by 12 December" lines are rewritten on every page,
+// so nothing still promises Christmas delivery or a free cartoon that has ended.
+(function () {
+  const CUT = Date.parse("2026-12-12T23:59:59Z"), LATE = Date.parse("2026-12-19T23:59:59Z"), END = Date.parse("2026-12-26T00:00:00Z");
+  if (Date.now() <= CUT || /^\/us(\/|$)/.test(location.pathname)) return;
+  const msg = () => {
+    const t = Date.now();
+    if (t >= END) return "";
+    if (t <= LATE) return "Ordered after 12 December? Free delivery may arrive after Christmas. Some gifts can still go by Late Christmas delivery at checkout.";
+    return "Orders placed now will arrive after Christmas.";
+  };
+  const RULES = [
+    [/Order by 12 December (?:for the best chance of (?:free UK delivery before Christmas|Christmas delivery)(?: Day)?|for Christmas(?: delivery)?|to be safe)\.?/g, msg],
+    [/Order by mid-December for Christmas\.?/g, msg],
+    [/\(FREE until 12 Dec, then £1\.99\)/g, () => "(+£1.99)"],
+    [/it's FREE until 12 December \(then £1\.99\)/g, () => "it's just £1.99"],
+  ];
+  const fix = (s) => {
+    if (typeof s !== "string" || (s.indexOf("12 Dec") < 0 && s.indexOf("mid-December") < 0)) return s;
+    let out = s;
+    for (const [re, f] of RULES) out = out.replace(re, () => f());
+    if (out === s) return s;
+    return out.replace(/ {2,}/g, " ").replace(/ +([.,])/g, "$1");
+  };
+  window.ONJJEM_fixXmasText = fix;
+  const deep = (o, d) => {
+    if (!o || d > 6) return o;
+    if (typeof o === "string") return fix(o);
+    if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) o[i] = deep(o[i], d + 1); return o; }
+    if (typeof o === "object") for (const k of Object.keys(o)) o[k] = deep(o[k], d + 1);
+    return o;
+  };
+  try { if (window.PAGE) deep(window.PAGE, 0); } catch (e) {}
+  const walk = (root) => {
+    if (!root) return;
+    if (root.nodeType === 3) { const v = fix(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) { const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  };
+  const run = () => {
+    walk(document.body);
+    const x = document.getElementById("xmasTxt");
+    if (x && /12 December/.test(x.textContent)) { const m = msg(); x.textContent = m ? "🎄 " + m + " Delivery dates are estimates and cannot be guaranteed." : ""; }
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(run, 0); setTimeout(run, 1500);
+    try { new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(walk))).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  });
+})();
 // The cartoon is free in the US shop and on Christmas sweatshirts.
 function ONJJEM_cartoonFee(sku, item) { if (ONJJEM_xmasFree()) return 0; return ONJJEM_isUS() || String(sku || "").startsWith("XSWEAT-") || (item && item.cartoonFree) || (!item && window.ONJJEM_CARTOON_FREE) ? 0 : 1.99; }
 
@@ -128,13 +177,23 @@ function ONJJEM_countdownHtml() {
   return `<div class="xm-countdown">🎅 <b>${sleeps} ${sleeps === 1 ? "sleep" : "sleeps"} to Christmas</b>${dl}</div>`;
 }
 
+// Late Christmas delivery line (13-19 Dec), listing only the options still open today.
+function ONJJEM_lateBar(t) {
+  const late = [["adult Christmas jumpers", "14 Dec", "2026-12-14T23:59:59Z"], ["11oz mugs", "16 Dec", "2026-12-16T23:59:59Z"], ["2m wrapping roll &amp; cards", "17 Dec", "2026-12-17T23:59:59Z"], ["A5 &amp; A4 canvases", "18 Dec", "2026-12-18T23:59:59Z"]]
+    .filter(x => t <= Date.parse(x[2])).map(x => `${x[0]} by ${x[1]}`);
+  const parts = [];
+  if (late.length) parts.push(`🎄 Missed the 12 December cut-off? <b>Late Christmas delivery +£7.99</b> at checkout (only on some gifts): ${late.join(" · ")}`);
+  parts.push(`${late.length ? "" : "🎄 Missed the 12 December cut-off? "}<b>Next-day delivery +£14.99</b> on cards &amp; the 2m wrapping roll until 19 Dec`);
+  return parts.join(" · ");
+}
+
 function ONJJEM_offerBarHtml() {
   const t = Date.now(), us = ONJJEM_isUS();
   if (t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z")) {
     const last = Date.parse(us ? "2026-12-01T00:00:00Z" : "2026-12-12T23:59:59Z");
     const free = us ? "Cartoon always FREE" : "FREE Christmas cartoon on every gift";
     const msg = t <= last ? `🎄 ${free} · Order by ${us ? "December 8 (hoodies, T-shirts &amp; mugs: December 10)" : "12 December"} for the best chance of Christmas delivery`
-      : (!us && t <= Date.parse("2026-12-18T23:59:59Z")) ? `🎄 Missed free delivery? Choose <b>Late Christmas delivery +£7.99</b> at checkout (only on some gifts): adult jumpers by 14 Dec · 11oz mugs by 16 Dec · 2m wrapping roll &amp; cards by 17 Dec · small canvases by 18 Dec · or <b>Next-day delivery +£14.99</b> on cards &amp; the 2m wrapping roll until 19 Dec`
+      : (!us && t <= Date.parse("2026-12-19T23:59:59Z")) ? ONJJEM_lateBar(t)
       : `🎄 Too late for delivery? <a href="${us ? "/us/gift-cards" : "/gift-cards"}" style="color:inherit;text-decoration:underline">Send a gift card instantly</a>`;
     return `<div class="offer-bar">${msg}</div>`;
   }
