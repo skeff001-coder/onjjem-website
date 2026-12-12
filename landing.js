@@ -181,7 +181,7 @@ function ONJJEM_countdownHtml() {
 function ONJJEM_lateBar(t) {
   const late = [["adult Christmas jumpers", "14 Dec", "2026-12-14T23:59:59Z"], ["11oz mugs", "16 Dec", "2026-12-16T23:59:59Z"], ["2m wrapping roll &amp; cards", "17 Dec", "2026-12-17T23:59:59Z"], ["A5 &amp; A4 canvases", "18 Dec", "2026-12-18T23:59:59Z"]]
     .filter(x => t <= Date.parse(x[2])).map(x => `${x[0]} by ${x[1]}`);
-  const parts = [];
+  const parts = [`🎁 <a href="/gift-cards" style="color:inherit;text-decoration:underline"><b>Gift e-cards</b></a> arrive by email in minutes, never too late`];
   if (late.length) parts.push(`🎄 Missed the Christmas cut-off? <b>Late Christmas delivery +£7.99</b> at checkout (only on some gifts): ${late.join(" · ")}`);
   parts.push(`${late.length ? "" : "🎄 Missed the Christmas cut-off? "}<b>Next-day delivery +£14.99</b> on cards &amp; the 2m wrapping roll until 19 Dec`);
   return parts.join(" · ");

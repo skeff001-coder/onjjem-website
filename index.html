@@ -312,7 +312,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261212a"></script>
+<script src="/landing.js?v=20261212b"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();
@@ -378,9 +378,9 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
       cd.innerHTML="";
       rows.innerHTML='<div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, so they are never too late.</span></div>';
     } else {
-      h.textContent="Late Christmas delivery is on";
+      h.textContent="Still time for Christmas";
       cd.innerHTML="";
-      rows.innerHTML=late.filter(function(x){return t<=Date.parse(x[3])}).map(function(x){return '<div class="dl-r"><i>'+x[0]+'</i><span><b>'+x[1]+'</b>: order by '+x[2]+' with <b>Late Christmas delivery +£7.99</b></span></div>'}).join("")+'<div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, never too late.</span></div>';
+      rows.innerHTML='<div class="dl-r"><i>🎁</i><span><a href="/gift-cards" style="color:inherit"><b>Gift e-cards, £5 to £100</b></a>: emailed in minutes, never too late. They choose their own photo gift. <a href="/gift-cards" style="color:#d4af37;font-weight:800">Send one →</a></span></div>'+late.filter(function(x){return t<=Date.parse(x[3])}).map(function(x){return '<div class="dl-r"><i>'+x[0]+'</i><span><b>'+x[1]+'</b>: order by '+x[2]+' with <b>Late Christmas delivery +£7.99</b></span></div>'}).join("");
     }
     box.hidden=false;
   }
