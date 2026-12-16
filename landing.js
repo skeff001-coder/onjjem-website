@@ -834,6 +834,11 @@ function ONJJEM_renderLanding(P) {
   const opts = P.options;
   let selected = Math.max(0, opts.findIndex(o => o.default));
   try { const pk = new URLSearchParams(location.search).get("pick"); const pi = pk ? opts.findIndex(o => o.sku === pk) : -1; if (pi >= 0) selected = pi; } catch (e) {}
+  // "Buy now, add your photo later": the emailed link brings them back here with ?addphoto=<token>.
+  let addTok = null, addInfo = null;
+  try { const t = new URLSearchParams(location.search).get("addphoto"); if (t && /^[A-Za-z0-9_-]{16,40}$/.test(t)) addTok = t; } catch (e) {}
+  // Pages where a photo can sensibly be added after paying (not designs-only, makers or Jemzi designs).
+  const laterOk = o => !addTok && !P.designsOnly && !P.makerHtml && !P.noPhotoLater && !o.multi && !o.jemzi && !o.hideJemzi;
   let photo = null;
   let early = null; // instant free cartoon made straight after upload: { forPhoto, previewId, previewSrc }
 
@@ -905,6 +910,7 @@ function ONJJEM_renderLanding(P) {
         ${P.confirmText ? `<label class="ft-note" style="display:flex;gap:.5rem;align-items:flex-start;text-align:left;margin:0 0 .75rem;cursor:pointer"><input type="checkbox" id="confirmBox" style="margin-top:.2rem;flex:none;width:1.1rem;height:1.1rem"><span>${P.confirmText}</span></label>` : ""}
         <button class="btn" id="basketBtn">🧺 Add to basket</button>
         <button class="btn btn-ghost" id="buyBtn" style="margin-top:0.5rem">Buy just this one now →</button>
+        <button type="button" id="laterBtn" style="display:none;width:100%;margin-top:0.6rem;background:none;border:0;color:var(--text);font-size:0.95rem;cursor:pointer;padding:0.5rem;line-height:1.4">📸 No photo to hand? <u style="color:var(--gold,#F3D078)">Buy now, add your photo later</u><br><small style="color:var(--muted)">We'll email you a link to add it. Nothing is made until you do.</small></button>
         ${ONJJEM_remindHtml("remindBuy")}
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="order-note" style="margin-top:0.5rem;color:#F3D078;font-weight:700;text-align:center">🎁 Order by 12 December and we'll email you a code for 10% off your next order</p>` : ""}
         <div class="order-status" id="status"></div>
@@ -993,6 +999,7 @@ function ONJJEM_renderLanding(P) {
   // The option as it will be ordered, with the chosen size and colour.
   function chosen() {
     const o = opts[selected];
+    if (addInfo) return Object.assign({}, o, { sku: addInfo.sku, name: addInfo.productName });
     if (!o.skuPattern) return o;
     if (o.pickColour && !colourSel.value) return null;
     const colour = o.colours.find(x => x[0] === colourSel.value) || o.colours[0];
@@ -1160,6 +1167,7 @@ function ONJJEM_renderLanding(P) {
     showDesigns();
     input.multiple = isMulti();
     if (P.onOption) await P.onOption(opts[selected]);
+    showLater();
     await refreshPhoto();
   }));
   input.multiple = isMulti();
@@ -1241,7 +1249,7 @@ function ONJJEM_renderLanding(P) {
   const confirmOk = () => !confirmBox || confirmBox.checked;
   // Apple devices with a card in Wallet: show the native "Buy with Apple Pay" button first (opens secure checkout, Apple Pay ready).
   try {
-    if (!P.noApplePay && window.ApplePaySession && ApplePaySession.canMakePayments()) {
+    if (!addTok && !P.noApplePay && window.ApplePaySession && ApplePaySession.canMakePayments()) {
       buyBtn.className = "btn apple-pay-btn";
       buyBtn.textContent = "";
       buyBtn.setAttribute("aria-label", "Buy now with Apple Pay");
@@ -1338,6 +1346,7 @@ function ONJJEM_renderLanding(P) {
   }
 
   async function checkout(cartoonOpts) {
+    if (addTok) return sendLaterPhoto(cartoonOpts);
     const o = chosen();
     buyBtn.disabled = true;
     status.style.color = "var(--muted)";
@@ -1378,6 +1387,111 @@ function ONJJEM_renderLanding(P) {
       status.textContent = "Sorry, checkout didn't start (" + (err && err.message ? err.message : "connection problem") + "). Please try again, or email hello@onjjem.com and we'll sort it.";
     }
   }
+
+  // ── Buy now, add your photo later ─────────────────────────────────────────
+  const laterBtn = document.getElementById("laterBtn");
+  function showLater() { if (laterBtn) laterBtn.style.display = laterOk(opts[selected]) && !photo ? "block" : "none"; }
+  showLater();
+  if (laterBtn) laterBtn.addEventListener("click", async () => {
+    if (!confirmOk()) return;
+    const o = chosen();
+    if (!o) { status.textContent = P.chooseMsg || "Please choose a size first 👕"; variantWrap.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    laterBtn.disabled = true; buyBtn.disabled = true;
+    status.style.color = "var(--muted)";
+    status.textContent = "Taking you to secure checkout…";
+    onjjemGa("event", "begin_checkout", { currency: ONJJEM_cur(), value: o.price, items: [{ item_id: o.sku, item_name: o.name, price: o.price }], photo_later: true });
+    try {
+      const res = await fetch(`${API_BASE}/api/stripe/checkout`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sku: o.sku,
+          photoLater: true,
+          page: location.pathname,
+          ...(ONJJEM_remindOn("remindBuy") ? { remindMe: true } : {}),
+          ...(ONJJEM_isUS() ? { region: "us" } : {}),
+          successUrl: window.location.origin + ONJJEM_home() + "?order=success&photolater=1&session_id={CHECKOUT_SESSION_ID}",
+          cancelUrl: window.location.href.split("#")[0] + "#order"
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.url) { window.location.href = data.url; return; }
+      throw new Error(data.error || "Checkout didn't start");
+    } catch (err) {
+      laterBtn.disabled = false; buyBtn.disabled = !confirmOk();
+      status.style.color = "#ffb4a8";
+      status.textContent = "Sorry, checkout didn't start (" + (err && err.message ? err.message : "connection problem") + "). Please try again.";
+    }
+  });
+  // Hide the "later" link once they've added a photo (they can just buy).
+  input.addEventListener("change", () => setTimeout(showLater, 50));
+
+  // Came back from the email link to add the photo for a paid order.
+  async function sendLaterPhoto(cartoonOpts) {
+    buyBtn.disabled = true;
+    status.style.color = "var(--muted)";
+    status.textContent = "Sending your photo…";
+    try {
+      const words = isTextDesign ? "" : capText.value;
+      const finalPhoto = await finalize(photo, words, true);
+      const extra = Object.assign({}, cartoonOpts || {});
+      const payload = { photoBase64: P.pngMaxPx ? await ONJJEM_toPng(finalPhoto, P.pngMaxPx) : finalPhoto };
+      if (extra.confirmedCartoonBase64) {
+        const cartoonUrl = extra.confirmedCartoonBase64.startsWith("data:") ? extra.confirmedCartoonBase64 : "data:image/png;base64," + extra.confirmedCartoonBase64;
+        const finalCartoon = await finalize(cartoonUrl, words, true);
+        payload.confirmedCartoonBase64 = P.pngMaxPx ? await ONJJEM_toPng(finalCartoon, P.pngMaxPx) : finalCartoon;
+      }
+      const res = await fetch(`${API_BASE}/api/photo-later/${addTok}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "it didn't send");
+      onjjemGa("event", "photo_later_sent", { item_id: addInfo && addInfo.sku });
+      const ob = app.querySelector(".order-box");
+      ob.innerHTML = `<div style="text-align:center;padding:1.5rem 0.5rem"><div style="font-size:3rem">🎉</div><h2 style="margin:0.4rem 0">Thank you, we've got your photo!</h2><p style="color:var(--muted);line-height:1.6">Your ${esc(addInfo ? addInfo.productName : "gift")} is now being made. We've emailed you a confirmation, and we'll let you know when it's on its way.</p><a class="btn" href="${ONJJEM_home()}" style="margin-top:0.8rem">Back to the shop</a></div>`;
+      ob.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (err) {
+      buyBtn.disabled = false;
+      status.style.color = "#ffb4a8";
+      status.textContent = (err && err.message ? err.message : "Sorry, that didn't send.") + " If it keeps happening, just reply to your order email.";
+    }
+  }
+
+  if (addTok) (async () => {
+    const ob = app.querySelector(".order-box");
+    const banner = document.createElement("div");
+    banner.style.cssText = "background:rgba(243,208,120,.12);border:1.5px solid var(--gold,#F3D078);border-radius:12px;padding:0.9rem 1rem;margin:0 0 1rem;text-align:center;line-height:1.5";
+    banner.textContent = "Loading your order…";
+    ob.prepend(banner);
+    // Only the photo step is needed: hide the product choices, basket and prices.
+    const hide = el => { if (el) el.style.display = "none"; };
+    [document.getElementById("options"), variantWrap, basketBtn, document.getElementById("remindBuy") && document.getElementById("remindBuy").closest("label"), ob.querySelector(".order-total"), ob.querySelector(".order-total") && ob.querySelector(".order-total").nextElementSibling, document.getElementById("stickyBuy")].forEach(hide);
+    ob.querySelectorAll(".order-label").forEach(l => { if (/Choose/.test(l.textContent)) hide(l); });
+    buyBtn.className = "btn";
+    buyBtn.textContent = "Send my photo ✓";
+    buyBtn.disabled = true;
+    try {
+      const r = await fetch(`${API_BASE}/api/photo-later/${addTok}`);
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "We couldn't find this order.");
+      if (d.status !== "waiting") {
+        banner.innerHTML = d.status === "refunded"
+          ? "This order was refunded because no photo arrived within 14 days. You're welcome to order again below. 💛"
+          : "🎉 We've already got the photo for this order, and your gift is being made.";
+        hide(buyBtn); hide(box);
+        return;
+      }
+      addInfo = d;
+      const pat = o => o.skuPattern && new RegExp("^" + o.skuPattern.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(size|colour)\}/g, ".+") + "$").test(d.sku);
+      let i = opts.findIndex(o => o.sku === d.sku);
+      if (i < 0) i = opts.findIndex(pat);
+      if (i >= 0 && i !== selected) optionEls[i].click();
+      banner.innerHTML = `<strong>${d.firstName ? "Hi " + esc(d.firstName) + "! " : ""}Your ${esc(d.productName)} is paid ✓</strong><br>Add your photo below, check it looks right, then tap <b>Send my photo</b>.`;
+      buyBtn.disabled = !confirmOk();
+      ob.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      banner.textContent = (err && err.message ? err.message : "We couldn't load your order.") + " Please reply to your order email and we'll sort it.";
+      hide(buyBtn);
+    }
+  })();
 
   // Sticky buy bar on mobile until the order box is on screen
   const sticky = document.getElementById("stickyBuy");
