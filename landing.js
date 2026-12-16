@@ -407,7 +407,7 @@ function ONJJEM_footerHtml() {
       <p class="lf-sub">🔒 Payments processed securely by Stripe. We never store your card details.</p>
     </div>
     <div class="lf-block"><h4>Follow us</h4>
-      <p class="l-social"><a href="https://www.tiktok.com/@onjjem123" target="_blank" rel="noopener">▶ TikTok</a><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
+      <p class="l-social"><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
     </div>
     <p class="lf-about">${us ? "Personalized gifts, made to order in the USA" : "Personalised gifts, handmade to order by a UK family business"} · <a href="mailto:hello@onjjem.com">hello@onjjem.com</a></p>
     <p class="lf-copy">© 2026 ONJJEM</p>
