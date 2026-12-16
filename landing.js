@@ -884,6 +884,7 @@ function ONJJEM_renderLanding(P) {
         <input type="file" id="photoInput" accept="image/*" style="display:none">
         ${P.makerHtml ? `<div id="makerWrap">${P.makerHtml}</div>` : ""}
         <div class="upload" id="uploadBox" role="button" tabindex="0"${P.designsOnly ? ' style="display:none"' : ""}></div>
+        <button type="button" id="laterBtn" class="btn btn-ghost" style="display:none;width:100%;margin-top:0.7rem;padding:0.85rem;font-size:1rem;line-height:1.35;border-color:var(--gold,#F3D078)">📩 No photo yet? <b>Pay now, send your photo later</b><br><small style="color:var(--muted);font-weight:400">Your photo still goes on it. We email you a link to add it.</small></button>
         ${P.textButton ? `<button type="button" class="btn btn-ghost" id="typeBtn" style="width:100%;margin-top:0.6rem">✏️ ${esc(P.textButton)}</button>` : ""}
         ${P.designs ? `<div id="designWrap" style="display:none;margin-top:0.9rem">
           ${P.designsCollapsed ? `<button type="button" class="btn btn-ghost" id="designToggle" style="width:100%;padding:0.7rem;font-size:0.95rem">${esc(P.designsLabel)} ▾</button>` : `<span style="font-weight:700;display:block;margin-bottom:0.45rem">${esc(P.designsLabel || "…or pick one of our designs 👇")}</span>`}
@@ -910,7 +911,6 @@ function ONJJEM_renderLanding(P) {
         ${P.confirmText ? `<label class="ft-note" style="display:flex;gap:.5rem;align-items:flex-start;text-align:left;margin:0 0 .75rem;cursor:pointer"><input type="checkbox" id="confirmBox" style="margin-top:.2rem;flex:none;width:1.1rem;height:1.1rem"><span>${P.confirmText}</span></label>` : ""}
         <button class="btn" id="basketBtn">🧺 Add to basket</button>
         <button class="btn btn-ghost" id="buyBtn" style="margin-top:0.5rem">Buy just this one now →</button>
-        <button type="button" id="laterBtn" style="display:none;width:100%;margin-top:0.6rem;background:none;border:0;color:var(--text);font-size:0.95rem;cursor:pointer;padding:0.5rem;line-height:1.4">📸 No photo to hand? <u style="color:var(--gold,#F3D078)">Buy now, add your photo later</u><br><small style="color:var(--muted)">We'll email you a link to add it. Nothing is made until you do.</small></button>
         ${ONJJEM_remindHtml("remindBuy")}
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="order-note" style="margin-top:0.5rem;color:#F3D078;font-weight:700;text-align:center">🎁 Order by 12 December and we'll email you a code for 10% off your next order</p>` : ""}
         <div class="order-status" id="status"></div>
