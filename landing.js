@@ -342,6 +342,7 @@ function ONJJEM_searchHtml() {
 })();
 // The offers, shown as a tidy card further down the page (not on top of the header).
 function ONJJEM_offersCardHtml() {
+  return ""; // removed Dec 2026 to keep pages simple
   if (window.__onjOffersShown) return "";
   const bar = ONJJEM_offerBarHtml();
   if (!bar) return "";
@@ -375,11 +376,11 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   ${ONJJEM_countdownHtml()}
-  <button type="button" class="cat-open" aria-expanded="false" aria-controls="catDrawer"><span class="cat-ham">☰</span> Shop by category <span class="cat-arr">›</span></button>
+  <button type="button" class="cat-open" aria-expanded="false" aria-controls="catDrawer"><span class="cat-ham">☰</span> Shop our gifts <span class="cat-arr">›</span></button>
   <div class="cat-shade" hidden></div>
   <nav class="cat-drawer" id="catDrawer" aria-label="Gift categories" hidden>
     <div class="cd-top"><a href="/" class="cd-logo">ONJJEM</a><button type="button" class="cd-x" aria-label="Close menu">×</button></div>
-    <a href="/shop-christmas"><span>Christmas specials</span><i>›</i></a><a href="/shop-mugs"><span>Drinkware</span><i>›</i></a><a href="/shop-pets"><span>Pets</span><i>›</i></a><a href="/shop-jumpers"><span>Jumpers &amp; clothing</span><i>›</i></a><a href="/shop-gift-cards"><span>Gift e-cards</span><i>›</i></a><a href="/shop-stationery"><span>Stationery</span><i>›</i></a><a href="/shop-tattoos"><span>Tattoos &amp; badges</span><i>›</i></a><a href="/shop-wall-art"><span>Fine wall art</span><i>›</i></a><a href="/poster-sale"><span>Posters</span><i>›</i></a><a href="/phone-case"><span>Phone cases</span><i>›</i></a><a href="/shop-home"><span>Home by room</span><i>›</i></a><a href="/shop-fun"><span>Games, fun &amp; party</span><i>›</i></a><a href="/kids"><span>Kids</span><i>›</i></a>
+    <a href="/mug"><span>Photo &amp; magic mugs</span><i>›</i></a><a href="/giftwrap"><span>Face wrapping paper</span><i>›</i></a><a href="/blanket"><span>Photo blankets</span><i>›</i></a><a href="/cushions"><span>Photo cushions</span><i>›</i></a><a href="/playing-cards"><span>Photo playing cards</span><i>›</i></a><a href="/football"><span>Kids' football tees</span><i>›</i></a><a href="/shop-jumpers"><span>Hoodies &amp; jumpers</span><i>›</i></a><a href="/canvas"><span>Canvas &amp; prints</span><i>›</i></a><a href="/jigsaw"><span>Photo jigsaws</span><i>›</i></a><a href="/gift-cards"><span>Gift e-cards</span><i>›</i></a>
   </nav>`;
 }
 
@@ -389,8 +390,8 @@ function ONJJEM_footerHtml() {
   const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
   const shop = us
     ? [["/us/shop-christmas","Christmas specials"],["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
-    : [["/shop-christmas","Christmas specials"],["/shop-jumpers","Jumpers &amp; clothing"],["/shop-wall-art","Fine wall art"],["/poster-sale","Posters"],["/wall-stickers","Wall stickers"],["/kids","Kids"],["/shop-home","Home &amp; kitchen"],["/shop-fun","Games, fun &amp; party"],["/shop-pets","Pets"],["/shop-deals","Deals"],["/shop-gift-cards","Gift e-cards"],["/shop-stationery","Stationery"],["/shop-tattoos","Tattoos &amp; badges"]];
-  const ideas = us ? [] : [["/christmas-stocking","Stocking fillers"],["/playing-cards","Gifts for him: playing cards"],["/baby-reveal","Baby gifts"],["/mug","Mugs"],["/cushions","Cushions"],["/blanket","Photo blankets"],["/shop-pets","Gifts for pet lovers"]];
+    : [["/mug","Photo &amp; magic mugs"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/playing-cards","Photo playing cards"],["/football","Kids' football tees"],["/shop-jumpers","Hoodies &amp; jumpers"],["/canvas","Canvas &amp; prints"],["/jigsaw","Photo jigsaws"],["/gift-cards","Gift e-cards"]];
+  const ideas = [];
   const help = us
     ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["mailto:hello@onjjem.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
     : [["/delivery.html","Delivery"],["mailto:hello@onjjem.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["/us/","🇺🇸 US shop"]];
@@ -770,6 +771,7 @@ function ONJJEM_drawText(canvas, text, theme, font) {
 // Optional "email me a link to finish" tick box (unticked by default). Only if ticked
 // do we email one reminder with their saved checkout if they don't finish paying.
 function ONJJEM_remindHtml(id) {
+  return ""; // removed Dec 2026 to keep pages simple
   return `<label style="display:flex;gap:.5rem;align-items:flex-start;text-align:left;margin:.55rem 0 0;font-size:.8rem;line-height:1.4;color:#cfc6b4;cursor:pointer"><input type="checkbox" id="${id}" style="margin-top:.15rem;flex:none;width:1rem;height:1rem"><span>📧 If I get interrupted, email me one link to finish my order</span></label>`;
 }
 function ONJJEM_remindOn(id) { const el = document.getElementById(id); return !!(el && el.checked); }
@@ -849,7 +851,6 @@ function ONJJEM_renderLanding(P) {
   <main>
     ${P.noHero ? "" : `<section class="wrap l-hero">
       ${P.cartoon && window.ONJJEM_CARTOON_STYLE ? `<div class="quick-cta"><button type="button" class="btn quick-cta-btn" id="quickCartoonBtn">${window.ONJJEM_CARTOON_STYLE === "christmas" ? "🎄 See YOUR Christmas cartoon FREE" : "✨ See YOUR cartoon FREE"}</button><div class="quick-cta-sub">Pick a photo of your kids, family or pet. Ready in seconds, nothing to pay.</div></div>` : ""}
-      <div class="l-hero-img" style="max-height:${P.heroVideo ? "42vh;aspect-ratio:auto" : "30vh"};margin:0 auto;overflow:hidden;border-radius:16px">${P.heroVideo ? `<video src="${P.heroVideo}" poster="${P.heroImg}" autoplay muted loop playsinline preload="auto" aria-label="${esc(P.heroAlt || P.title)}" style="width:100%;height:42vh;object-fit:cover;display:block"></video>` : `<img src="${P.heroImg}" alt="${esc(P.heroAlt || P.title)}" style="width:100%;height:30vh;object-fit:cover">`}</div>
       <div>
         <div class="l-kicker">${esc(P.kicker)}</div>
         <h1>${esc(P.title)}</h1>
