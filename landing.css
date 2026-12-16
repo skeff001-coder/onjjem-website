@@ -424,3 +424,7 @@ a { color: var(--gold); }
 .cat-drawer a:not(.cd-logo){display:flex;align-items:center;justify-content:space-between;padding:1.05rem 1.4rem;color:#1a1a1a;text-decoration:none;font-weight:800;font-size:1.2rem;border-bottom:1px solid #ece3d3}
 .cat-drawer a i{font-style:normal;font-size:1.6rem;color:#1a1a1a}
 @media (prefers-reduced-motion:reduce){.cat-drawer,.cat-shade{transition:none}}
+
+.l-offer { background: linear-gradient(135deg,#7a0016,#c8102e); border: 2px solid var(--gold); border-radius: 12px; padding: 0.8rem 1rem; margin: 0 0 1rem; color: #fff; font-size: 1.05rem; line-height: 1.35; }
+.l-offer b { color: #ffd66b; }
+.l-offer small { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: rgba(255,255,255,0.85); }

@@ -845,10 +845,14 @@ function ONJJEM_renderLanding(P) {
   let early = null; // instant free cartoon made straight after upload: { forPhoto, previewId, previewSrc }
 
   const fromPrice = Math.min(...opts.map(o => o.price));
+  // Christmas offer (UK mug + wrapping paper pages): free £10 gift card, ends Sun 20 Dec 2026.
+  const offerOn = !!P.giftOffer && !addTok && Date.now() <= Date.parse("2026-12-20T23:59:59Z");
+  const offerHtml = offerOn ? `<div class="l-offer"><b>🎁 FREE £10 gift card</b> with every order until Sunday 20 December<small>We email it to you after you order. Use it on an order of £20 or more, until 31 March 2027.</small></div>` : "";
 
   app.innerHTML = `
   ${ONJJEM_headerHtml()}
   <main>
+    ${offerHtml ? `<div class="wrap" style="margin-top:1rem">${offerHtml}</div>` : ""}
     ${P.noHero ? "" : `<section class="wrap l-hero">
       <div>
         <div class="l-kicker">${esc(P.kicker)}</div>

@@ -23,13 +23,13 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261210c">
+<link rel="stylesheet" href="/landing.css?v=20261216f">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
 <style>
 /* Landing page for TikTok and Facebook visitors: show the wrapping paper first.
    Hide the 10 category buttons and the separate cartoon button above the picture. */
 .cat-bar, .quick-cta { display: none !important; }
-.l-hero { grid-template-columns: 44% 1fr !important; gap: .9rem; padding-top: .8rem; padding-bottom: .3rem; align-items: center; }
+.l-hero { grid-template-columns: 1fr !important; gap: .9rem; padding-top: .8rem; padding-bottom: .3rem; align-items: center; }
 .l-hero-img { width: 100% !important; max-height: none !important; aspect-ratio: 4 / 5 !important; margin: 0 !important; }
 .l-hero-img img { height: 100% !important; object-position: center 60%; }
 .l-hero .l-kicker { font-size: .72rem; letter-spacing: 1px; }
@@ -44,6 +44,7 @@
 <script>
 window.ONJJEM_CARTOON_STYLE = "christmas";
 window.PAGE = {
+  giftOffer: true,
   kicker: "🎁 NEW for Christmas",
   title: "Face wrapping paper",
   about: "Smooth 95gsm satin wrapping paper that folds crisply, with your photo cut into circles and repeated over festive red paper with gold stars. Rolled in a strong tube, so it arrives without creases.",
@@ -80,7 +81,7 @@ window.PAGE = {
 <script>
 if (/[?&]deal=3/.test(location.search)) { window.PAGE.heroPrice = "MEGA DEAL: 3 rolls £39.99"; window.PAGE.topGuide = ""; window.PAGE.options.forEach(function (o) { o.default = o.sku === "giftwrap-roll2"; }); }
 </script>
-<script src="/landing.js?v=20261216e"></script>
+<script src="/landing.js?v=20261216f"></script>
 <script src="/cartoonify-shared.js?v=20261210x"></script>
 </body>
 </html>
