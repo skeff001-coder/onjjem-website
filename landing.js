@@ -850,7 +850,6 @@ function ONJJEM_renderLanding(P) {
   ${ONJJEM_headerHtml()}
   <main>
     ${P.noHero ? "" : `<section class="wrap l-hero">
-      ${P.cartoon && window.ONJJEM_CARTOON_STYLE ? `<div class="quick-cta"><button type="button" class="btn quick-cta-btn" id="quickCartoonBtn">${window.ONJJEM_CARTOON_STYLE === "christmas" ? "🎄 See YOUR Christmas cartoon FREE" : "✨ See YOUR cartoon FREE"}</button><div class="quick-cta-sub">Pick a photo of your kids, family or pet. Ready in seconds, nothing to pay.</div></div>` : ""}
       <div>
         <div class="l-kicker">${esc(P.kicker)}</div>
         <h1>${esc(P.title)}</h1>
@@ -885,7 +884,7 @@ function ONJJEM_renderLanding(P) {
         <input type="file" id="photoInput" accept="image/*" style="display:none">
         ${P.makerHtml ? `<div id="makerWrap">${P.makerHtml}</div>` : ""}
         <div class="upload" id="uploadBox" role="button" tabindex="0"${P.designsOnly ? ' style="display:none"' : ""}></div>
-        <button type="button" id="laterBtn" class="btn btn-ghost" style="display:none;width:100%;margin-top:0.7rem;padding:0.85rem;font-size:1rem;line-height:1.35;border-color:var(--gold,#F3D078)">📩 No photo yet? <b>Pay now, send your photo later</b><br><small style="color:var(--muted);font-weight:400">Your photo still goes on it. We email you a link to add it.</small></button>
+        <button type="button" id="laterBtn" style="display:none;width:100%;margin-top:0.6rem;background:none;border:0;color:var(--muted);font-size:0.9rem;cursor:pointer;padding:0.4rem;line-height:1.4">No photo with you? <u style="color:var(--text)">Pay now and add it later</u></button>
         ${P.textButton ? `<button type="button" class="btn btn-ghost" id="typeBtn" style="width:100%;margin-top:0.6rem">✏️ ${esc(P.textButton)}</button>` : ""}
         ${P.designs ? `<div id="designWrap" style="display:none;margin-top:0.9rem">
           ${P.designsCollapsed ? `<button type="button" class="btn btn-ghost" id="designToggle" style="width:100%;padding:0.7rem;font-size:0.95rem">${esc(P.designsLabel)} ▾</button>` : `<span style="font-weight:700;display:block;margin-bottom:0.45rem">${esc(P.designsLabel || "…or pick one of our designs 👇")}</span>`}
@@ -1028,7 +1027,7 @@ function ONJJEM_renderLanding(P) {
   colourSel.addEventListener("change", () => { fillSizes(); applySwatch(); });
   let photos = []; // every photo the customer picked (for collage options)
   const isMulti = () => !!opts[selected].multi;
-  const emptyBox = () => `<div class="u-icon">📸</div><div class="u-text">${isMulti() ? "Add up to " + opts[selected].multi + " photos" : "Add your photo"}</div><div class="u-hint">${esc(isMulti() ? (opts[selected].multiHint || "Pick 1, 4 or 9 photos for a perfect grid.") : (P.photoHint || "Clear, bright photos print best."))}</div><span class="u-btn">${ONJJEM_pickLabel()}</span>${P.cartoon ? `<div class="u-free">✨ Free cartoon preview before you pay</div>` : ""}<div class="u-private">🔒 Your photo stays private. It's only used to make your gift.</div>`;
+  const emptyBox = () => `<div class="u-icon">📸</div><div class="u-text">${isMulti() ? "Add up to " + opts[selected].multi + " photos" : "Add your photo"}</div><div class="u-hint">${esc(isMulti() ? (opts[selected].multiHint || "Pick 1, 4 or 9 photos for a perfect grid.") : (P.photoHint || "Clear, bright photos print best."))}</div><span class="u-btn">${ONJJEM_pickLabel()}</span><div class="u-private">🔒 Your photo stays private. It's only used to make your gift.</div>`;
 
   let isTextDesign = false;
   let isPresetDesign = false; // one of our ready-made designs (no cartoon step)
