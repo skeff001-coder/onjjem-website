@@ -138,7 +138,9 @@ if (ONJJEM_xmasFree()) window.ONJJEM_CARTOON_FREE = true;
   });
 })();
 // The cartoon is free in the US shop and on Christmas sweatshirts.
-function ONJJEM_cartoonFee(sku, item) { if (ONJJEM_xmasFree()) return 0; return ONJJEM_isUS() || String(sku || "").startsWith("XSWEAT-") || (item && item.cartoonFree) || (!item && window.ONJJEM_CARTOON_FREE) ? 0 : 1.99; }
+// Mirrors the server (routes/stripe.ts): a page's "free cartoon" flag only counts for these products.
+function ONJJEM_freeFlagSku(sku) { sku = String(sku || ""); return sku.startsWith("TEE-STTK184-") || sku.startsWith("trick-bag") || ["halloween-fridge-pack", "halloween-pocket-pack", "magic-mug", "magnet-fridge-3x2", "wud-sticker-small"].includes(sku); }
+function ONJJEM_cartoonFee(sku, item) { if (ONJJEM_xmasFree()) return 0; return ONJJEM_isUS() || String(sku || "").startsWith("XSWEAT-") || (((item && item.cartoonFree) || (!item && window.ONJJEM_CARTOON_FREE)) && ONJJEM_freeFlagSku(sku)) ? 0 : 1.99; }
 
 
 // Last order dates for UK Christmas delivery, per product (Prodigi published dates, 4 Dec 2026). Default 12 Dec.

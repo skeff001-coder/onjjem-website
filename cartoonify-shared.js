@@ -56,7 +56,7 @@ function ONJJEM_xmasSeason() { return Date.now() < Date.parse("2026-12-26T00:00:
 })();
 
 // Pages can set window.ONJJEM_CARTOON_FREE = true to include the cartoon at no charge.
-(function(){ var n = Date.now(); if (n >= Date.parse("2026-11-01T00:00:00Z") && n < Date.parse("2026-12-25T00:00:00Z")) window.ONJJEM_CARTOON_FREE = true; })();
+(function(){ var n = Date.now(); if (n >= Date.parse("2026-11-01T00:00:00Z") && n < Date.parse("2026-12-13T00:00:00Z")) window.ONJJEM_CARTOON_FREE = true; })(); // end date must match the server (routes/stripe.ts XMAS_FREE_CARTOON)
 function ONJJEM_freeText(html) {
   if (!window.ONJJEM_CARTOON_FREE) return html;
   return html
