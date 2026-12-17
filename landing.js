@@ -849,7 +849,7 @@ function ONJJEM_renderLanding(P) {
   const fromPrice = Math.min(...opts.map(o => o.price));
   // Christmas offer (UK mug + wrapping paper pages): free £10 gift card, ends Sun 20 Dec 2026.
   const offerOn = !!P.giftOffer && !addTok && Date.now() <= Date.parse("2026-12-20T23:59:59Z");
-  const offerHtml = offerOn ? `<div class="l-offer"><b>🎁 FREE £10 gift card</b> with every order until Sunday 20 December<small>Min. spend £20 to use it</small></div>` : "";
+  const offerHtml = offerOn ? `<div class="l-offer"><b>🎁 FREE £10 gift card</b> with every order until Sunday 20 December<small>Min. spend £20</small></div>` : "";
 
   app.innerHTML = `
   ${ONJJEM_headerHtml()}
