@@ -20,7 +20,7 @@
 </script>
 <script>window.ONJJEM_REGION = window.ONJJEM_REGION || "uk";</script>
 <style>
-  :root { --bg:#1f1f1f; --card:#2c2c2c; --card2:#353535; --gold:#d4af37; --gold2:#e8c75a; --text:#fff; --muted:#c9c9c9; --line:#444; --green:#5cc37c; }
+  :root { --bg:#ffffff; --card:#f7f6f4; --card2:#ffffff; --gold:#d6304a; --gold2:#d6304a; --text:#1a1a1a; --muted:#5f6368; --line:#e6e3df; --green:#1e8e3e; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
   a { color:var(--gold); }
@@ -48,13 +48,13 @@
   .mock-label { color:#222; text-align:center; font-weight:800; letter-spacing:2px; margin-top:10px; font-size:.95rem; }
   .mock-tabs { display:flex; gap:6px; overflow-x:auto; margin-top:10px; scrollbar-width:none; }
   .mock-tabs button { flex:none; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:20px; padding:4px 10px; font-size:.8rem; cursor:pointer; }
-  .mock-tabs button.on { background:var(--gold); color:#1a1a1a; border-color:var(--gold); font-weight:700; }
+  .mock-tabs button.on { background:var(--gold); color:#fff; border-color:var(--gold); font-weight:700; }
 
   .box { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin:28px 0; }
   .box h2 { font-size:1.35rem; margin-bottom:.3rem; }
   .hint { color:var(--muted); font-size:.92rem; }
   .btn { display:block; width:100%; border:0; border-radius:12px; padding:1rem; font-size:1.1rem; font-weight:800; cursor:pointer; text-align:center; text-decoration:none; }
-  .btn-gold { background:var(--gold); color:#1a1a1a; }
+  .btn-gold { background:var(--gold); color:#fff; }
   .btn-gold:disabled { opacity:.5; cursor:default; }
   .btn-ghost { background:transparent; color:var(--gold); border:2px solid var(--gold); }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0; }
@@ -77,7 +77,7 @@
   .faq p { color:var(--muted); margin-top:.4rem; }
   .foot { text-align:center; color:#999; font-size:.85rem; padding:2rem 1rem; border-top:1px solid var(--line); margin-top:2rem; }
   .foot a { margin:0 .5rem; text-decoration:none; }
-  .sticky { position:fixed; left:0; right:0; bottom:0; background:rgba(31,31,31,.97); border-top:1px solid var(--line); padding:.7rem 1rem; display:none; z-index:50; }
+  .sticky { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.97); border-top:1px solid var(--line); padding:.7rem 1rem; display:none; z-index:50; }
   @media (max-width:819px){ .sticky.show { display:block; } body.has-sticky { padding-bottom:76px; } }
   .logo{font-family:'Playfair Display',Georgia,serif!important;font-weight:700!important;letter-spacing:4px!important;font-size:1.5rem!important;background:linear-gradient(100deg,#8a6a1f 0%,#d4af37 20%,#fff4c4 38%,#e8c75a 52%,#a67c1e 72%,#f6e08f 88%,#b8902a 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(212,175,55,.25));animation:logoShine 5s linear infinite}
   @keyframes logoShine{to{background-position:220% center}}

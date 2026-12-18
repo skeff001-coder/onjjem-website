@@ -20,7 +20,7 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261210c">
+<link rel="stylesheet" href="/landing.css?v=20261218a">
 <style>
   .gc-wrap{max-width:1100px;margin:0 auto}
   .gc-hero{display:grid;gap:1rem;align-items:center;max-width:900px;margin:1.2rem auto 0;padding:0 1.2rem}
@@ -45,6 +45,15 @@
   footer { text-align:center; padding:2rem; color:#999; border-top:1px solid #444; font-size:0.85rem; }
   footer a { color:#d4af37; text-decoration:none; margin:0 8px; }
 </style>
+<style>/* Clean white theme */
+.gc-hero h1,.page-header h1{color:#1a1a1a!important;font-family:inherit!important}
+.gc-hero p,.page-header p{color:#3c4043!important}
+.card{border:1px solid #e6e3df!important}
+.card .price{color:#1a1a1a!important}
+.buy-btn{background:#d6304a!important;color:#fff!important}
+footer{border-top-color:#e6e3df!important}
+footer a{color:#d6304a!important}
+</style>
 </head>
 <body>
 
@@ -62,29 +71,29 @@
 </section>
 
 
-<div id="gcPersonal" style="max-width:640px;margin:0 auto 20px;padding:18px;border:1px solid #C9960C;border-radius:16px;background:#1C1A14;color:#F6EBD4;font-family:system-ui,sans-serif">
-  <h2 style="margin:0 0 4px;font-family:'Playfair Display',Georgia,serif;color:#F0C040;font-size:1.35rem;text-align:center">Make it a beautiful gift</h2>
+<div id="gcPersonal" style="max-width:640px;margin:0 auto 20px;padding:18px;border:1px solid #e6e3df;border-radius:16px;background:#f7f6f4;color:#1a1a1a;font-family:system-ui,sans-serif">
+  <h2 style="margin:0 0 4px;font-family:inherit;color:#1a1a1a;font-size:1.35rem;text-align:center">Make it a beautiful gift</h2>
   <p style="margin:0 0 14px;text-align:center;font-size:.92rem;color:#d9cfb8">Choose one of our own verses and add a message. We'll present it with the gift e-card, emailed instantly.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-    <input id="gnTo" maxlength="40" placeholder="Who's it for? (name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px">
-    <input id="gnFrom" maxlength="40" placeholder="From (your name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px">
+    <input id="gnTo" maxlength="40" placeholder="Who's it for? (name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
+    <input id="gnFrom" maxlength="40" placeholder="From (your name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
   </div>
   <p style="margin:14px 0 6px;font-weight:700">Choose a verse</p>
   <div id="gnVerses" style="display:flex;flex-wrap:wrap;gap:6px"></div>
   <div id="gnPreview" style="display:none;background:#FAF7F2;color:#2B2418;border-radius:12px;padding:18px 14px;text-align:center;margin-top:10px;font-family:Georgia,serif"></div>
-  <textarea id="gnMsg" maxlength="200" rows="2" placeholder="Add your own message (optional)" style="font-family:inherit;width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px;box-sizing:border-box"></textarea>
+  <textarea id="gnMsg" maxlength="200" rows="2" placeholder="Add your own message (optional)" style="font-family:inherit;width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box"></textarea>
   <p style="margin:12px 0 6px;font-weight:700">📧 Send it straight to them? <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
-  <input id="gnEmail" type="email" maxlength="120" placeholder="Their email address" style="width:100%;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px;box-sizing:border-box">
+  <input id="gnEmail" type="email" maxlength="120" placeholder="Their email address" style="width:100%;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box">
   <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">We'll email it to them the moment you pay, and send you a copy. Leave blank to have it sent to you, to forward or print.</p>
 </div>
 
 <div class="products" id="products"></div>
 
-<div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid #5a4d2e;border-radius:14px;background:#1C1A14;color:#F6EBD4;font-family:system-ui,sans-serif">
+<div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid #e6e3df;border-radius:14px;background:#f7f6f4;color:#1a1a1a;font-family:system-ui,sans-serif">
   <p style="margin:0 0 6px;font-weight:700">💳 Got a gift e-card code? Enter it here to pay <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
   <div style="display:flex;gap:8px">
-    <input id="gnCode" maxlength="40" autocapitalize="characters" placeholder="Gift e-card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #5a4d2e;background:#111;color:#fff;font-size:16px;text-transform:uppercase">
-    <button type="button" id="gnApply" style="flex:none;padding:0 18px;border:0;border-radius:10px;background:#C9960C;color:#1a1205;font-weight:800;font-size:16px;cursor:pointer">Apply</button>
+    <input id="gnCode" maxlength="40" autocapitalize="characters" placeholder="Gift e-card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;text-transform:uppercase">
+    <button type="button" id="gnApply" style="flex:none;padding:0 18px;border:0;border-radius:10px;background:#d6304a;color:#fff;font-weight:800;font-size:16px;cursor:pointer">Apply</button>
   </div>
   <p id="gnCodeMsg" style="margin:8px 0 0;font-weight:700;min-height:1px"></p>
   <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">Gift e-card codes can be used here. Discount codes can't be used on gift e-cards.</p>
@@ -93,7 +102,7 @@
 
 </main>
 <div id="ftr"></div>
-<script src="/landing.js?v=20261217c"></script>
+<script src="/landing.js?v=20261218a"></script>
 <script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
 
 <script>
@@ -154,7 +163,7 @@ let chosenVerse = "";
   const box = document.getElementById("gnVerses"), pv = document.getElementById("gnPreview");
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const chip = (id, label) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.dataset.v = id;
-    b.style.cssText = "padding:8px 11px;border-radius:999px;border:1px solid #C9960C;background:transparent;color:#F6EBD4;font-size:14px;cursor:pointer";
+    b.style.cssText = "padding:8px 11px;border-radius:999px;border:1px solid #e6e3df;background:transparent;color:#F6EBD4;font-size:14px;cursor:pointer";
     b.onclick = () => { chosenVerse = id; box.querySelectorAll("button").forEach((x) => { const on = x.dataset.v === id; x.style.background = on ? "#C9960C" : "transparent"; x.style.color = on ? "#1a1205" : "#F6EBD4"; });
       if (!id) { pv.style.display = "none"; return; }
       const [t, l] = VERSES[id]; pv.innerHTML = `<div style="font:700 11px system-ui;letter-spacing:3px;text-transform:uppercase;color:#C9960C;margin-bottom:8px">${esc(t)}</div><div style="font-style:italic;font-size:17px;line-height:1.7">${l.split("|").map(esc).join("<br>")}</div>`; pv.style.display = "block";
@@ -197,7 +206,7 @@ const money0 = (it) => { const m = it.variants[0].label.match(/£(\d+)/); return
     <img src="/products/gift-ecard-sq.webp" alt="ONJJEM gift e-card" style="width:100%;height:220px;object-fit:cover;object-position:center 38%;border-radius:6px 6px 0 0;">
     <div class="card-body">
       <label for="gcSel" style="display:block;color:#1a1a1a;font-weight:800;margin-bottom:.4rem">Choose an amount</label>
-      <select id="gcSel" style="width:100%;padding:.85rem;border:2px solid #d4af37;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">${ITEMS.map((it, i) => `<option value="${i}">£${money0(it)} Gift E-Card</option>`).join("")}</select>
+      <select id="gcSel" style="width:100%;padding:.85rem;border:1px solid #d6d3cf;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">${ITEMS.map((it, i) => `<option value="${i}">£${money0(it)} Gift E-Card</option>`).join("")}</select>
       <p class="price" id="gcPrice"></p>
       <p class="desc" id="gcDesc"></p>
       <button class="buy-btn" id="gcBuy" data-item="0">Buy Now →</button>

@@ -20,7 +20,7 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261210c">
+<link rel="stylesheet" href="/landing.css?v=20261218a">
 <style>
   .gc-wrap{max-width:1100px;margin:0 auto}
   .gc-hero{display:grid;gap:1rem;align-items:center;max-width:900px;margin:1.2rem auto 0;padding:0 1.2rem}
@@ -44,6 +44,15 @@
   .status { font-size:0.8rem; margin-top:0.5rem; min-height:14px; text-align:center; }
   footer { text-align:center; padding:2rem; color:#999; border-top:1px solid #444; font-size:0.85rem; }
   footer a { color:#d4af37; text-decoration:none; margin:0 8px; }
+</style>
+<style>/* Clean white theme */
+.gc-hero h1,.page-header h1{color:#1a1a1a!important;font-family:inherit!important}
+.gc-hero p,.page-header p{color:#3c4043!important}
+.card{border:1px solid #e6e3df!important}
+.card .price{color:#1a1a1a!important}
+.buy-btn{background:#d6304a!important;color:#fff!important}
+footer{border-top-color:#e6e3df!important}
+footer a{color:#d6304a!important}
 </style>
 </head>
 <body>
@@ -72,7 +81,7 @@
 </main>
 <div id="ftr"></div>
 <script>window.ONJJEM_REGION = "us";</script>
-<script src="/landing.js?v=20261217c"></script>
+<script src="/landing.js?v=20261218a"></script>
 <script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
 
 <script>
@@ -92,7 +101,7 @@ const grid = document.getElementById("products");
   card.innerHTML =
     '<img src="/products/us-gift-card-sq.jpg" alt="ONJJEM gift card" style="width:100%;height:220px;object-fit:cover;border-radius:6px 6px 0 0;">' +
     '<div class="card-body"><label for="gcSel" style="display:block;color:#1a1a1a;font-weight:800;margin-bottom:.4rem">Choose an amount</label>' +
-    '<select id="gcSel" style="width:100%;padding:.85rem;border:2px solid #d4af37;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">' +
+    '<select id="gcSel" style="width:100%;padding:.85rem;border:1px solid #d6d3cf;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">' +
     ITEMS.map(function (it, i) { return '<option value="' + i + '"' + '' + '>$' + it.amount + ' Gift Card</option>'; }).join("") + '</select>' +
     '<p class="price" id="gcPrice"></p><p class="desc" id="gcDesc"></p>' +
     '<button class="buy-btn" id="gcBuy" data-i="0">Buy Now →</button><p class="status" id="gcStatus" data-status="0"></p></div>';

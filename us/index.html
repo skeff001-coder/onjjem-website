@@ -26,7 +26,7 @@
   gtag('config', 'G-3L30Q5L3MW');
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261210c">
+<link rel="stylesheet" href="/landing.css?v=20261218a">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .xm-big{display:block;padding:1.6rem .9rem !important;text-align:center;text-decoration:none;margin:.6rem 0 .4rem;padding:1rem .9rem;border-radius:18px;border:2px solid #FFC83D;background:linear-gradient(120deg,#8f1d1d,#14532d);box-shadow:0 0 22px rgba(255,200,61,.35)}
@@ -68,6 +68,64 @@
 (function(){var m={"cat-tapestries":"shop-tapestries","cat-home":"shop-home","cat-walls":"shop-prints","cat-gifts":"shop-mugs","cat-clothing":"shop-clothing","cat-sports":"shop-sports","cat-christmas":"shop-christmas"};
 function g(){var h=location.hash.slice(1);if(m[h])location.replace("/us/"+m[h]);}g();window.addEventListener("hashchange",g);})();
 </script>
+<style>
+.hp-hero{display:grid;gap:1.4rem;padding-top:1.4rem;padding-bottom:1.6rem;align-items:center}
+.hp-kicker{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.hp-hero h1{font-size:2rem;line-height:1.15;margin:0 0 .7rem;font-weight:800;color:#1a1a1a}
+.hp-hero p{color:#3c4043;font-size:1.05rem;line-height:1.55;margin:0 0 1.2rem;max-width:34rem}
+.hp-ctas{display:flex;gap:.6rem;flex-wrap:wrap}
+.hp-ctas a{display:inline-block;padding:.85rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem}
+.hp-cta1{background:var(--accent);color:#fff}
+.hp-cta1:hover{background:var(--accent-dark)}
+.hp-cta2{background:#fff;color:#1a1a1a;border:1px solid #d6d3cf}
+.hp-hero-img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f4f3f1}
+.hp-hero-img img{width:100%;height:100%;object-fit:cover}
+.hp-ticks{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;color:#3c4043;font-size:.9rem}
+.hp-ticks li::before{content:"✓ ";color:var(--green);font-weight:800}
+@media(min-width:820px){.hp-hero{grid-template-columns:1fr 1.1fr;gap:2.5rem;padding-top:2.4rem;padding-bottom:2.4rem}.hp-hero h1{font-size:2.8rem}}
+.hp-offer{display:none;text-align:center;background:var(--soft);border:1px solid #f3c6ce;border-radius:10px;padding:.7rem 1rem;margin:0 0 1.6rem;font-size:.95rem;color:#1a1a1a}
+.hp-offer b{color:var(--accent)}
+.hp-offer small{color:var(--muted);margin-left:.4rem}
+.hp-h2{font-size:1.5rem;font-weight:800;margin:0 0 .3rem;text-align:left}
+.hp-sub{color:var(--muted);margin:0 0 1.1rem;font-size:.95rem}
+.hp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+@media(min-width:820px){.hp-grid{grid-template-columns:repeat(5,1fr);gap:1.1rem}}
+.hp-card{display:flex;flex-direction:column;text-decoration:none;color:#1a1a1a;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:box-shadow .2s,transform .2s}
+.hp-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.hp-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#f4f3f1}
+.hp-card .n{font-weight:600;font-size:.98rem;padding:.7rem .8rem .1rem;line-height:1.3}
+.hp-card .p{font-size:.9rem;color:#3c4043;padding:0 .8rem .8rem}
+.hp-sec{padding-top:2.2rem;padding-bottom:.6rem}
+.hp-steps{display:grid;gap:.8rem}
+@media(min-width:820px){.hp-steps{grid-template-columns:repeat(3,1fr)}}
+.hp-step{background:var(--card);border-radius:12px;padding:1.1rem 1.2rem}
+.hp-step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1a1a1a;color:#fff;align-items:center;justify-content:center;font-size:.9rem;margin-bottom:.5rem}
+.hp-step h3{font-size:1.05rem;margin:0 0 .2rem}
+.hp-step p{color:#3c4043;font-size:.92rem;margin:0}
+.hp-why{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:.4rem}
+@media(min-width:820px){.hp-why{grid-template-columns:repeat(4,1fr)}}
+.hp-why div{border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:center}
+.hp-why i{font-style:normal;font-size:1.6rem;display:block;margin-bottom:.3rem}
+.hp-why b{display:block;font-size:.95rem}
+.hp-why span{color:var(--muted);font-size:.85rem}
+.hp-cartoon{display:grid;gap:1.2rem;align-items:center;background:var(--card);border-radius:16px;padding:1.4rem}
+@media(min-width:820px){.hp-cartoon{grid-template-columns:1fr 1fr;padding:2rem}}
+.hp-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.hp-pair figure{margin:0}
+.hp-pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.hp-pair figcaption{text-align:center;font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.hp-cartoon h2{font-size:1.4rem;margin:0 0 .5rem}
+.hp-cartoon p{color:#3c4043;margin:0 0 1rem}
+.hp-ecard{display:flex;align-items:center;gap:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;text-decoration:none;color:#1a1a1a;margin-top:2rem}
+.hp-ecard img{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none}
+.hp-ecard b{display:block;font-size:1.05rem}
+.hp-ecard span{color:var(--muted);font-size:.9rem}
+.hp-ecard em{margin-left:auto;font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}
+#reviews .l-section{padding-top:2rem}
+#reviews .reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+#reviews .review{flex:0 0 82%;scroll-snap-align:start;margin:0}
+@media(min-width:800px){#reviews .review{flex-basis:32%}}
+</style>
 </head>
 <body>
 <div id="hdr"></div>
@@ -77,100 +135,68 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/us/"+m[h]);
     <h2>🎉 Thank you, your order is in!</h2>
     <p>You'll get a confirmation email shortly. We'll make your gift to order in the USA and ship it free.</p>
   </div></div>
-
-
-  <section class="wrap" style="text-align:center;padding-top:6px">
-    <button type="button" class="jz-hi" id="jzHi" aria-expanded="false" aria-controls="jzHelp"><img src="/jemzi.webp" alt="Jemzi the ONJJEM hedgehog" width="120" height="120"><p><b>Ho ho ho, I'm Jemzi!</b> 🎅 Let's find the perfect Christmas gift! <span class="jz-tap">Tap me 💛</span></p></button>
-    <div class="jz-help" id="jzHelp" hidden>
-      <p class="jz-q">Who's the gift for?</p>
-      <div class="jz-chips">
-        <a href="/us/blanket">👵 Grandma &amp; Grandpa</a><a href="/us/mug">👩 Mom</a><a href="/us/golf">👨 Dad</a><a href="/us/tshirts">🧒 The kids</a>
-        <a href="/us/canvas">🐶 Pet lovers</a><a href="/us/tapestry">💑 Someone special</a><a href="/us/christmas">🎄 Christmas</a><a href="/us/gift-cards">💳 Not sure? Send a gift card</a>
+  <section class="wrap hp-hero">
+    <div>
+      <p class="hp-kicker">Personalized photo gifts · Made in the USA</p>
+      <h1>Your photo on a gift they'll love</h1>
+      <p>Mugs, blankets, tapestries, wall art and more. Add your photo, see your design, and we print it and ship it to you.</p>
+      <div class="hp-ctas"><a class="hp-cta1" href="#gifts">Shop gifts</a><a class="hp-cta2" href="/us/gift-cards">Send a gift e-card</a></div>
+      <ul class="hp-ticks"><li>Free US shipping</li><li>See it before you pay</li><li>Secure checkout</li></ul>
+    </div>
+    <div class="hp-hero-img"><img src="/img/home/hero.webp" alt="A personalized photo blanket on a bed" width="1400" height="1050"></div>
+  </section>
+  <section class="wrap" id="gifts">
+    <h2 class="hp-h2">Shop by gift</h2>
+    <p class="hp-sub">Pick a gift, upload a photo and see it before you pay.</p>
+    <div class="hp-grid">
+      <a class="hp-card" href="/us/mug"><img src="/img/home/mug.webp" alt="Photo mugs" loading="lazy" width="800" height="800"><span class="n">Photo mugs</span><span class="p">From $19.99</span></a>
+      <a class="hp-card" href="/us/blanket"><img src="/img/home/blanket.webp" alt="Photo blanket" loading="lazy" width="800" height="800"><span class="n">Photo blankets</span><span class="p">From $49.99</span></a>
+      <a class="hp-card" href="/us/tapestry"><img src="/img/home/us-tapestry.webp" alt="Photo tapestry" loading="lazy" width="800" height="800"><span class="n">Wall tapestries</span><span class="p">From $44.99</span></a>
+      <a class="hp-card" href="/us/canvas"><img src="/img/home/canvas.webp" alt="Canvas print" loading="lazy" width="800" height="800"><span class="n">Canvas prints</span><span class="p">From $64.99</span></a>
+      <a class="hp-card" href="/us/prints"><img src="/img/home/us-poster.webp" alt="Photo poster" loading="lazy" width="800" height="800"><span class="n">Prints &amp; posters</span><span class="p">From $19.99</span></a>
+      <a class="hp-card" href="/us/tshirts"><img src="/img/home/hoodie.webp" alt="Photo tee and hoodie" loading="lazy" width="800" height="800"><span class="n">Tees &amp; hoodies</span><span class="p">From $24.99</span></a>
+      <a class="hp-card" href="/us/bedspread"><img src="/img/home/us-bedspread.webp" alt="Photo bedspread" loading="lazy" width="800" height="800"><span class="n">Bedspreads</span><span class="p">From $119.99</span></a>
+      <a class="hp-card" href="/us/golf"><img src="/img/home/us-golf.webp" alt="Photo golf balls" loading="lazy" width="800" height="800"><span class="n">Photo golf balls</span><span class="p">From $65.99</span></a>
+      <a class="hp-card" href="/us/tote"><img src="/img/home/us-tote.webp" alt="Photo tote bag" loading="lazy" width="800" height="800"><span class="n">Photo tote bags</span><span class="p">From $50.99</span></a>
+      <a class="hp-card" href="/us/gift-cards"><img src="/img/home/us-giftcard.webp" alt="Gift e-card" loading="lazy" width="800" height="800"><span class="n">Gift e-cards</span><span class="p">Any amount</span></a>
+    </div>
+  </section>
+  <section class="wrap hp-sec">
+    <h2 class="hp-h2">How it works</h2>
+    <p class="hp-sub">Three steps, no design skills needed.</p>
+    <div class="hp-steps">
+      <div class="hp-step"><b>1</b><h3>Choose a gift</h3><p>Mugs, blankets, tapestries, prints, clothing and more.</p></div>
+      <div class="hp-step"><b>2</b><h3>Add your photo</h3><p>Upload from your phone and see your design before you pay.</p></div>
+      <div class="hp-step"><b>3</b><h3>We print and ship it</h3><p>Made in the USA and shipped free to your door.</p></div>
+    </div>
+    <div class="hp-why">
+      <div><i>🇺🇸</i><b>Made in the USA</b><span>Quality print partners</span></div>
+      <div><i>🚚</i><b>Free US shipping</b><span>On every gift</span></div>
+      <div><i>👀</i><b>See it first</b><span>Preview before paying</span></div>
+      <div><i>🔒</i><b>Secure checkout</b><span>Card &amp; Apple Pay</span></div>
+    </div>
+  </section>
+  <section class="wrap hp-sec">
+    <div class="hp-cartoon">
+      <div class="hp-pair">
+        <figure><img src="/example-fish-photo.jpg" alt="Original photo" loading="lazy"><figcaption>Your photo</figcaption></figure>
+        <figure><img src="/example-fish-cartoon.jpg" alt="Cartoon version" loading="lazy"><figcaption>As a cartoon</figcaption></figure>
       </div>
-      <form class="jz-search" onsubmit="var v=this.q.value.trim();if(!v)return false;try{gtag('event','jemzi_help',{action:'search',label:v})}catch(e){};var g=document.getElementById('gsearch');if(g){g.value=v;ONJJEM_search({type:'submit',preventDefault:function(){}});ONJJEM_search({type:'input'});g.scrollIntoView({behavior:'smooth',block:'center'});}return false;">
-        <input name="q" type="search" placeholder="Or type: mug, blanket, tapestry…" enterkeyhint="search" autocomplete="off"><button type="submit">Find</button>
-      </form>
-    </div>
-    <script>
-    (function(){var b=document.getElementById('jzHi'),h=document.getElementById('jzHelp');if(!b||!h)return;
-      b.addEventListener('click',function(){var open=h.hidden;h.hidden=!open;b.setAttribute('aria-expanded',open);try{gtag('event','jemzi_help',{action:open?'open':'close'})}catch(e){};if(open)setTimeout(function(){h.scrollIntoView({behavior:'smooth',block:'nearest'})},50);});
-    })();
-    </script>
-    <div class="rv-strip"></div>
-  </section>
-
-  <section class="wrap home-shop" id="shop">
-    <div class="us-xm">
-      <div class="us-xm-count" id="usCount">🎁 Last-minute? Send an instant gift card</div>
-      <h2 class="us-xm-t">🎄 Santa's Gift Shop 🎅</h2>
-      <p class="us-xm-s">Put <b>your kids, family or pet</b> on a Christmas jumper, mug, blanket, card &amp; more. Turn them into a <b>FREE cartoon</b> in seconds! ⭐</p>
-      <div class="us-xm-grid">
-        <a href="/us/christmas"><img src="/christmas-sweatshirt-hero-photo.jpg?v=4" alt="" style="object-position:center 30%"><span>🎅 Family Christmas sweatshirts</span></a>
-        <a href="/us/tapestry"><img src="/tapestry-hero.webp" alt=""><span>🏔️ Photo tapestries</span></a>
-        <a href="/us/blanket"><img src="/blanket-hero-v2.jpg" alt=""><span>🛋️ Cozy blankets</span></a>
-        <a href="/us/mug"><img src="/us/mug-hero.webp?v=3" alt=""><span>☕ Hot-cocoa mugs</span></a>
-        <a href="/us/bedspread"><img src="/us/bedspread-hero.webp?v=3" alt=""><span>🛏️ Bedspreads</span></a>
-        <a href="/us/gift-cards"><img src="/products/us-gift-card-sq.webp" alt=""><span>🎁 Instant gift cards</span></a>
+      <div>
+        <p class="hp-kicker">Free extra</p>
+        <h2>Turn your photo into a cartoon</h2>
+        <p>Pets, kids, or that once-in-a-lifetime catch. Upload a photo, see it as a cartoon, then put it on any gift.</p>
+        <div class="hp-ctas"><a class="hp-cta1" href="/cartoon">Try a free preview</a></div>
       </div>
-      <a class="us-xm-btn" href="/us/shop-christmas">🎁 Shop ALL Christmas gifts →</a>
-      <div class="us-xm-k">🎁 <b>Instant gift cards</b> arrive by email in minutes, in time for Christmas · 🚚 FREE US shipping on printed gifts · 🎨 Cartoon always FREE</div>
     </div>
-    <h2 class="home-h2 lx-shop">Choose a category 👇</h2>
-    <div class="cat-grid">
-      <a class="cat-card wide" href="/us/shop-christmas"><img src="/christmas-sweatshirt-hero-photo.jpg?v=4" alt="" loading="lazy" style="object-position:center 30%"><span>🎄 Christmas specials</span></a>
-      <a class="cat-card wide" href="/us/shop-tapestries"><img src="/tapestry-hero-scenic.webp" alt="" fetchpriority="high"><span>Wall tapestries: your photo or scenery</span></a>
-      <a class="cat-card" href="/us/shop-home"><img src="/cat-home-us.webp" alt="" loading="lazy"><span>🏡 Home by room</span></a>
-      <a class="cat-card" href="/us/shop-prints"><img src="/cat-poster.webp" alt="" loading="lazy"><span>Prints &amp; posters</span></a>
-      <a class="cat-card" href="/us/shop-mugs"><img src="/us/mug-hero.webp" alt="" loading="lazy"><span>Mugs &amp; desk gifts</span></a>
-      <a class="cat-card" href="/us/shop-clothing"><img src="/cat-kids-2026.webp" alt="" loading="lazy"><span>T-shirts &amp; hoodies</span></a>
-      <a class="cat-card" href="/us/shop-sports"><img src="/cat-sports.webp" alt="" loading="lazy"><span>Sports &amp; games</span></a>
-      <a class="cat-card wide" href="/us/gift-cards"><img src="/products/us-gift-card-sq.webp" alt="" loading="lazy"><span>Gift cards</span></a>
-    </div>
-<a class="yr-strip" href="/us/gift-cards"><span class="yr-k">🎁 GIFT CARDS · ANY OCCASION · 365 DAYS A YEAR</span><span class="yr-t">Birthdays, thank-yous, anniversaries, new babies, “just because”. Emailed in minutes, never too late. They choose their own personalised gift.</span><span class="yr-b">Send a gift card →</span></a>
+    <a class="hp-ecard" href="/us/gift-cards"><img src="/products/us-gift-card-sq.webp" alt="" loading="lazy"><div><b>Gift e-cards</b><span>Emailed in minutes. They choose their own photo gift.</span></div><em>Send one →</em></a>
   </section>
-
-  <section class="wrap home-top">
-    <a href="/cartoon?region=us" class="home-top-img" onclick="try{gtag('event','us_hero_cartoon',{where:'image'})}catch(e){}"><img src="/tapestry-hero.webp" alt="A baby turned into a cartoon and printed on a wall tapestry" loading="lazy" width="800" height="800"></a>
-    <div class="home-top-text">
-      <h2>Turn your family into a Christmas cartoon, FREE 🎄✨</h2>
-      <p>See your kids, family or pet as a cartoon in seconds. No sign-up. Love it? Put it on a blanket, tapestry, canvas or mug. Made in the USA, free shipping.</p>
-      <a class="btn home-btn" href="/cartoon?region=us" onclick="try{gtag('event','us_hero_cartoon',{where:'button'})}catch(e){}">🎨 Make my free cartoon</a> <a class="btn home-btn" href="/us/shop-home" style="margin-top:.5rem;background:transparent;border:2px solid #d4af37;color:#d4af37">Shop blankets &amp; home</a>
-    </div>
-  </section>
-
-
-
-
-
-
-
-
-
-
-
   <div id="reviews"></div>
-
-  <section class="l-section wrap">
-    <h2>How it works</h2>
-    <div class="steps">
-      <div class="step"><div class="step-num">1</div><div><h3>Pick a gift and add any photo</h3></div></div>
-      <div class="step"><div class="step-num">2</div><div><h3>Keep your photo, or try a FREE cartoon</h3></div></div>
-      <div class="step"><div class="step-num">3</div><div><h3>We make it in the USA and ship it free</h3></div></div>
-    </div>
-  </section>
-
-  <section class="l-section wrap faq" id="faq">
-    <h2>Questions</h2>
-    <details><summary>How long does shipping take?</summary><p>Everything is made to order in the USA in 1–3 business days, then shipped free. Most orders arrive in 4–10 business days.</p></details>
-    <details><summary>Is the cartoon really free?</summary><p>Yes. Add a photo, see your cartoon in seconds, and if you love it, we print it at no extra cost. Prefer the real photo? We'll print that instead.</p></details>
-    <details><summary>What if something's wrong with my gift?</summary><p>Email <a href="mailto:hello@onjjem.com">hello@onjjem.com</a> with a photo and we'll make it right with a free replacement or a refund.</p></details>
-    <details><summary>Is my photo safe?</summary><p>Your photo is only used to make your order and is never shared. See our <a href="/privacy.html">privacy policy</a>.</p></details>
-  </section>
 </main>
 
 <div id="ftr"></div>
 <script>window.ONJJEM_REGION = "us";</script>
-<script src="/landing.js?v=20261217c"></script>
+<script src="/landing.js?v=20261218a"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();

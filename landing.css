@@ -428,3 +428,130 @@ a { color: var(--gold); }
 .l-offer { background: linear-gradient(135deg,#7a0016,#c8102e); border: 2px solid var(--gold); border-radius: 12px; padding: 0.8rem 1rem; margin: 0 0 1rem; color: #fff; font-size: 1.05rem; line-height: 1.35; }
 .l-offer b { color: #ffd66b; }
 .l-offer small { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: rgba(255,255,255,0.85); }
+
+/* =====================================================================
+   CLEAN WHITE THEME (18 Dec 2026)
+   Replaces the dark/gold look across every page that uses landing.css.
+   Kept last so it wins over everything above.
+   ===================================================================== */
+:root{--bg:#ffffff;--card:#f7f6f4;--card-2:#ffffff;--gold:#d6304a;--gold-light:#d6304a;--text:#1a1a1a;--muted:#5f6368;--line:#e6e3df;--green:#1e8e3e;--accent:#d6304a;--accent-dark:#b8263d;--soft:#fbeef0}
+body{background:#fff!important;color:#1a1a1a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+h1,h2,h3,h4,.lx-h1,.lx-shop,.lx-name,.tile h3,.tile .t-body h3,.home-sec-head h2,.hm-h,.cat-bar a{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:normal!important;text-shadow:none!important}
+h1,h2,h3{color:#1a1a1a}
+
+/* Buttons: solid accent with white text */
+.btn,.home-btn,.upload .u-btn,.step-num,.option .o-badge,.basket-fab,.offer-bar,.cartoon-btn-primary,.buy-btn{background:var(--accent)!important;color:#fff!important}
+.btn:hover,.home-btn:hover{background:var(--accent-dark)!important}
+.btn-ghost{background:#fff!important;color:#1a1a1a!important;border:1.5px solid #d6d3cf!important}
+.btn-ghost:hover{background:var(--card)!important}
+.basket-fab{box-shadow:0 4px 14px rgba(0,0,0,.18)!important}
+.offer-bar code{background:#fff;color:var(--accent)}
+
+/* Header: plain wordmark, no shine */
+.l-header{background:#fff;border-bottom:1px solid var(--line)!important}
+.l-header .l-logo,.l-logo{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#1a1a1a!important;-webkit-text-fill-color:#1a1a1a!important;filter:none!important;animation:none!important;font-weight:800!important;font-size:1.7rem!important;letter-spacing:.14em!important;flex-direction:row!important;gap:.5rem!important;margin-right:0!important;padding:.2rem 0 .3rem!important}
+.l-header .l-jemzi,.l-jemzi{width:34px!important;height:34px!important;filter:none!important}
+.l-header .l-tagline{font-family:inherit!important;font-style:normal!important;color:var(--muted)!important;font-size:.85rem!important;letter-spacing:0!important;margin:0 0 .6rem!important}
+.l-search input{background:#f4f3f1!important;border:1px solid #e0ddd8!important;color:#1a1a1a!important}
+.l-search input::placeholder{color:#8a8a8a!important}
+.l-suggest{background:#fff!important;border-color:#e0ddd8!important;box-shadow:0 10px 30px rgba(0,0,0,.12)!important}
+.l-suggest a{color:#1a1a1a!important;border-bottom-color:#f0eeeb!important}
+.l-suggest a:first-child{background:#faf9f7!important}
+.l-suggest a:hover{background:var(--soft)!important;color:#1a1a1a!important}
+.l-suggest-none{color:var(--muted)!important}
+.l-nav a.region-pill,.l-header .l-nav a.region-pill{background:#fff!important;color:#1a1a1a!important;border:1px solid #d6d3cf!important}
+.l-nav a.region-pill:hover{background:var(--card)!important;color:#1a1a1a!important}
+.l-header .l-back{background:#fff!important;color:#1a1a1a!important;border:1px solid #d6d3cf!important}
+.xm-countdown{display:none!important}
+.hw-web,.hw-spider{display:none!important}
+
+/* Category menu */
+.cat-open{background:#fff!important;color:#1a1a1a!important;border:1px solid #d6d3cf!important;font-weight:700!important}
+.cat-open .cat-ham,.cat-open .cat-arr{color:#1a1a1a!important}
+.cat-drawer{background:#fff!important}
+.cd-logo{font-family:inherit!important;color:#1a1a1a!important;font-weight:800!important}
+.cat-drawer a:not(.cd-logo){font-weight:600!important;font-size:1.05rem!important;border-bottom-color:#f0eeeb!important}
+.cat-bar{background:#fff!important}
+.cat-bar a{background:#fff!important;color:#1a1a1a!important;border:1px solid #d6d3cf!important;font-weight:600!important}
+.cat-bar a[href="/shop-christmas"],.cat-bar a[href="/us/shop-christmas"]{background:#fff!important;color:#1a1a1a!important}
+.cat-bar a.on{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent)!important}
+.gift-jump{background:#fff}
+.gift-jump a{background:#fff;border-color:#d6d3cf}
+
+/* Cards, tiles, sections */
+.tile,.cat-card,.lx-card{background:#fff!important;border:1px solid var(--line);border-radius:12px;color:#1a1a1a!important}
+.tile img,.lx-card img,.cat-card img{background:#f4f3f1!important}
+.tile h3,.tile .t-body h3,.lx-name{color:#1a1a1a!important;font-weight:600!important;font-size:1rem!important;border-left:0!important;padding-left:0!important}
+.tile .t-price,.lx-price{color:#1a1a1a!important;font-weight:700!important}
+.tile .t-tag,.lx-what{color:var(--muted)!important}
+.step,.review,.faq details,.link-list a{background:var(--card)!important;color:#1a1a1a}
+.review .stars{color:#f5a623!important}
+.l-price,.order-total strong,.option .o-price,.gift-cat-count,.gift-group,.home-deal,.lx-kicker,.l-kicker{color:#1a1a1a!important}
+.l-kicker,.lx-kicker{color:var(--accent)!important}
+.gift-cat-count{border-color:#d6d3cf!important}
+.home-sec,.home-sec-main{border-top:1px solid var(--line)!important}
+.l-about{color:#3c4043!important}
+.lx-strip,.lx-strip-gift,.lx-strip-new{background:var(--card)!important;border:1px solid var(--line)!important;color:#1a1a1a!important}
+.hero-trust span,.trust-line{background:var(--card)!important;color:#1a1a1a!important;border-color:var(--line)!important}
+
+/* Order box */
+.order-box{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.option{background:#fff!important;border:1.5px solid #e0ddd8!important;color:#1a1a1a}
+.option.selected{border-color:var(--accent)!important;background:var(--soft)!important}
+.option input{accent-color:var(--accent)!important}
+.upload{background:#faf9f7!important;border:2px dashed #c9c5bf!important;animation:none!important;box-shadow:none!important}
+.upload:hover{background:var(--soft)!important;border-color:var(--accent)!important}
+.upload .u-free{color:var(--accent)!important}
+.upload.has-photo{border:2px solid var(--green)!important;background:#f3faf5!important}
+.opt-details{background:var(--card)!important;border-color:var(--line)!important}
+.opt-details summary::after{color:var(--muted)!important}
+.order-status{color:#c5221f!important}
+.design-tile{background:#fff!important;border-color:#e0ddd8!important}
+.design-tile.picked{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)!important}
+.ft-maker input,input[style*="#1f1f1f"],select[style*="#1f1f1f"],textarea[style*="#1f1f1f"]{background:#fff!important;color:#1a1a1a!important;border:1px solid #d6d3cf!important}
+.sticky-buy{background:rgba(255,255,255,.97)!important;border-top:1px solid var(--line)!important;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.success{background:#eef7f0!important;border-color:#b7dfc1!important;color:#1e4620!important}
+.success h2{color:#1e4620!important}
+
+/* Offer banner: light, not shouty */
+.l-offer{background:var(--soft)!important;border:1px solid #f3c6ce!important;color:#1a1a1a!important}
+.l-offer b{color:var(--accent)!important}
+.l-offer small{color:var(--muted)!important}
+.offers-card{background:var(--card)!important;border-color:var(--line)!important}
+.offers-card .offers-title{color:#1a1a1a!important}
+.offers-card li{color:#3c4043!important;border-top-color:var(--line)!important}
+
+/* Basket rows */
+.basket-row{border-bottom-color:#eee!important}
+.basket-total{border-top-color:#e6e3df!important}
+
+/* Footer: light grey */
+.l-footer,.l-footer.lf-rich{background:#f7f6f4!important;color:#3c4043!important;border-top:1px solid var(--line)!important}
+.lf-rich h4{color:#1a1a1a!important}
+.lf-col a,.l-footer a{color:#3c4043!important}
+.lf-col a:hover{color:var(--accent)!important}
+.lf-block{border-top-color:var(--line)!important}
+.lf-pay span{background:#fff!important;border:1px solid #e0ddd8}
+.lf-sub,.lf-about,.lf-copy{color:#6b6f73!important}
+.lf-rich .l-social a{background:#fff!important;color:#1a1a1a!important;border:1px solid #e0ddd8}
+
+/* Pop-ups (basket, cartoon preview) */
+.cartoon-preview-overlay{background:rgba(20,20,20,.55)!important}
+.cartoon-preview-card{background:#fff!important;border:1px solid var(--line)!important;color:#1a1a1a!important;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.cartoon-preview-title{color:#1a1a1a!important}
+.cartoon-email-note,.cartoon-preview-loading{color:var(--muted)!important}
+.cartoon-preview-img{background:#f4f3f1!important}
+.cartoon-btn-secondary{color:#1a1a1a!important;border-color:#d6d3cf!important}
+.cartoon-sparkle-badge{background:var(--soft)!important;color:var(--accent)!important;animation:none!important}
+.cartoon-highlight{color:var(--accent)!important}
+.cartoon-btn-glow,.quick-cta-btn{animation:none!important;box-shadow:none!important}
+.l-header .l-logo,.l-logo{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important}
+/* Inline colours left over from the dark theme */
+[style*="background:#1f1f1f"],[style*="background:#2b2a22"],[style*="background:#12100B"],[style*="background:#1C1A14"],[style*="background:#232323"],[style*="background:#2c2c2c"],[style*="background:#111"]{background:#f7f6f4!important;color:#1a1a1a!important;border-color:#e6e3df!important}
+input[style*="background:#1f1f1f"],select[style*="background:#1f1f1f"],textarea[style*="background:#1f1f1f"],input[style*="background:#111"]{background:#fff!important}
+[style*="color:#d4af37"],[style*="color:#FFC83D"],[style*="color:#ffd66b"],[style*="color:#C9960C"],[style*="color:#F3D078"]{color:#d6304a!important}
+[style*="color:#d9cfb8"],[style*="color:#cfc6b4"],[style*="color:#a89a7c"],[style*="color:#ddd"],[style*="color:#ccc"],[style*="color:#bbb"],[style*="color:#F6EBD4"],[style*="color:#f6ebd4"]{color:#3c4043!important}
+[style*="color:#9fe6b4"],[style*="color:#7ee2a0"]{color:#1e8e3e!important}
+[style*="color:#ffb4a8"]{color:#c5221f!important}
+.success [style*="color:#fff"]{color:#1e4620!important}

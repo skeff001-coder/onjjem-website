@@ -31,85 +31,65 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261210c">
+<link rel="stylesheet" href="/landing.css?v=20261218a">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
-.rm-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
-.rm-row{display:flex;align-items:center;gap:12px;background:var(--card,#2c2c2c);border:1px solid var(--line,#444);border-radius:12px;padding:12px 14px;color:#fff;text-decoration:none}
-.rm-row.on{border-color:var(--gold,#d4af37);background:#33301f}
-.rm-new{border-color:var(--gold,#d4af37)}
-/* Elegant gold headings */
-.lx-shop{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(1.6rem,6.5vw,2.1rem);letter-spacing:.01em;background:linear-gradient(100deg,#8a6a1f 0%,#d4af37 22%,#fff1b8 42%,#e8c75a 58%,#a67c1e 80%,#f3dc8a 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldShine 6s linear infinite}
-.rm-txt b{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.18rem;letter-spacing:.01em;color:#F6EBD4}
-.rm-xmas .rm-txt b{font-size:1.32rem;color:#fff}
-@keyframes goldShine{to{background-position:200% center}}
-@media (prefers-reduced-motion:reduce){.lx-shop{animation:none}}
-.rm-ico{font-size:1.9rem}
-
-.jz-tap{display:inline-block;margin-left:.2rem;color:#f3d36b;font-weight:700;font-size:.85rem;animation:jzp 1.6s ease-in-out infinite}@keyframes jzp{50%{opacity:.45}}
-.jz-help{max-width:520px;margin:.5rem auto 0;background:#232323;border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:.8rem}.jz-q{margin:0 0 .5rem;font-family:"Playfair Display",Georgia,serif;font-weight:700;color:#F6EBD4;font-size:1.1rem;text-align:center}
-.jz-chips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.jz-chips a{background:#2e2a20;border:1px solid rgba(212,175,55,.4);color:#F6EBD4;text-decoration:none;border-radius:20px;padding:.45rem .75rem;font-size:.9rem}
-.jz-search{display:flex;gap:.4rem;margin-top:.7rem}.jz-search input{flex:1;min-width:0;padding:.7rem .8rem;border-radius:12px;border:1px solid #555;background:#1b1b1b;color:#fff;font-size:1rem}.jz-search button{background:linear-gradient(90deg,#d4af37,#f3d36b);border:0;border-radius:12px;padding:0 1rem;font-weight:800;color:#2a1a05}
-.jz-pick{display:inline-block;background:linear-gradient(90deg,#d4af37,#f3d36b);color:#2a1a05;font:800 .72rem/1 system-ui,sans-serif;padding:.3rem .55rem;border-radius:20px;margin-bottom:.35rem;letter-spacing:.02em}
-.jz-hi{width:100%;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:.8rem;max-width:520px;margin:.9rem auto 0;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.3);border-radius:18px;padding:.5rem .9rem .5rem .5rem}.jz-hi img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;background:#fff}.jz-hi p{margin:0;font-size:1rem;line-height:1.35;color:#F6EBD4}.jz-hi b{color:#f3d36b;font-family:"Playfair Display",Georgia,serif;font-size:1.12rem}
-/* One category per row: picture on the left, name on the right, clear gap between each */
-#rmList{display:flex;flex-direction:column;gap:14px}
-#rmList .rm-row{flex-direction:row;align-items:center;padding:0;gap:0;overflow:hidden;border-radius:16px;min-height:112px;border:1px solid rgba(212,175,55,.35);background:#232323}
-#rmList .rm-row img{width:112px;height:112px;flex:none;object-fit:cover;display:block}
-#rmList .rm-ico{display:none}
-#rmList .rm-txt{padding:0 .4rem 0 1rem;text-align:left}
-#rmList .rm-txt b{font-size:1.35rem}
-#rmList .rm-txt small{font-size:.92rem;margin-top:4px}
-#rmList .rm-p{padding:0 1rem 0 .3rem;font-size:.85rem}
-#rmList .rm-xmas{border:2px solid #FFC83D;background:linear-gradient(90deg,#7a1414,#14532d)}
-#rmList .rm-xmas img{width:128px;height:128px;background:#fff}
-#rmList .home-sec{margin-top:-4px}
-/* Rooms as a 2-column picture grid: shorter to scroll, easier to see (31 Oct 2026) */
-#rmList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#rmList .rm-row{flex-direction:column;align-items:stretch;min-height:0;text-align:center}
-#rmList .rm-row img,#rmList .rm-xmas img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-#rmList .rm-txt{padding:.55rem .5rem 0;text-align:center}
-#rmList .rm-txt b{font-size:1.08rem}
-#rmList .rm-txt small{font-size:.78rem}
-#rmList .rm-p{padding:.3rem .5rem .65rem;text-align:center}
-#rmList .home-sec{grid-column:1/-1}
-#rmList .rm-xmas{padding:0}
-/* Gift e-card: a slim full-width line, so the grid ends neatly */
-#rmList .rm-row.rm-wide{grid-column:1/-1;flex-direction:row;align-items:center;text-align:left}
-#rmList .rm-row.rm-wide img{width:84px;height:84px;aspect-ratio:auto;flex:none}
-#rmList .rm-row.rm-wide .rm-txt{text-align:left;padding:0 .4rem 0 .9rem}
-#rmList .rm-row.rm-wide .rm-p{padding:0 1rem 0 .3rem}
-/* Lower page: tidy and compact (31 Oct 2026) */
-#reviews .l-section{padding-top:1.2rem;padding-bottom:.6rem}
+.hp-hero{display:grid;gap:1.4rem;padding-top:1.4rem;padding-bottom:1.6rem;align-items:center}
+.hp-kicker{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .5rem}
+.hp-hero h1{font-size:2rem;line-height:1.15;margin:0 0 .7rem;font-weight:800;color:#1a1a1a}
+.hp-hero p{color:#3c4043;font-size:1.05rem;line-height:1.55;margin:0 0 1.2rem;max-width:34rem}
+.hp-ctas{display:flex;gap:.6rem;flex-wrap:wrap}
+.hp-ctas a{display:inline-block;padding:.85rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:1rem}
+.hp-cta1{background:var(--accent);color:#fff}
+.hp-cta1:hover{background:var(--accent-dark)}
+.hp-cta2{background:#fff;color:#1a1a1a;border:1px solid #d6d3cf}
+.hp-hero-img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f4f3f1}
+.hp-hero-img img{width:100%;height:100%;object-fit:cover}
+.hp-ticks{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;color:#3c4043;font-size:.9rem}
+.hp-ticks li::before{content:"✓ ";color:var(--green);font-weight:800}
+@media(min-width:820px){.hp-hero{grid-template-columns:1fr 1.1fr;gap:2.5rem;padding-top:2.4rem;padding-bottom:2.4rem}.hp-hero h1{font-size:2.8rem}}
+.hp-offer{display:none;text-align:center;background:var(--soft);border:1px solid #f3c6ce;border-radius:10px;padding:.7rem 1rem;margin:0 0 1.6rem;font-size:.95rem;color:#1a1a1a}
+.hp-offer b{color:var(--accent)}
+.hp-offer small{color:var(--muted);margin-left:.4rem}
+.hp-h2{font-size:1.5rem;font-weight:800;margin:0 0 .3rem;text-align:left}
+.hp-sub{color:var(--muted);margin:0 0 1.1rem;font-size:.95rem}
+.hp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+@media(min-width:820px){.hp-grid{grid-template-columns:repeat(5,1fr);gap:1.1rem}}
+.hp-card{display:flex;flex-direction:column;text-decoration:none;color:#1a1a1a;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:box-shadow .2s,transform .2s}
+.hp-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}
+.hp-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#f4f3f1}
+.hp-card .n{font-weight:600;font-size:.98rem;padding:.7rem .8rem .1rem;line-height:1.3}
+.hp-card .p{font-size:.9rem;color:#3c4043;padding:0 .8rem .8rem}
+.hp-sec{padding-top:2.2rem;padding-bottom:.6rem}
+.hp-steps{display:grid;gap:.8rem}
+@media(min-width:820px){.hp-steps{grid-template-columns:repeat(3,1fr)}}
+.hp-step{background:var(--card);border-radius:12px;padding:1.1rem 1.2rem}
+.hp-step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1a1a1a;color:#fff;align-items:center;justify-content:center;font-size:.9rem;margin-bottom:.5rem}
+.hp-step h3{font-size:1.05rem;margin:0 0 .2rem}
+.hp-step p{color:#3c4043;font-size:.92rem;margin:0}
+.hp-why{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:.4rem}
+@media(min-width:820px){.hp-why{grid-template-columns:repeat(4,1fr)}}
+.hp-why div{border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:center}
+.hp-why i{font-style:normal;font-size:1.6rem;display:block;margin-bottom:.3rem}
+.hp-why b{display:block;font-size:.95rem}
+.hp-why span{color:var(--muted);font-size:.85rem}
+.hp-cartoon{display:grid;gap:1.2rem;align-items:center;background:var(--card);border-radius:16px;padding:1.4rem}
+@media(min-width:820px){.hp-cartoon{grid-template-columns:1fr 1fr;padding:2rem}}
+.hp-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.hp-pair figure{margin:0}
+.hp-pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.hp-pair figcaption{text-align:center;font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.hp-cartoon h2{font-size:1.4rem;margin:0 0 .5rem}
+.hp-cartoon p{color:#3c4043;margin:0 0 1rem}
+.hp-ecard{display:flex;align-items:center;gap:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;text-decoration:none;color:#1a1a1a;margin-top:2rem}
+.hp-ecard img{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none}
+.hp-ecard b{display:block;font-size:1.05rem}
+.hp-ecard span{color:var(--muted);font-size:.9rem}
+.hp-ecard em{margin-left:auto;font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}
+#reviews .l-section{padding-top:2rem}
 #reviews .reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
 #reviews .review{flex:0 0 82%;scroll-snap-align:start;margin:0}
 @media(min-width:800px){#reviews .review{flex-basis:32%}}
-.home-how{padding-top:1rem!important;padding-bottom:.6rem!important}
-.home-how .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.home-how .step{flex-direction:column;align-items:center;text-align:center;padding:.7rem .4rem;gap:.4rem;margin:0}
-.home-how .step h3{font-size:.85rem;margin:0}
-.home-how .step-num{width:30px;height:30px;font-size:.9rem}
-#faq{padding-top:1rem}
-#faq details{margin:0 0 6px}
-@media(min-width:800px){#rmList{grid-template-columns:repeat(4,1fr)}}
-
-
-
-.rm-xmas{background:linear-gradient(90deg,#7a1414,#14532d);border:2px solid #FFC83D;padding:16px 14px}.rm-xmas b{font-size:1.15rem}.rm-xmas small{color:#ffe9b0}
-#cat-christmas .tiles .xm-sub{grid-column:1/-1;font-weight:800;color:#FFC83D;font-size:1rem;margin:.6rem 0 -.2rem}
-.rm-ico{font-size:1.5rem;width:2rem;text-align:center;flex:none}
-.rm-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.rm-txt b{font-size:1rem}
-.rm-txt small{color:var(--muted,#c9c9c9);font-size:.82rem;margin-top:2px}
-.rm-p{color:var(--gold,#d4af37);font-weight:700;font-size:.85rem;white-space:nowrap}
-.home-sec.rm-hide{display:none}
-#rmOpen .home-sec{border-top:0;padding-top:.6rem}
-@media(min-width:800px){.rm-list{display:grid;grid-template-columns:1fr 1fr}}
-
-.yr-strip{display:block;text-decoration:none;text-align:center;margin:1rem 0;padding:1rem .9rem;border-radius:18px;border:2px solid #d4af37;background:linear-gradient(120deg,#2a2210,#1c1a14)}
-.yr-k{display:block;color:#FFC83D;font-weight:900;font-size:.8rem;letter-spacing:.05em}
-.yr-t{display:block;color:#fff8e6;font-size:.98rem;line-height:1.45;margin:.4rem 0 .6rem}
-.yr-b{display:inline-block;background:#FFC83D;color:#2a1a05;font-weight:800;padding:.5rem 1.1rem;border-radius:12px}
 </style>
 <style>
 .gw-promo{display:block;position:relative;overflow:hidden;margin:1rem 0;border-radius:22px;text-decoration:none;color:#fff8e6;border:2px solid #d4af37;background:#8f1d1d;box-shadow:0 0 0 4px rgba(212,175,55,.18),0 14px 34px rgba(0,0,0,.45)}
@@ -234,55 +214,66 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
     <p style="margin-top:0.4rem">📸 When it arrives, share a photo with <strong>#JemziSpotted</strong> and tag us. We love seeing your gifts!</p>
   </div></div>
 
-  <section class="wrap" id="shop">
-    <div class="hm-head">
-      <h1 class="hm-h">Your photo on a gift they'll love</h1>
-      <p class="hm-s">Pick a gift, add your photo, and we make it and post it. Free UK delivery.</p>
+  <section class="wrap hp-hero">
+    <div>
+      <p class="hp-kicker">Personalised photo gifts · Made in the UK</p>
+      <h1>Your photo on a gift they'll love</h1>
+      <p>Mugs, blankets, cushions, wall art and more. Add your photo, see your design, and we print it and post it to you.</p>
+      <div class="hp-ctas"><a class="hp-cta1" href="#gifts">Shop gifts</a><a class="hp-cta2" href="/gift-cards">Send a gift e-card</a></div>
+      <ul class="hp-ticks"><li>Free UK delivery</li><li>See it before you pay</li><li>Secure checkout</li></ul>
     </div>
-    <div class="home-sec" id="gifts">
-      <div class="tiles hm-tiles">
-        <a class="tile" href="/mug"><img src="/magic-mug-hero.jpg?v=1" alt="" loading="lazy"><div class="t-body"><h3>Photo &amp; magic mugs</h3><div class="t-price">From £12.99</div></div></a>
-        <a class="tile" href="/giftwrap"><img src="/giftwrap-dog.jpg?v=1" alt="" loading="lazy"><div class="t-body"><h3>Face wrapping paper</h3><div class="t-price">From £12.99</div></div></a>
-        <a class="tile" href="/blanket"><img src="/blanket-hero-v2.jpg" alt="" loading="lazy"><div class="t-body"><h3>Photo blankets</h3><div class="t-price">From £47.99</div></div></a>
-        <a class="tile" href="/cushions"><img src="/cushion-dog.jpg?v=1" alt="" loading="lazy"><div class="t-body"><h3>Photo cushions</h3><div class="t-price">From £23.49</div></div></a>
-        <a class="tile" href="/playing-cards"><img src="/playing-cards-hero-v3.jpg" alt="" loading="lazy"><div class="t-body"><h3>Photo playing cards</h3><div class="t-price">£15.99</div></div></a>
-        <a class="tile" href="/football"><img src="/football-hero.jpg" alt="" loading="lazy"><div class="t-body"><h3>Kids' football tees</h3><div class="t-price">£15.99</div></div></a>
-        <a class="tile" href="/shop-jumpers"><img src="/christmas-sweatshirt-hero-photo.jpg?v=4" alt="" loading="lazy"><div class="t-body"><h3>Hoodies &amp; jumpers</h3><div class="t-price">From £23.99</div></div></a>
-        <a class="tile" href="/canvas"><img src="/canvas-hero.jpg?v=1" alt="" loading="lazy"><div class="t-body"><h3>Canvas &amp; prints</h3><div class="t-price">From £24.99</div></div></a>
-        <a class="tile" href="/jigsaw"><img src="/jigsaw-hero.jpg" alt="" loading="lazy"><div class="t-body"><h3>Photo jigsaws</h3><div class="t-price">From £20.99</div></div></a>
-        <a class="tile" href="/gift-cards"><img src="/products/gift-ecard-sq.webp" alt="" loading="lazy"><div class="t-body"><h3>Gift e-cards</h3><div class="t-price">£5 to £100</div></div></a>
-      </div>
-    </div>
-    <section class="cp-box" aria-label="Turn your pet into a cartoon">
-      <span class="cp-tag">✨ FREE PREVIEW</span>
-      <h2 class="cp-h">Turn your pet into a <em>cartoon star</em></h2>
-      <p class="cp-p">Upload a photo and see your dog, cat or any pet as a polished cartoon in seconds. Love it? Put it on a mug, cushion, jigsaw, blanket and more.</p>
-      <div class="cp-vid"><video src="/cartoon-fish-demo.mp4?v=2" poster="/cartoon-fish-demo-poster.jpg?v=2" muted autoplay loop playsinline preload="metadata" aria-label="A giant fish turned into a cartoon"></video></div>
-      <div class="cp-more">
-        <img src="/wud-cartoon-dog.jpg" alt="Dog cartoon example" loading="lazy">
-        <img src="/hamster-cartoon.jpg" alt="Hamster cartoon on a jigsaw" loading="lazy">
-      </div>
-      <div class="cp-steps"><span>1 · Upload a photo</span><span>2 · See it as a cartoon, free</span><span>3 · Put it on a gift</span></div>
-      <a class="cp-cta" href="/cartoon" onclick="try{gtag('event','home_cartoon_cta')}catch(e){}">Cartoon my pet, free preview →</a>
-      <p class="cp-fine">Free UK delivery on gifts · See it before you pay</p>
-    </section>
-<a class="yr-strip" href="/shop-gift-cards"><span class="yr-k">🎁 GIFT E-CARDS · ANY OCCASION · 365 DAYS A YEAR</span><span class="yr-t">Birthdays, thank-yous, anniversaries, new babies, “just because”. Emailed in minutes, never too late. They choose their own personalised gift.</span><span class="yr-b">Send a gift card →</span></a>
-    <div class="lx-trust"><span>✓ See your design before you pay</span><span>✓ Free UK delivery</span><span>✓ Secure checkout</span><span>✓ Family business, UK</span></div>
+    <div class="hp-hero-img"><img src="/img/home/hero.webp" alt="A personalised photo blanket on a bed" width="1400" height="1050"></div>
   </section>
 
+  <section class="wrap" id="gifts">
+    <div class="hp-offer" id="hpOffer">🎁 <b>FREE £10 gift card</b> with every order until Sunday 20 December<small>Min. spend £20</small></div>
+    <h2 class="hp-h2">Shop by gift</h2>
+    <p class="hp-sub">Pick a gift, upload a photo and see it before you pay.</p>
+    <div class="hp-grid">
+      <a class="hp-card" href="/mug"><img src="/img/home/mug.webp" alt="Photo mugs" loading="lazy" width="800" height="800"><span class="n">Photo &amp; magic mugs</span><span class="p">From £12.99</span></a>
+      <a class="hp-card" href="/blanket"><img src="/img/home/blanket.webp" alt="Photo blanket" loading="lazy" width="800" height="800"><span class="n">Photo blankets</span><span class="p">From £47.99</span></a>
+      <a class="hp-card" href="/cushions"><img src="/img/home/cushion.webp" alt="Photo cushion" loading="lazy" width="800" height="800"><span class="n">Photo cushions</span><span class="p">From £23.49</span></a>
+      <a class="hp-card" href="/canvas"><img src="/img/home/canvas.webp" alt="Canvas print" loading="lazy" width="800" height="800"><span class="n">Canvas &amp; prints</span><span class="p">From £24.99</span></a>
+      <a class="hp-card" href="/giftwrap"><img src="/img/home/wrap.webp" alt="Face wrapping paper" loading="lazy" width="800" height="800"><span class="n">Face wrapping paper</span><span class="p">From £12.99</span></a>
+      <a class="hp-card" href="/jigsaw"><img src="/img/home/jigsaw.webp" alt="Photo jigsaw" loading="lazy" width="800" height="800"><span class="n">Photo jigsaws</span><span class="p">From £20.99</span></a>
+      <a class="hp-card" href="/playing-cards"><img src="/img/home/cards.webp" alt="Photo playing cards" loading="lazy" width="800" height="800"><span class="n">Photo playing cards</span><span class="p">£15.99</span></a>
+      <a class="hp-card" href="/shop-jumpers"><img src="/img/home/hoodie.webp" alt="Personalised hoodie" loading="lazy" width="800" height="800"><span class="n">Hoodies &amp; jumpers</span><span class="p">From £23.99</span></a>
+      <a class="hp-card" href="/football"><img src="/img/home/football.webp" alt="Kids' football tees" loading="lazy" width="800" height="800"><span class="n">Kids' football tees</span><span class="p">£15.99</span></a>
+      <a class="hp-card" href="/gift-cards"><img src="/img/home/giftcard.webp" alt="Gift e-card" loading="lazy" width="800" height="800"><span class="n">Gift e-cards</span><span class="p">£5 to £100</span></a>
+    </div>
+  </section>
 
+  <section class="wrap hp-sec">
+    <h2 class="hp-h2">How it works</h2>
+    <p class="hp-sub">Three steps, no design skills needed.</p>
+    <div class="hp-steps">
+      <div class="hp-step"><b>1</b><h3>Choose a gift</h3><p>Mugs, blankets, cushions, prints, clothing and more.</p></div>
+      <div class="hp-step"><b>2</b><h3>Add your photo</h3><p>Upload from your phone and see your design before you pay.</p></div>
+      <div class="hp-step"><b>3</b><h3>We print and post it</h3><p>Made in the UK and delivered free to your door.</p></div>
+    </div>
+    <div class="hp-why">
+      <div><i>🇬🇧</i><b>Printed in the UK</b><span>Quality print partners</span></div>
+      <div><i>🚚</i><b>Free UK delivery</b><span>On every gift</span></div>
+      <div><i>👀</i><b>See it first</b><span>Preview before paying</span></div>
+      <div><i>🔒</i><b>Secure checkout</b><span>Card &amp; Apple Pay</span></div>
+    </div>
+  </section>
 
-
-
-
-
-
-
-
-
-
-
-
+  <section class="wrap hp-sec">
+    <div class="hp-cartoon">
+      <div class="hp-pair">
+        <figure><img src="/example-fish-photo.jpg" alt="Original photo" loading="lazy"><figcaption>Your photo</figcaption></figure>
+        <figure><img src="/example-fish-cartoon.jpg" alt="Cartoon version" loading="lazy"><figcaption>As a cartoon</figcaption></figure>
+      </div>
+      <div>
+        <p class="hp-kicker">Optional extra</p>
+        <h2>Turn your photo into a cartoon</h2>
+        <p>Pets, kids, or that once-in-a-lifetime catch. Upload a photo, see it as a cartoon, then put it on any gift.</p>
+        <div class="hp-ctas"><a class="hp-cta1" href="/cartoon" onclick="try{gtag('event','home_cartoon_cta')}catch(e){}">Try a free preview</a></div>
+      </div>
+    </div>
+    <a class="hp-ecard" href="/gift-cards"><img src="/products/gift-ecard-sq.webp" alt="" loading="lazy"><div><b>Gift e-cards, £5 to £100</b><span>Emailed in minutes. They choose their own photo gift.</span></div><em>Send one →</em></a>
+  </section>
 
   <div id="reviews"></div>
 
@@ -292,7 +283,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261217c"></script>
+<script src="/landing.js?v=20261218a"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();
@@ -306,7 +297,7 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
   box.style.display = "block";
   if (q.get("photolater") === "1") {
     var pl = document.createElement("p");
-    pl.style.cssText = "font-size:1.05rem;font-weight:700;color:#F3D078;margin:0.8rem 0 0;line-height:1.5";
+    pl.style.cssText = "font-size:1.05rem;font-weight:700;color:#1e4620;margin:0.8rem 0 0;line-height:1.5";
     pl.textContent = "📸 Last step: check your email for the link to add your photo. We start making your gift as soon as it arrives.";
     box.querySelector("h2").after(pl);
   }
@@ -344,6 +335,7 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
   if (/^#cat-/.test(location.hash)) [80, 500].forEach(function (ms) { setTimeout(function () { go(location.hash.slice(1)); }, ms); });
 })();
 </script>
+<script>(function(){var o=document.getElementById("hpOffer");if(o&&Date.now()<=Date.parse("2026-12-20T23:59:59Z"))o.style.display="block";})();</script>
 <script src="/reviews-strip.js?v=8" defer></script>
 <script>
 (function(){
