@@ -379,7 +379,7 @@ function ONJJEM_headerHtml() {
   <div class="cat-shade" hidden></div>
   <nav class="cat-drawer" id="catDrawer" aria-label="Gift categories" hidden>
     <div class="cd-top"><a href="/" class="cd-logo">ONJJEM</a><button type="button" class="cd-x" aria-label="Close menu">×</button></div>
-    <a href="/canvas"><span>Gallery Canvases</span><i>›</i></a><a href="/shop-posters"><span>Posters</span><i>›</i></a><a href="/mug"><span>Photo &amp; magic mugs</span><i>›</i></a><a href="/giftwrap"><span>Face wrapping paper</span><i>›</i></a><a href="/blanket"><span>Photo blankets</span><i>›</i></a><a href="/cushions"><span>Photo cushions</span><i>›</i></a><a href="/shop-fun"><span>Games &amp; jigsaws</span><i>›</i></a><a href="/football"><span>Kids' football tees</span><i>›</i></a><a href="/shop-jumpers"><span>Hoodies &amp; jumpers</span><i>›</i></a><a href="/gift-cards"><span>Gift e-cards</span><i>›</i></a>
+    <a href="/canvas"><span>Gallery Canvases</span><i>›</i></a><a href="/shop-posters"><span>Posters</span><i>›</i></a><a href="/shop-wall-murals"><span>Wall Murals</span><i>›</i></a><a href="/mug"><span>Photo &amp; magic mugs</span><i>›</i></a><a href="/giftwrap"><span>Face wrapping paper</span><i>›</i></a><a href="/blanket"><span>Photo blankets</span><i>›</i></a><a href="/cushions"><span>Photo cushions</span><i>›</i></a><a href="/shop-fun"><span>Games &amp; jigsaws</span><i>›</i></a><a href="/football"><span>Kids' football tees</span><i>›</i></a><a href="/shop-jumpers"><span>Hoodies &amp; jumpers</span><i>›</i></a><a href="/gift-cards"><span>Gift e-cards</span><i>›</i></a>
   </nav>`;
 }
 
@@ -389,7 +389,7 @@ function ONJJEM_footerHtml() {
   const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
   const shop = us
     ? [["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
-    : [["/canvas","Gallery Canvases"],["/shop-posters","Posters"],["/mug","Photo &amp; magic mugs"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/shop-fun","Games &amp; jigsaws"],["/football","Kids' football tees"],["/shop-jumpers","Hoodies &amp; jumpers"],["/gift-cards","Gift e-cards"]];
+    : [["/canvas","Gallery Canvases"],["/shop-posters","Posters"],["/shop-wall-murals","Wall Murals"],["/mug","Photo &amp; magic mugs"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/shop-fun","Games &amp; jigsaws"],["/football","Kids' football tees"],["/shop-jumpers","Hoodies &amp; jumpers"],["/gift-cards","Gift e-cards"]];
   const ideas = [];
   const help = us
     ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:onjjemgifts@gmail.com","Contact us"],["/?uk=1",'<img src="/flag-uk.svg" alt="" width="18" height="9" style="vertical-align:-1px;border-radius:2px;margin-right:4px">UK shop']]
