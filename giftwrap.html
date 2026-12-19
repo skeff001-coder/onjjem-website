@@ -14,6 +14,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try { gtag('consent', 'default', { analytics_storage: localStorage.getItem('onjjem_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 }); } catch (e) { gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
   gtag('js', new Date());
   try {
     var q = new URLSearchParams(location.search);
@@ -38,6 +39,7 @@
     (function(c,l,a,r,i,t,y){
         try{if(localStorage.getItem("onjjem_notrack"))return}catch(e){}
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        try{c[a]("consentv2",{ad_Storage:"denied",analytics_Storage:localStorage.getItem("onjjem_consent")==="granted"?"granted":"denied"})}catch(e){c[a]("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"})}
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zv9mb5qukm");
@@ -47,6 +49,7 @@
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
+<script src="/consent.js?v=20261219a" defer></script>
 </head>
 <body>
 <div id="app"></div>

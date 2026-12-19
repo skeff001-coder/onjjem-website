@@ -393,8 +393,8 @@ function ONJJEM_footerHtml() {
     : [["/mug","Photo &amp; magic mugs"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/playing-cards","Photo playing cards"],["/football","Kids' football tees"],["/shop-jumpers","Hoodies &amp; jumpers"],["/canvas","Canvas &amp; prints"],["/jigsaw","Photo jigsaws"],["/gift-cards","Gift e-cards"]];
   const ideas = [];
   const help = us
-    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["mailto:hello@onjjem.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
-    : [["/delivery.html","Delivery"],["mailto:hello@onjjem.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["/us/","🇺🇸 US shop"]];
+    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:hello@onjjem.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
+    : [["/delivery.html","Delivery"],["mailto:hello@onjjem.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/","🇺🇸 US shop"]];
   return offers + `
   <footer class="l-footer lf-rich">
     <div class="lf-cols">

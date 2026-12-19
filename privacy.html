@@ -6,6 +6,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try { gtag('consent', 'default', { analytics_storage: localStorage.getItem('onjjem_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 }); } catch (e) { gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
   gtag('js', new Date());
   try {
     var q = new URLSearchParams(location.search);
@@ -30,6 +31,7 @@
     (function(c,l,a,r,i,t,y){
         try{if(localStorage.getItem("onjjem_notrack"))return}catch(e){}
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        try{c[a]("consentv2",{ad_Storage:"denied",analytics_Storage:localStorage.getItem("onjjem_consent")==="granted"?"granted":"denied"})}catch(e){c[a]("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"})}
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zv9mb5qukm");
@@ -39,6 +41,7 @@
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
+<script src="/consent.js?v=20261219a" defer></script>
 </head>
 <body>
 <a href="/" class="back">&larr; Back to Shop</a>
@@ -64,7 +67,7 @@
 <p>Your order details and uploaded photo are shared with our trusted print partner (a professional photo printing company) solely to manufacture and dispatch your physical product to you.</p>
 
 <h2>7. Website Analytics</h2>
-<p>We use Google Analytics to understand how visitors use our website, such as which pages are viewed and which products are popular. This data is anonymised and used only to improve our website and service — it is not used to identify you personally.</p>
+<p>If you accept analytics cookies, we use Google Analytics and Microsoft Clarity to understand how visitors use our website, such as which pages are viewed, which products are popular and where people get stuck. Clarity can record how the page is used (taps, scrolling and clicks); we mask text boxes and your uploaded photos so they are not recorded. This data is used only to improve our website and service — it is not used to identify you personally, and it is not used for advertising.</p>
 
 <h2>8. Data Retention</h2>
 <p>We retain order records for as long as necessary to comply with our legal and accounting obligations. Uploaded photos are deleted once your order has been fulfilled and is no longer needed for production or customer service purposes.</p>
@@ -72,8 +75,8 @@
 <h2>9. Your Rights</h2>
 <p>Under UK data protection law, you have the right to access, correct, or request deletion of your personal data. To make such a request, please contact us at <a href="mailto:hello@onjjem.com">hello@onjjem.com</a>.</p>
 
-<h2>10. Cookies</h2>
-<p>Our website uses essential cookies required for the site and checkout to function, and analytics cookies (via Google Analytics) to help us understand site usage.</p>
+<h2 id="cookies">10. Cookies</h2>
+<p>Our website uses essential cookies and storage required for the site, your basket and checkout to work. With your permission, we also use analytics cookies from Google Analytics and Microsoft Clarity to understand how the site is used. These stay off until you tap <strong>Accept</strong> on our cookie banner, and you can change your choice at any time using <a href="#cookie-preferences">Cookie preferences</a> at the bottom of any page.</p>
 
 <h2>11. Changes to This Policy</h2>
 <p>We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
