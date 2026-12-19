@@ -218,7 +218,7 @@ function ONJJEM_reviewsHtml() {
         <div class="review">
           <div class="stars">★★★★★</div>
           <p>“${esc(r.text)}”</p>
-          <div class="who">${esc(r.name)} · ${esc(r.bought)}${ONJJEM_isUS() ? " · 🇬🇧 UK customer" : ""}</div>
+          <div class="who">${esc(r.name)} · ${esc(r.bought)}${ONJJEM_isUS() ? " · UK customer" : ""}</div>
         </div>`).join("")}
     </div>
     <p style="text-align:center;margin-top:1rem"><a href="${ONJJEM_TRUSTPILOT}" target="_blank" rel="noopener" style="color:var(--gold,#d4af37)">Read all our reviews on Trustpilot →</a></p>
@@ -392,8 +392,8 @@ function ONJJEM_footerHtml() {
     : [["/mug","Photo &amp; magic mugs"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/playing-cards","Photo playing cards"],["/football","Kids' football tees"],["/shop-jumpers","Hoodies &amp; jumpers"],["/canvas","Canvas &amp; prints"],["/jigsaw","Photo jigsaws"],["/gift-cards","Gift e-cards"]];
   const ideas = [];
   const help = us
-    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:onjjemgifts@gmail.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
-    : [["/delivery.html","Delivery"],["mailto:onjjemgifts@gmail.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/","🇺🇸 US shop"]];
+    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:onjjemgifts@gmail.com","Contact us"],["/?uk=1",'<img src="/flag-uk.svg" alt="" width="18" height="9" style="vertical-align:-1px;border-radius:2px;margin-right:4px">UK shop']]
+    : [["/delivery.html","Delivery"],["mailto:onjjemgifts@gmail.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/",'<img src="/flag-us.svg" alt="" width="18" height="9" style="vertical-align:-1px;border-radius:2px;margin-right:4px">US shop']];
   return offers + `
   <footer class="l-footer lf-rich">
     <div class="lf-cols">
