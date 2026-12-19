@@ -23,34 +23,34 @@
 </script>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#2a2a2a; color:#fff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
+  body { background:#fff; color:#1a1a1a; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
   .page-header { text-align:center; padding:2.2rem 1.5rem 1rem; }
-  .page-header h1 { color:#d4af37; font-size:2rem; margin-bottom:0.5rem; }
-  .page-header p { color:#ccc; max-width:620px; margin:0 auto; }
+  .page-header h1 { color:#1a1a1a; font-size:2rem; margin-bottom:0.5rem; }
+  .page-header p { color:#3c4043; max-width:620px; margin:0 auto; }
   .jg-wrap { max-width:860px; margin:0 auto; padding:0.5rem 1.2rem 3rem; }
-  .jg-stage { background:#1d1d1d; border:2px solid #d4af37; border-radius:14px; padding:12px; }
-  canvas#cv { width:100%; height:auto; display:block; border-radius:8px; background:#111; }
-  .jg-note { color:#aaa; font-size:0.78rem; text-align:center; margin-top:0.6rem; line-height:1.4; }
+  .jg-stage { background:#f4f3f1; border:1px solid #e5e1da; border-radius:14px; padding:12px; }
+  canvas#cv { width:100%; height:auto; display:block; border-radius:8px; background:#f4f3f1; }
+  .jg-note { color:#5f6368; font-size:0.78rem; text-align:center; margin-top:0.6rem; line-height:1.4; }
   .jg-step { margin-top:1.4rem; }
-  .jg-step h2 { color:#d4af37; font-size:1.05rem; margin-bottom:0.6rem; }
-  .jg-btn { display:block; width:100%; background:#d4af37; color:#1a1a1a; font-weight:800; padding:0.95rem; border:none; border-radius:8px; cursor:pointer; font-size:1rem; }
-  .jg-btn:hover { background:#e5c158; }
-  .jg-btn.jg-alt { background:#8e7cc3; color:#fff; }
-  .jg-btn.jg-ghost { background:transparent; color:#d4af37; border:2px solid #d4af37; }
+  .jg-step h2 { color:#1a1a1a; font-size:1.05rem; margin-bottom:0.6rem; }
+  .jg-btn { display:block; width:100%; background:#d6304a; color:#fff; font-weight:800; padding:0.95rem; border:none; border-radius:8px; cursor:pointer; font-size:1rem; }
+  .jg-btn:hover { background:#bf2740; }
+  .jg-btn.jg-alt { background:#d6304a; color:#fff; }
+  .jg-btn.jg-ghost { background:#fff; color:#d6304a; border:2px solid #d6304a; }
   .jg-btn:disabled { opacity:0.5; cursor:not-allowed; }
   .jg-row { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
   .jg-sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.6rem; }
-  .jg-size { background:#3a3a3a; border:2px solid #555; color:#fff; border-radius:10px; padding:0.7rem 0.5rem; cursor:pointer; text-align:center; }
+  .jg-size { background:#fff; border:2px solid #e5e1da; color:#1a1a1a; border-radius:10px; padding:0.7rem 0.5rem; cursor:pointer; text-align:center; }
   .jg-size b { display:block; font-size:1.05rem; }
-  .jg-size small { display:block; color:#bbb; font-size:0.72rem; margin-top:2px; }
-  .jg-size span { display:block; color:#d4af37; font-weight:700; margin-top:4px; }
-  .jg-size.jg-on { border-color:#d4af37; background:#4a4430; }
+  .jg-size small { display:block; color:#5f6368; font-size:0.72rem; margin-top:2px; }
+  .jg-size span { display:block; color:#d6304a; font-weight:700; margin-top:4px; }
+  .jg-size.jg-on { border-color:#d6304a; background:#fbeef0; }
   .jg-status { font-size:0.85rem; margin-top:0.6rem; min-height:16px; text-align:center; }
-  .jg-perks { display:flex; flex-wrap:wrap; gap:0.5rem 1rem; justify-content:center; color:#ccc; font-size:0.82rem; margin-top:1rem; }
-  .jg-cartoon { margin-top:1.4rem; background:#333; border-radius:10px; padding:0.9rem; text-align:center; font-size:0.88rem; color:#ddd; }
-  .jg-cartoon a { color:#d4af37; font-weight:700; }
+  .jg-perks { display:flex; flex-wrap:wrap; gap:0.5rem 1rem; justify-content:center; color:#3c4043; font-size:0.82rem; margin-top:1rem; }
+  .jg-cartoon { margin-top:1.4rem; background:#f7f5f2; border:1px solid #e5e1da; border-radius:10px; padding:0.9rem; text-align:center; font-size:0.88rem; color:#3c4043; }
+  .jg-cartoon a { color:#d6304a; font-weight:700; }
 </style>
-<link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
+<link rel="stylesheet" href="/cartoonify-shared.css?v=20261219b">
 <link rel="stylesheet" href="/basket.css">
 <link rel="stylesheet" href="/landing.css?v=20261219f">
 <script type="text/javascript">
@@ -87,8 +87,8 @@
     <input type="file" id="file" accept="image/*" style="display:none">
     <button class="jg-btn jg-alt" id="pick">📸 Pick your photo</button>
     <div class="jg-cartoon" id="cbox" style="display:none">
-      <label style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:700;color:#fff">
-        <input type="checkbox" id="cb" style="width:20px;height:20px"> ✨ Turn it into a cartoon (FREE until 12 Dec, then £1.99)
+      <label style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:700;color:#1a1a1a">
+        <input type="checkbox" id="cb" style="width:20px;height:20px"> ✨ Turn it into a cartoon (+£1.99)
       </label>
       <p class="jg-status" id="cstatus"></p>
     </div>
@@ -264,7 +264,7 @@ SIZES.forEach(s => {
 const buy = document.getElementById("buy"), status = document.getElementById("status");
 function updateBuy(){
   if (!photoData){ buy.disabled = true; buy.textContent = "Pick a photo to order"; return; }
-  buy.disabled = false; buy.textContent = `Order this ${cur.pieces}-piece ${cartoonOn ? 'cartoon ' : ''}jigsaw — ${cur.price}`;
+  buy.disabled = false; const total = (parseFloat(cur.price.replace('£','')) + (cartoonOn ? 1.99 : 0)).toFixed(2); buy.textContent = `Order this ${cur.pieces}-piece ${cartoonOn ? 'cartoon ' : ''}jigsaw — £${total}`;
 }
 document.getElementById("pick").onclick = () => document.getElementById("file").click();
 document.getElementById("file").onchange = async (e) => {
@@ -274,7 +274,7 @@ document.getElementById("file").onchange = async (e) => {
   im.src = photoData; status.textContent = "";
 };
 document.getElementById("cb").onchange = async (e) => {
-  const st = document.getElementById("cstatus"); st.style.color = "#ccc";
+  const st = document.getElementById("cstatus"); st.style.color = "#5f6368";
   if (!e.target.checked){ cartoonOn = false; img = origImg; st.textContent = ""; updateBuy(); showCut(); return; }
   if (!photoData){ e.target.checked = false; st.textContent = "Please pick a photo first."; return; }
   cartoonOn = true; updateBuy(); st.textContent = "Making your free cartoon preview...";
@@ -293,7 +293,7 @@ document.getElementById("cut").onclick = showCut;
 document.getElementById("play").onclick = play;
 buy.onclick = async () => {
   if (!photoData) return;
-  buy.disabled = true; status.style.color = "#ccc"; status.textContent = "Preparing checkout...";
+  buy.disabled = true; status.style.color = "#5f6368"; status.textContent = "Preparing checkout...";
   try {
     try{gtag('event','jigsaw_buy',{pieces:cur.pieces})}catch(e){}
     const res = await fetch(`${API_BASE}/api/stripe/checkout`, {
@@ -303,8 +303,8 @@ buy.onclick = async () => {
     });
     const data = await res.json();
     if (data.url) window.location.href = data.url;
-    else { status.style.color = "#ff8a80"; status.textContent = data.error || "Something went wrong"; buy.disabled = false; }
-  } catch (err) { status.style.color = "#ff8a80"; status.textContent = "Could not connect. Please try again."; buy.disabled = false; }
+    else { status.style.color = "#c5221f"; status.textContent = data.error || "Something went wrong"; buy.disabled = false; }
+  } catch (err) { status.style.color = "#c5221f"; status.textContent = "Could not connect. Please try again."; buy.disabled = false; }
 };
 
 // sample picture on first load
