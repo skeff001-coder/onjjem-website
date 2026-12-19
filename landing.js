@@ -413,6 +413,20 @@ function ONJJEM_footerHtml() {
   </footer>`;
 }
 
+
+// Full-screen "Opening secure checkout" cover, so a tap on Apple Pay / Buy never looks frozen.
+function ONJJEM_payWait(on, msg) {
+  let el = document.getElementById("payWait");
+  if (!on) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement("div"); el.id = "payWait";
+    el.style.cssText = "position:fixed;inset:0;z-index:2147483001;background:rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;font:700 1.1rem/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1a1a1a;text-align:center;padding:2rem";
+    el.innerHTML = '<div style="width:46px;height:46px;border:4px solid #f1d3d8;border-top-color:#d6304a;border-radius:50%;animation:pwspin .8s linear infinite"></div><div id="payWaitMsg"></div><div style="font-weight:500;font-size:.9rem;color:#5f6368">🔒 Secure payment by Stripe · Apple Pay</div><style>@keyframes pwspin{to{transform:rotate(360deg)}}</style>';
+    document.body.appendChild(el);
+  }
+  el.querySelector("#payWaitMsg").textContent = msg || "Opening secure checkout…";
+}
+window.addEventListener("pageshow", () => ONJJEM_payWait(false));
 // Shrink very large phone photos so upload + checkout stay fast.
 function ONJJEM_readPhoto(file) {
   return new Promise((resolve, reject) => {
@@ -420,16 +434,19 @@ function ONJJEM_readPhoto(file) {
     reader.onerror = () => reject(new Error("Couldn't read that photo — please try another."));
     reader.onload = () => {
       const dataUrl = reader.result;
-      if (file.size < 6 * 1024 * 1024) { resolve(dataUrl); return; }
+      // Phone photos are 4-6 MB; uploading that on mobile data made checkout slow.
+      // 3000px is plenty for mugs, wrap, cards and clothes; big prints can ask for more.
+      const max = (window.PAGE && window.PAGE.uploadMaxPx) || 3000;
+      if (file.size < 1.2 * 1024 * 1024) { resolve(dataUrl); return; }
       const img = new Image();
       img.onload = () => {
-        const max = 3600;
         const scale = Math.min(1, max / Math.max(img.width, img.height));
+        if (scale >= 1 && file.size < 3 * 1024 * 1024) { resolve(dataUrl); return; }
         const c = document.createElement("canvas");
         c.width = Math.round(img.width * scale);
         c.height = Math.round(img.height * scale);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        resolve(c.toDataURL("image/jpeg", 0.92));
+        resolve(c.toDataURL("image/jpeg", 0.9));
       };
       img.onerror = () => resolve(dataUrl);
       img.src = dataUrl;
@@ -1302,7 +1319,7 @@ function ONJJEM_renderLanding(P) {
       then(null);
     }
   }
-  buyBtn.addEventListener("click", () => startFlow(checkout));
+  buyBtn.addEventListener("click", () => { if (photo && chosen() && confirmOk() && !(opts[selected].jemzi || opts[selected].hideJemzi)) ONJJEM_payWait(true, earlyOk() ? "Preparing your cartoon…" : "Opening secure checkout…"); startFlow(checkout); });
   basketBtn.addEventListener("click", () => startFlow(addToBasket));
 
   // Make the exact print file for this gift and put it in the basket.
@@ -1356,6 +1373,7 @@ function ONJJEM_renderLanding(P) {
     status.style.color = "var(--muted)";
     status.textContent = "Taking you to secure checkout…";
     onjjemGa("event", "begin_checkout", { currency: ONJJEM_cur(), value: o.price, items: [{ item_id: o.sku, item_name: o.name, price: o.price }] });
+    ONJJEM_payWait(true, "Opening secure checkout…");
     try {
       const words = isTextDesign ? "" : capText.value;
       let finalPhoto = await finalize(photo, words, true);
@@ -1386,6 +1404,7 @@ function ONJJEM_renderLanding(P) {
       if (data.url) { window.location.href = data.url; return; }
       throw new Error(data.error || "Checkout didn't start");
     } catch (err) {
+      ONJJEM_payWait(false);
       buyBtn.disabled = false;
       status.style.color = "#ffb4a8";
       status.textContent = "Sorry, checkout didn't start (" + (err && err.message ? err.message : "connection problem") + "). Please try again, or email onjjemgifts@gmail.com and we'll sort it.";
