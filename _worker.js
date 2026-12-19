@@ -153,7 +153,7 @@ async function pbResend(env, payload) {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
     // A plain-text copy and a reply-to address help emails land in the inbox, not spam.
-    body: JSON.stringify(Object.assign({ from: 'ONJJEM <hello@onjjem.com>', reply_to: 'hello@onjjem.com', text: pbText(payload.html) }, payload)),
+    body: JSON.stringify(Object.assign({ from: 'ONJJEM <onjjemgifts@gmail.com>', reply_to: 'onjjemgifts@gmail.com', text: pbText(payload.html) }, payload)),
   });
   if (!r.ok) throw new Error('Email failed: ' + (await r.text()).slice(0, 200));
 }
@@ -215,7 +215,7 @@ async function handlePB(path, request, env) {
       const theme = b.theme === 'christmas' ? 'christmas' : 'halloween';
       const key = 'd_' + theme;
       const n = parseInt(meta[key] || '0', 10);
-      if (n >= 4) return pbJson({ error: 'Your drawing limit was reached. Email hello@onjjem.com and we will send your pages.' }, 429);
+      if (n >= 4) return pbJson({ error: 'Your drawing limit was reached. Email onjjemgifts@gmail.com and we will send your pages.' }, 429);
       await pbStripe(env, 'POST', '/payment_intents/' + pi, { ['metadata[' + key + ']']: String(n + 1) });
       const out = await pbGemini(env, b.photo, theme);
       return pbJson({ image: out.image, mime: out.mime });

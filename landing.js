@@ -323,7 +323,7 @@ function ONJJEM_searchHtml() {
     if (box) {
       box.innerHTML = !raw ? "" : hits.length
         ? hits.slice(0, 6).map(h => `<a href="${h.url}" role="option">${esc(h.name)}</a>`).join("")
-        : `<div class="l-suggest-none">No match. Try mug, blanket, print or tote, or email hello@onjjem.com</div>`;
+        : `<div class="l-suggest-none">No match. Try mug, blanket, print or tote, or email onjjemgifts@gmail.com</div>`;
       box.style.display = raw ? "block" : "none";
     }
     // On the homepage, also narrow the tiles to what matches.
@@ -394,8 +394,8 @@ function ONJJEM_footerHtml() {
     : [["/mug","Photo &amp; magic mugs"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/playing-cards","Photo playing cards"],["/football","Kids' football tees"],["/shop-jumpers","Hoodies &amp; jumpers"],["/canvas","Canvas &amp; prints"],["/jigsaw","Photo jigsaws"],["/gift-cards","Gift e-cards"]];
   const ideas = [];
   const help = us
-    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:hello@onjjem.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
-    : [["/delivery.html","Delivery"],["mailto:hello@onjjem.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/","🇺🇸 US shop"]];
+    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:onjjemgifts@gmail.com","Contact us"],["/?uk=1","🇬🇧 UK shop"]]
+    : [["/delivery.html","Delivery"],["mailto:onjjemgifts@gmail.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/","🇺🇸 US shop"]];
   return offers + `
   <footer class="l-footer lf-rich">
     <div class="lf-cols">
@@ -410,7 +410,7 @@ function ONJJEM_footerHtml() {
     <div class="lf-block"><h4>Follow us</h4>
       <p class="l-social"><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
     </div>
-    <p class="lf-about">${us ? "Personalized gifts, made to order in the USA" : "Personalised gifts, handmade to order by a UK family business"} · <a href="mailto:hello@onjjem.com">hello@onjjem.com</a></p>
+    <p class="lf-about">${us ? "Personalized gifts, made to order in the USA" : "Personalised gifts, handmade to order by a UK family business"} · <a href="mailto:onjjemgifts@gmail.com">onjjemgifts@gmail.com</a></p>
     <p class="lf-copy">© 2026 ONJJEM</p>
   </footer>`;
 }
@@ -1390,7 +1390,7 @@ function ONJJEM_renderLanding(P) {
     } catch (err) {
       buyBtn.disabled = false;
       status.style.color = "#ffb4a8";
-      status.textContent = "Sorry, checkout didn't start (" + (err && err.message ? err.message : "connection problem") + "). Please try again, or email hello@onjjem.com and we'll sort it.";
+      status.textContent = "Sorry, checkout didn't start (" + (err && err.message ? err.message : "connection problem") + "). Please try again, or email onjjemgifts@gmail.com and we'll sort it.";
     }
   }
 
@@ -1712,7 +1712,7 @@ async function ONJJEM_openBasket() {
     } catch (err) {
       go.disabled = false;
       st.style.color = "#ffb4a8";
-      st.textContent = "Sorry, checkout didn't start (" + (err.message || "connection problem") + "). Please try again or email hello@onjjem.com.";
+      st.textContent = "Sorry, checkout didn't start (" + (err.message || "connection problem") + "). Please try again or email onjjemgifts@gmail.com.";
     }
   };
 }
