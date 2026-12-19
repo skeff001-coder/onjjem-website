@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="x-default" href="https://onjjem.com/">
 <meta property="og:title" content="ONJJEM | Personalised Photo &amp; Pet Gifts, Made in the UK">
 <meta property="og:description" content="Your photo, or your pet as a cartoon, on fleece blankets, giant posters, framed prints, cushions and personalised gifts. Made in the UK with free UK delivery.">
-<meta property="og:image" content="https://onjjem.com/img/home/hero.webp?v=2">
+<meta property="og:image" content="https://onjjem.com/img/home/hero-gifts.webp?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L30Q5L3MW"></script>
@@ -32,7 +32,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261219b">
+<link rel="stylesheet" href="/landing.css?v=20261219c">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .hp-hero{display:grid;gap:1.4rem;padding-top:1.4rem;padding-bottom:1.6rem;align-items:center}
@@ -44,7 +44,9 @@
 .hp-cta1{background:var(--accent);color:#fff}
 .hp-cta1:hover{background:var(--accent-dark)}
 .hp-cta2{background:#fff;color:#1a1a1a;border:1px solid #d6d3cf}
-.hp-hero-img{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#f4f3f1}
+.hp-hero-img{border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#fff1e5;order:-1}
+@media(min-width:820px){.hp-hero-img{order:2}}
+@media(max-width:819px){.hp-hero{gap:.7rem;padding-top:.7rem}.hp-hero-img{aspect-ratio:16/9}.hp-hero .hp-kicker{display:none}.hp-hero h1{font-size:1.75rem;margin-bottom:.4rem}.hp-hero p{margin-bottom:.8rem}.hp-ticks{margin-top:.8rem}}
 .hp-hero-img img{width:100%;height:100%;object-fit:cover}
 .hp-ticks{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;color:#3c4043;font-size:.9rem}
 .hp-ticks li::before{content:"✓ ";color:var(--green);font-weight:800}
@@ -233,11 +235,11 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
     <div>
       <p class="hp-kicker">Personalised photo &amp; pet gifts · Made in the UK</p>
       <h1>Your photo on a gift they'll love</h1>
-      <p>Mugs, blankets, cushions, wall art and more. Add your photo, see your design, and we print it and post it to you.</p>
+      <p>Mugs, wrapping paper, blankets and more, made in the UK.</p>
       <div class="hp-ctas"><a class="hp-cta1" href="#gifts">Shop gifts</a><a class="hp-cta2" href="/gift-cards">Send a gift e-card</a></div>
       <ul class="hp-ticks"><li>Free UK delivery</li><li>See it before you pay</li><li>Secure checkout</li></ul>
     </div>
-    <div class="hp-hero-img"><img src="/img/home/hero.webp" alt="A personalised photo blanket on a bed" width="1400" height="1050"></div>
+    <div class="hp-hero-img"><img src="/img/home/hero-gifts.webp?v=1" alt="Wrapping paper covered in a dog's face and a cartoon dog photo mug" width="1600" height="1000" fetchpriority="high"></div>
   </section>
 
   <section class="wrap" id="gifts">
@@ -297,7 +299,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261219b"></script>
+<script src="/landing.js?v=20261219c"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();

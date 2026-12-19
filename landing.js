@@ -362,7 +362,6 @@ function ONJJEM_headerHtml() {
     ${atHome ? "" : `<a href="/us/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/us/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
-    <nav class="l-nav"><a href="/?uk=1" class="region-pill" title="Go to the UK shop"><span class="rp-sw">Switch to</span><img src="/flag-uk.svg" alt="" width="26" height="13"><span class="rp-cc">UK</span></a></nav>
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
@@ -373,7 +372,6 @@ function ONJJEM_headerHtml() {
     ${atHome ? "" : `<a href="/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
-    <nav class="l-nav"><a href="/us/" class="region-pill" title="Go to the US shop"><span class="rp-sw">Switch to</span><img src="/flag-us.svg" alt="" width="25" height="13"><span class="rp-cc">US</span></a></nav>
     ${ONJJEM_searchHtml()}
   </header>
   ${ONJJEM_countdownHtml()}
