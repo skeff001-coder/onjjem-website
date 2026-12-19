@@ -82,6 +82,7 @@
 .hp-pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .hp-pair figure{margin:0}
 .hp-pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.hp-pair-wide img{aspect-ratio:4/3}
 .hp-pair figcaption{text-align:center;font-size:.8rem;color:var(--muted);margin-top:.3rem}
 .hp-cartoon h2{font-size:1.4rem;margin:0 0 .5rem}
 .hp-cartoon p{color:#3c4043;margin:0 0 1rem}
@@ -279,7 +280,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
 
   <section class="wrap hp-sec">
     <div class="hp-cartoon">
-      <div class="hp-pair">
+      <div class="hp-pair hp-pair-wide">
         <figure><img src="/example-fish-photo.jpg" alt="Original photo" loading="lazy"><figcaption>Your photo</figcaption></figure>
         <figure><img src="/example-fish-cartoon.jpg" alt="Cartoon version" loading="lazy"><figcaption>As a cartoon</figcaption></figure>
       </div>
