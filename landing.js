@@ -360,7 +360,7 @@ function ONJJEM_headerHtml() {
   if (ONJJEM_isUS()) return `
   <header class="l-header${atHome ? "" : " has-back"}">
     ${atHome ? "" : `<a href="/us/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
-    <a href="/us/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
+    <a href="/us/" class="l-logo l-logo-img" aria-label="ONJJEM personalised gifts home"><img src="/img/onjjem-logo.webp?v=1" alt="ONJJEM personalised gifts" width="782" height="380"></a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
     ${ONJJEM_searchHtml()}
   </header>
@@ -370,7 +370,7 @@ function ONJJEM_headerHtml() {
   return `
   <header class="l-header${atHome ? "" : " has-back"}">
     ${atHome ? "" : `<a href="/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
-    <a href="/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
+    <a href="/" class="l-logo l-logo-img" aria-label="ONJJEM personalised gifts home"><img src="/img/onjjem-logo.webp?v=1" alt="ONJJEM personalised gifts" width="782" height="380"></a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
     ${ONJJEM_searchHtml()}
   </header>

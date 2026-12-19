@@ -573,3 +573,9 @@ input[style*="background:#1f1f1f"],select[style*="background:#1f1f1f"],textarea[
 /* 19 Dec 2026: free delivery stands out next to the price */
 .l-free{display:inline-flex;align-items:center;gap:.3rem;margin-top:.45rem;padding:.3rem .7rem;border-radius:999px;background:#e7f6ec;color:#146c2e;font-weight:800;font-size:.9rem;line-height:1.2}
 @media(min-width:820px){.l-free{font-size:1rem}}
+
+/* 19 Dec 2026: brand logo image in the header */
+.l-header .l-logo.l-logo-img{display:inline-block!important;background:none!important;-webkit-text-fill-color:initial!important;animation:none!important;padding:.1rem 0 .45rem!important;margin:0!important;letter-spacing:0!important;font-size:0!important;line-height:0!important;filter:none!important}
+.l-header .l-logo.l-logo-img img{display:block;height:62px;width:auto;border-radius:12px;box-shadow:0 4px 14px rgba(214,48,74,.18)}
+@media(min-width:820px){.l-header .l-logo.l-logo-img img{height:74px}}
+@media(max-width:380px){.l-header .l-logo.l-logo-img img{height:54px}}
