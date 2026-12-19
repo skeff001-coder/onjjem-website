@@ -73,17 +73,16 @@ window.PAGE = {
   captionPlaceholder: "e.g. BISCUIT or Happy Birthday Nan!",
   captionBelow: true,
   noApplePay: true,
-  topGuide: `<div style="background:#f7f5f2;border:1px solid #e5e1da;border-radius:12px;padding:.6rem .9rem;margin:0 0 1rem;font-size:.98rem;line-height:1.45"><strong style="color:#d6304a">🎁 MEGA DEAL:</strong> 3 rolls (6 metres) £39.99, a different picture on each roll</div>`,
 
   options: [
     { sku: "giftwrap-3", giftwrap: [50, 70], name: "3 sheets (50×70cm each)", note: "Enough for 3 to 6 presents", price: 16.99, badge: "MOST POPULAR", default: true },
     { sku: "giftwrap-1", giftwrap: [50, 70], name: "1 sheet (50×70cm)", note: "Perfect for one special present", price: 12.99 },
-    { sku: "giftwrap-roll2", giftwrap: [70, 200], name: "2 metre roll (70cm wide)", note: "Wraps everything. MEGA DEAL: 3 rolls £39.99", price: 19.99, badge: "BEST VALUE" }
+    { sku: "giftwrap-roll2", giftwrap: [70, 200], name: "2 metre roll (70cm wide)", note: "Wraps lots of presents", price: 19.99, badge: "BEST VALUE" }
   ],
   faq: [
     ["How does it look?", "Your photo is cut into a circle with a white border and repeated all over the paper. You'll see a preview of your actual paper before you pay."],
     ["Can I use a cartoon?", "Yes! Tap the cartoon button and we'll turn your photo into a cartoon for free, then put that all over the paper."],
-    ["Can I have 3 rolls with 3 different pictures?", "Yes! Choose the 2 metre roll, make your first design, tap Add to basket, and do the same two more times with a different picture each time. Three rolls come to £39.99 instead of £59.97, taken off automatically in your basket."],
+    ["Can I have 3 rolls with 3 different pictures?", "Yes! Choose the 2 metre roll, make your first design, tap Add to basket, and do the same two more times with a different picture each time."],
     ["How does it arrive?", "Rolled up in a strong cardboard tube, so there are no creases. Printed on smooth 95gsm satin paper that folds crisply and won't tear on corners."],
     ["How long does it take?", "It's made to order in the UK in about 3 days and posted free. Delivery dates are estimates and may vary."],
     ["What if something's wrong?", "Email hello@onjjem.com with a photo and we'll put it right with a replacement or refund."]
@@ -91,7 +90,6 @@ window.PAGE = {
 };
 </script>
 <script>
-if (/[?&]deal=3/.test(location.search)) { window.PAGE.heroPrice = "MEGA DEAL: 3 rolls £39.99"; window.PAGE.topGuide = ""; window.PAGE.options.forEach(function (o) { o.default = o.sku === "giftwrap-roll2"; }); }
 </script>
 <script src="/landing.js?v=20261219a"></script>
 <script src="/cartoonify-shared.js?v=20261217a"></script>

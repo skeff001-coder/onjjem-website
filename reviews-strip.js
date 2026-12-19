@@ -4,7 +4,7 @@
 (function () {
   var R = [
     ["Easy to order from, fast delivery and great quality.", "Louise", "blanket and wrapping paper"],
-    ["Very professional, fast and friendly. Would recommend to anyone.", "Worz", "Christmas gifts"],
+    ["Very professional, fast and friendly. Would recommend to anyone.", "Worz", "Personalised gifts"],
     ["Brilliant product... & well worth the money.", "Lee Jones", "personalised gift"]
   ];
   // US shop: only show reviews of products the US shop sells.

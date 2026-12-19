@@ -104,7 +104,6 @@
 @keyframes gwPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.gw-promo .gw-btn{animation:none}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap">
 <style>
 .jst{display:block;margin:1rem 0;border-radius:22px;overflow:hidden;text-decoration:none;color:#f6ebd4;background:radial-gradient(ellipse at 50% 0%,#2b2414 0%,#14110b 70%);border:2px solid #d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.15),0 14px 34px rgba(0,0,0,.5);text-align:center;padding:1.1rem 1rem 1.2rem}
 .jst .jst-k{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#d4af37;font-weight:800}
@@ -242,7 +241,6 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
   </section>
 
   <section class="wrap" id="gifts">
-    <div class="hp-offer" id="hpOffer">🎁 <b>FREE £10 gift card</b> with every order until Sunday 20 December<small>Min. spend £20</small></div>
     <h2 class="hp-h2">Shop by gift</h2>
     <p class="hp-sub">Pick a gift, upload a photo and see it before you pay.</p>
     <div class="hp-grid">
@@ -351,35 +349,6 @@ var rv = document.getElementById("reviews"); if (rv) rv.innerHTML = ONJJEM_revie
   if (/^#cat-/.test(location.hash)) [80, 500].forEach(function (ms) { setTimeout(function () { go(location.hash.slice(1)); }, ms); });
 })();
 </script>
-<script>(function(){var o=document.getElementById("hpOffer");if(o&&Date.now()<=Date.parse("2026-12-20T23:59:59Z"))o.style.display="block";})();</script>
 <script src="/reviews-strip.js?v=8" defer></script>
-<script>
-(function(){
-  var box=document.getElementById("dlBox"); if(!box) return;
-  var now=Date.now(), free=Date.parse("2026-12-12T15:55:00Z"), end=Date.parse("2026-12-25T00:00:00Z");
-  if(now>=end) return;
-  var h=document.getElementById("dlH"), cd=document.getElementById("dlCd"), rows=document.getElementById("dlRows");
-  var late=[["🎅","Adult Christmas jumpers","14 Dec","2026-12-14T23:59:59Z"],["☕","11oz mugs","16 Dec","2026-12-16T23:59:59Z"],["🎁","2m wrapping roll &amp; cards","17 Dec","2026-12-17T23:59:59Z"],["🖼️","A5 &amp; A4 canvases","18 Dec","2026-12-18T23:59:59Z"]];
-  function render(){
-    var t=Date.now(), left=free-t;
-    if(left>0){
-      var d=Math.floor(left/864e5), hh=Math.floor(left%864e5/36e5), mm=Math.floor(left%36e5/6e4), ss=Math.floor(left%6e4/1e3);
-      h.textContent="Order by 12 December for Christmas";
-      cd.innerHTML=[[d,"days"],[hh,"hrs"],[mm,"mins"],[ss,"secs"]].map(function(x){return "<div><b>"+String(x[0]).padStart(2,"0")+"</b><small>"+x[1]+"</small></div>"}).join("");
-      rows.innerHTML='<div class="dl-r"><i>🚚</i><span><b>Order by 12 December</b> for the best chance of free UK delivery before Christmas.</span></div><div class="dl-r"><i>⏳</i><span>Miss it? <b>Late Christmas delivery +£7.99</b> at checkout gives some gifts the best chance of arriving in time.</span></div><div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, never too late.</span></div>';
-    } else if(t>Date.parse("2026-12-18T23:59:59Z")){
-      h.textContent="Too late for delivery? Send a gift card";
-      cd.innerHTML="";
-      rows.innerHTML='<div class="dl-r"><i>🎁</i><span><b>Gift e-cards</b> arrive by email in minutes, so they are never too late.</span></div>';
-    } else {
-      h.textContent="Still time for Christmas";
-      cd.innerHTML="";
-      rows.innerHTML='<div class="dl-r"><i>🎁</i><span><a href="/gift-cards" style="color:inherit"><b>Gift e-cards, £5 to £100</b></a>: emailed in minutes, never too late. They choose their own photo gift. <a href="/gift-cards" style="color:#d4af37;font-weight:800">Send one →</a></span></div>'+late.filter(function(x){return t<=Date.parse(x[3])}).map(function(x){return '<div class="dl-r"><i>'+x[0]+'</i><span><b>'+x[1]+'</b>: order by '+x[2]+' with <b>Late Christmas delivery +£7.99</b></span></div>'}).join("");
-    }
-    box.hidden=false;
-  }
-  render(); setInterval(render,1000);
-})();
-</script>
 </body>
 </html>

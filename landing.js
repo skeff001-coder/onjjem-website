@@ -1,6 +1,6 @@
 ;(function(){try{var h=document.head;if(!h)return;var has=function(n){return !!document.querySelector('link[href*="'+n+'"]')};
 if(!has("fonts.gstatic.com")){var p=document.createElement("link");p.rel="preconnect";p.href="https://fonts.gstatic.com";p.crossOrigin="";h.appendChild(p)}
-var fams=[];if(!has("Playfair")&&!has("Playfair+Display"))fams.push("family=Playfair+Display:wght@600;700");if(!has("Mountains"))fams.push("family=Mountains+of+Christmas:wght@700");
+var fams=[];if(!has("Playfair")&&!has("Playfair+Display"))fams.push("family=Playfair+Display:wght@600;700");
 if(fams.length){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+fams.join("&")+"&display=swap";h.appendChild(l)}}catch(e){}})();
 // Funnel tracking for Google Analytics: photo_added (a photo was chosen) and begin_checkout (went to payment).
 (function(){try{var f=window.fetch;if(f&&!f.__onj){var w=function(u,o){try{var s=String((u&&u.url)||u);if(/\/api\/stripe\/(cart-)?checkout/.test(s)&&window.gtag)gtag('event','begin_checkout',{page:location.pathname});}catch(e){}return f.apply(this,arguments)};w.__onj=1;window.fetch=w;}
@@ -29,7 +29,7 @@ const ONJJEM_PROMO = {
 //    (Also add a short line to reviews-strip.js, the rotating quote on the homepages and /cartoon.)
 const ONJJEM_REVIEWS = [
   { name: "Louise", bought: "Blanket and wrapping paper", text: "Easy to order from, fast delivery and great quality. I ordered a blanket and the wrapping paper with my son's face on, both good quality products." },
-  { name: "Worz", bought: "Christmas gifts", text: "Very professional, fast and friendly. Good communication, would recommend to anyone. Very happy with all my purchases. (The Christmas deals are impressive quality at good prices.)" },
+  { name: "Worz", bought: "Personalised gifts", text: "Very professional, fast and friendly. Good communication, would recommend to anyone. Very happy with all my purchases." },
   { name: "Lee Jones", bought: "Personalised gift", text: "Brilliant product... & well worth the money. Extremely happy with my order & I recommend anybody to purchase this." }
 ];
 const ONJJEM_TRUSTPILOT = "https://uk.trustpilot.com/review/onjjem.com";
@@ -92,6 +92,7 @@ if (ONJJEM_xmasFree()) window.ONJJEM_CARTOON_FREE = true;
 // so nothing still promises Christmas delivery or a free cartoon that has ended.
 (function () {
   const CUT = Date.parse("2026-12-12T15:55:00Z"), LATE = Date.parse("2026-12-19T23:59:59Z"), END = Date.parse("2026-12-26T00:00:00Z");
+  return; // Christmas delivery wording retired 19 Dec
   if (Date.now() <= CUT || /^\/us(\/|$)/.test(location.pathname)) return;
   const msg = () => {
     const t = Date.now();
@@ -726,7 +727,6 @@ const ONJJEM_TEXT_THEMES = [
   { name: "Classic", bg: "#ffffff", fg: "#111111" },
   { name: "Gold", bg: "#141414", fg: "#e8c75a" },
   { name: "Pink", bg: "#ffd6e5", fg: "#b0144f" },
-  { name: "Christmas", bg: "#b3121f", fg: "#ffffff" },
   { name: "Mint", bg: "#d8f3e6", fg: "#0f5a3c" },
   { name: "Red & white", bg: "#c8102e", fg: "#ffffff" },
   { name: "Navy & white", bg: "#0b1f4b", fg: "#ffffff" },
@@ -846,7 +846,7 @@ function ONJJEM_renderLanding(P) {
 
   const fromPrice = Math.min(...opts.map(o => o.price));
   // Christmas offer (UK mug + wrapping paper pages): free £10 gift card, ends Sun 20 Dec 2026.
-  const offerOn = !!P.giftOffer && !addTok && Date.now() <= Date.parse("2026-12-20T23:59:59Z");
+  const offerOn = false; // £10 gift card banner retired 19 Dec
   const offerHtml = offerOn ? `<div class="l-offer"><b>🎁 FREE £10 gift card</b> with every order until Sunday 20 December<small>Min. spend £20</small></div>` : "";
 
   app.innerHTML = `
@@ -1597,7 +1597,7 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer, sku) {
     const nudge = next > now ? `Add ${n === 1 ? "one more gift to save 10%" : "one more gift to save 12%"} on everything 🎁` : `You're saving ${now}% on your whole basket 🎉`;
     // Face wrapping paper: guide the customer through 3 rolls, each with its own picture, for £39.99.
     const rolls = items.filter(i => i.sku === "giftwrap-roll2").length, rollsLeft = (3 - (rolls % 3)) % 3;
-    const rollMode = sku === "giftwrap-roll2" && !ONJJEM_isUS();
+    const rollMode = false; // 3-roll deal ended 19 Dec
     const rollNudge = rollMode ? (rollsLeft ? `Roll ${3 - rollsLeft} of 3 added. Add ${rollsLeft === 1 ? "1 more roll" : "2 more rolls"}, each with a different picture, and all 3 rolls are just £39.99 🎄` : `🎉 3 rolls for £39.99 applied in your basket`) : "";
     t.innerHTML = `
       <div class="cartoon-preview-card" style="text-align:center">
@@ -1647,7 +1647,7 @@ async function ONJJEM_openBasket() {
   const disc = bfDisc ? bfDisc + Math.round(items.filter(i => !bfOk(i.sku) && !/^(US-(GOLF|CANDLE|TOTE)|xmas-sack$|trick-bag|FTEE-|mug-addon$|cosy-bundle$|santa-sack-surprise$|jemzi-surprise-sack$)/.test(String(i.sku || ""))).reduce((a, i) => a + i.price + (i.cartoon ? ONJJEM_cartoonFee(i.sku, i) : 0), 0) * pct) / 100 : Math.round(eligibleSub * pct) / 100;
   const nextPct = ONJJEM_bundlePercent(items.length + 1);
   // 3 rolls of face wrapping paper (each with its own picture) = £39.99. Those rolls skip the bundle %.
-  const rollDealK = ONJJEM_isUS() ? 0 : Math.floor(items.filter(i => i.sku === "giftwrap-roll2").length / 3);
+  const rollDealK = 0; // 3 rolls for £39.99 deal ended 19 Dec
   const rollDealDisc = Math.round(rollDealK * 1998) / 100;
   const rollDealSub = Math.round(rollDealK * 3 * 1999) / 100;
   const rollEligible = rollDealK ? Math.max(0, eligibleSub - rollDealSub) : eligibleSub;
@@ -1665,17 +1665,12 @@ async function ONJJEM_openBasket() {
       ${items.length ? `
         <div class="basket-sum"><span>Subtotal</span><span>${money(sub)}</span></div>
         
-        ${!ONJJEM_isUS() && (items.filter(i => i.sku === "giftwrap-roll2").length % 3) ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700;text-align:center">🎁 ${items.filter(i => i.sku === "giftwrap-roll2").length % 3} of 3 rolls. <a href="/giftwrap?deal=3" style="color:#FFC83D">Add ${3 - items.filter(i => i.sku === "giftwrap-roll2").length % 3} more roll${3 - items.filter(i => i.sku === "giftwrap-roll2").length % 3 === 1 ? "" : "s"}</a> (a different picture on each) and all 3 are £39.99</p>` : ""}
         ${rollDealK ? `<div class="basket-sum" style="color:#7ee2a0"><span>🎄 3 rolls for £39.99${rollDealK > 1 ? " ×" + rollDealK : ""}</span><span>−${money(rollDealDisc)}</span></div>` : ""}
         ${pct && !bfDisc && discAll > 0 ? `<div class="basket-sum" style="color:#7ee2a0"><span>Bundle discount (${pct}%${eligibleSub < sub ? " off eligible gifts" : ""})</span><span>−${money(discAll)}</span></div>` : ""}
         <div class="basket-sum"><span>${ONJJEM_isUS() ? "US shipping" : "UK delivery"}</span><span>FREE</span></div>
         <div class="basket-sum basket-total"><span>Total</span><span>${money(sub - discAll - rollDealDisc)}</span></div>
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700;text-align:center">🎁 Order by 12 December and we'll email you a code for 10% off your next order</p>` : ""}
         ${nextPct > pct ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700">Add ${items.length === 1 ? "1 more gift to save 10%" : "1 more gift to save 12%"} 🎁</p>` : ""}
-        ${items.length ? (() => { const cs = items.map(i => ONJJEM_cutoffFor(i.sku)).sort((x, y) => x.end - y.end)[0]; const now = Date.now();
-          if (now < cs.end) return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#9fe6b4">🎄 Order by ${cs.label} for the best chance of Christmas delivery</p>`;
-          if (!ONJJEM_isUS()) { const lates = items.map(i => ONJJEM_lateFor(i.sku)); if (lates.every(Boolean)) { const le = lates.sort((x, y) => x.end - y.end)[0]; if (now < le.end) return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#ffd66b">🚚 Free delivery arrives after Christmas. Choose <b>Late Christmas delivery +£7.99</b> at checkout for the best chance of getting it by Christmas (order by ${le.label}). Delivery dates are estimates.</p>`; } }
-          return `<p class="cartoon-email-note" style="margin:0.5rem 0 0;font-weight:700;color:#ffb4a8">⚠️ Past the Christmas delivery date for something in your basket. It is likely to arrive after Christmas.</p>`; })() : ""}
         <button class="cartoon-btn-primary" id="basketCheckout" style="width:100%;margin-top:0.5rem;font-size:1.1rem">Checkout securely →</button>
         ${ONJJEM_remindHtml("remindBasket")}
         <div id="basketStatus" class="cartoon-email-note" style="min-height:1.2em;margin-top:0.4rem"></div>

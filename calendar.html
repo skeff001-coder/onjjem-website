@@ -142,7 +142,7 @@
     <div style="height:10px"></div>
     <button class="btn btn-gold" id="buyBtn" type="button" disabled>Order my calendar</button>
     <p class="msg" id="msg"></p>
-    <p class="hint" id="xmasTxt" style="margin-top:6px">🎄 Order by <b>12 December</b> for the best chance of Christmas delivery. Delivery dates are estimates and cannot be guaranteed.</p>
+    <p class="hint" id="xmasTxt" style="margin-top:6px"></p>
   </section>
 
   <section class="box faq">
@@ -183,7 +183,7 @@
   }
   (function(){ var x=document.getElementById("xmasTxt"), t=Date.now();
     if (x && x.innerHTML && t > Date.parse("2026-12-12T15:55:00Z")) {
-      x.textContent = t >= Date.parse("2026-12-26T00:00:00Z") ? "" : "🎄 Free delivery may now arrive after Christmas. Delivery dates are estimates and cannot be guaranteed.";
+      x.textContent = t >= Date.parse("2026-12-26T00:00:00Z") ? "" : "";
     }
   })();
 
