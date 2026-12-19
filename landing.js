@@ -357,7 +357,7 @@ function ONJJEM_offersCardHtml() {
 function ONJJEM_headerHtml() {
   const atHome = /^\/(us\/?)?(index\.html)?$/.test(location.pathname);
   if (ONJJEM_isUS()) return `
-  <header class="l-header">
+  <header class="l-header${atHome ? "" : " has-back"}">
     ${atHome ? "" : `<a href="/us/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/us/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
@@ -368,7 +368,7 @@ function ONJJEM_headerHtml() {
     <a href="/us/gift-cards">🎁 Gift e-cards</a><a href="/us/cards">💌 Cards</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a>
   </nav>`;
   return `
-  <header class="l-header">
+  <header class="l-header${atHome ? "" : " has-back"}">
     ${atHome ? "" : `<a href="/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
     <a href="/" class="l-logo"><img src="/jemzi-64.png" alt="Jemzi the ONJJEM hedgehog" width="34" height="34" class="l-jemzi">ONJJEM</a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
@@ -853,13 +853,14 @@ function ONJJEM_renderLanding(P) {
   ${ONJJEM_headerHtml()}
   <main>
     ${offerHtml ? `<div class="wrap" style="margin-top:1rem">${offerHtml}</div>` : ""}
-    ${P.noHero ? "" : `<section class="wrap l-hero">
-      <div>
+    ${P.noHero ? "" : `<section class="wrap l-hero${P.heroImg ? " has-img" : ""}">
+      ${P.heroImg ? `<div class="l-hero-img"><img src="${esc(P.heroImg)}" alt="${esc(P.heroAlt || P.title || "")}" width="800" height="800" fetchpriority="high" decoding="async"></div>` : ""}
+      <div class="l-hero-text">
         <div class="l-kicker">${esc(P.kicker)}</div>
         <h1>${esc(P.title)}</h1>
         <div class="l-price">${P.heroPrice ? P.heroPrice : (opts.length > 1 ? "From " : "") + money(fromPrice)} <small>· ${ONJJEM_deliveryWord()}</small></div>
-        ${(P.about || P.sub) ? `<p class="l-about">${esc(P.about || P.sub)}</p>` : ""}
       </div>
+      ${(P.about || P.sub) ? `<p class="l-about">${esc(P.about || P.sub)}</p>` : ""}
     </section>`}
 
     <section class="l-section wrap" id="order">
@@ -914,7 +915,7 @@ function ONJJEM_renderLanding(P) {
         <p class="order-note" style="margin:0 0 0.75rem;text-align:center">👀 See your design before you pay · ${ONJJEM_isUS() ? "Free US shipping" : "Free UK delivery"} · 🔒 Apple Pay</p>
         ${P.confirmText ? `<label class="ft-note" style="display:flex;gap:.5rem;align-items:flex-start;text-align:left;margin:0 0 .75rem;cursor:pointer"><input type="checkbox" id="confirmBox" style="margin-top:.2rem;flex:none;width:1.1rem;height:1.1rem"><span>${P.confirmText}</span></label>` : ""}
         <button class="btn" id="basketBtn">🧺 Add to basket</button>
-        <button class="btn btn-ghost" id="buyBtn" style="margin-top:0.5rem">Buy just this one now →</button>
+        <button type="button" class="buy-link" id="buyBtn">or buy just this one now →</button>
         ${ONJJEM_remindHtml("remindBuy")}
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="order-note" style="margin-top:0.5rem;color:#F3D078;font-weight:700;text-align:center">🎁 Order by 12 December and we'll email you a code for 10% off your next order</p>` : ""}
         <div class="order-status" id="status"></div>

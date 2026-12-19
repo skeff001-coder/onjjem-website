@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://onjjem.com/giftwrap">
 <meta property="og:title" content="Face Wrapping Paper: Your Photo on Gift Wrap | ONJJEM">
 <meta property="og:description" content="Wrap it in your face! Your family, your pet or your cartoon printed all over gift wrap for birthdays, presents and celebrations. From £12.99, made in the UK, free delivery.">
-<meta property="og:image" content="https://onjjem.com/giftwrap-dog.jpg">
+<meta property="og:image" content="https://onjjem.com/img/giftwrap-birthday.webp">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L30Q5L3MW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -23,20 +23,16 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261218a">
+<link rel="stylesheet" href="/landing.css?v=20261219a">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a">
 <style>
 /* Landing page for TikTok and Facebook visitors: show the wrapping paper first.
    Hide the 10 category buttons and the separate cartoon button above the picture. */
 .cat-bar, .quick-cta { display: none !important; }
-.l-hero { grid-template-columns: 1fr !important; gap: .9rem; padding-top: .8rem; padding-bottom: .3rem; align-items: center; }
-.l-hero-img { width: 100% !important; max-height: none !important; aspect-ratio: 4 / 5 !important; margin: 0 !important; }
-.l-hero-img img { height: 100% !important; object-position: center 60%; }
 .l-hero .l-kicker { font-size: .72rem; letter-spacing: 1px; }
 .l-hero h1 { font-size: 1.55rem; line-height: 1.15; margin-bottom: .35rem; }
 .l-hero .l-price { font-size: 1.12rem; margin-bottom: 0; }
 .l-hero .l-about { font-size: .88rem; line-height: 1.45; margin-top: .5rem; }
-@media (min-width: 700px) { .l-hero { grid-template-columns: 300px 1fr !important; gap: 2rem; } .l-hero h1 { font-size: 2.2rem; } .l-hero .l-price { font-size: 1.4rem; } }
 </style>
 </head>
 <body>
@@ -45,11 +41,11 @@
 window.ONJJEM_CARTOON_STYLE = "";
 window.PAGE = {
   giftOffer: true,
-  kicker: "🎁 For birthdays &amp; celebrations",
+  kicker: "🎁 For birthdays & celebrations",
   title: "Face wrapping paper",
   about: "Smooth 95gsm satin wrapping paper that folds crisply, with your photo cut into circles and repeated over gift wrap. Rolled in a strong tube, so it arrives without creases.",
   sub: "Your family, your pet or your cartoon printed all over the wrapping paper. They'll be laughing before they've even opened it.",
-  heroImg: "/giftwrap-dog.jpg?v=1",
+  heroImg: "/img/giftwrap-birthday.webp?v=1",
   heroAlt: "Presents wrapped in paper covered in a dog's face",
   ticks: ["Your photo or cartoon all over the paper", "Add a name under every face", "Made in the UK, free delivery"],
   cta: "Make my wrapping paper",
@@ -61,7 +57,7 @@ window.PAGE = {
   captionPlaceholder: "e.g. BISCUIT or Happy Birthday Nan!",
   captionBelow: true,
   noApplePay: true,
-  topGuide: `<div style="background:#2b2a22;border:1px solid #FFC83D;border-radius:12px;padding:.6rem .9rem;margin:0 0 1rem;font-size:.98rem;line-height:1.45"><strong style="color:#FFC83D">🎁 MEGA DEAL:</strong> 3 rolls (6 metres) £39.99, a different picture on each roll</div>`,
+  topGuide: `<div style="background:#f7f5f2;border:1px solid #e5e1da;border-radius:12px;padding:.6rem .9rem;margin:0 0 1rem;font-size:.98rem;line-height:1.45"><strong style="color:#d6304a">🎁 MEGA DEAL:</strong> 3 rolls (6 metres) £39.99, a different picture on each roll</div>`,
 
   options: [
     { sku: "giftwrap-3", giftwrap: [50, 70], name: "3 sheets (50×70cm each)", note: "Enough for 3 to 6 presents", price: 16.99, badge: "MOST POPULAR", default: true },
@@ -81,7 +77,7 @@ window.PAGE = {
 <script>
 if (/[?&]deal=3/.test(location.search)) { window.PAGE.heroPrice = "MEGA DEAL: 3 rolls £39.99"; window.PAGE.topGuide = ""; window.PAGE.options.forEach(function (o) { o.default = o.sku === "giftwrap-roll2"; }); }
 </script>
-<script src="/landing.js?v=20261218a"></script>
+<script src="/landing.js?v=20261219a"></script>
 <script src="/cartoonify-shared.js?v=20261217a"></script>
 </body>
 </html>

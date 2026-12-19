@@ -555,3 +555,17 @@ input[style*="background:#1f1f1f"],select[style*="background:#1f1f1f"],textarea[
 [style*="color:#9fe6b4"],[style*="color:#7ee2a0"]{color:#1e8e3e!important}
 [style*="color:#ffb4a8"]{color:#c5221f!important}
 .success [style*="color:#fff"]{color:#1e4620!important}
+
+/* 19 Dec 2026: product photo next to the title, compact header on inner pages, quiet second buy button */
+.l-hero.has-img{grid-template-columns:38% 1fr;grid-template-areas:"img text" "about about";gap:.9rem 1rem;align-items:center;padding-top:1rem}
+.l-hero.has-img .l-hero-img{grid-area:img;aspect-ratio:1/1;border-radius:12px;background:#f4f3f1;margin:0;width:auto;max-height:none}
+.l-hero.has-img .l-hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.l-hero.has-img .l-hero-text{grid-area:text;min-width:0}
+.l-hero.has-img .l-about{grid-area:about;margin:0}
+.l-hero.has-img h1{font-size:1.45rem;line-height:1.15;margin-bottom:.35rem}
+.l-hero.has-img .l-price{font-size:1.05rem}
+@media(min-width:820px){.l-hero.has-img{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"img text" "img about";gap:.6rem 2.5rem;align-items:start}.l-hero.has-img .l-hero-text{align-self:end}.l-hero.has-img h1{font-size:2.4rem}.l-hero.has-img .l-price{font-size:1.4rem}}
+@media(max-width:600px){.l-header.has-back .l-nav a.region-pill{padding:.3rem .45rem;gap:0}.l-header.has-back .l-nav a.region-pill .rp-sw,.l-header.has-back .l-nav a.region-pill .rp-cc{display:none}.l-header.has-back .l-nav a.region-pill img{width:24px}.l-header.has-back .l-nav{right:.5rem}}
+.buy-link{display:block;width:100%;margin:.55rem 0 0;padding:.5rem;background:none;border:0;color:var(--muted,#5f6368);font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
+.buy-link:hover{color:var(--text,#1a1a1a)}
+.buy-link:disabled{opacity:.5;cursor:default}
