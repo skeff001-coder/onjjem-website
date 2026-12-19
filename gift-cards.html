@@ -28,11 +28,11 @@
   @media(min-width:720px){.gc-hero{grid-template-columns:1fr 1fr}}
   .gc-hero img{width:100%;border-radius:18px;display:block}
   .gc-hero h1{color:#FFC83D;font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin-bottom:.5rem}
-  .gc-hero p{color:#F6EBD4;line-height:1.5;margin-bottom:.5rem}
-  .card{border:2px solid #d4af37}
+  .gc-hero p{color:#3c4043;line-height:1.5;margin-bottom:.5rem}
+  .card{border:1px solid #e5e1da}
 
   .page-header { text-align:center; padding:2.5rem 1.5rem 1.5rem; }
-  .page-header h1 { color:#d4af37; font-size:2rem; margin-bottom:0.5rem; }
+  .page-header h1 { color:#1a1a1a; font-size:2rem; margin-bottom:0.5rem; }
   .page-header p { color:#ccc; max-width:600px; margin:0 auto; }
   .products { max-width:1100px; margin:0 auto; padding:1rem 1.2rem 2rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
   .card { background:#fff; border-radius:10px; overflow:hidden; }
@@ -40,11 +40,11 @@
   .card h3 { color:#1a1a1a; font-size:1.1rem; margin-bottom:0.3rem; }
   .card .price { color:#b8892a; font-weight:700; margin-bottom:0.6rem; font-size:1.5rem; }
   .card .desc { color:#666; font-size:0.85rem; line-height:1.5; margin-bottom:1rem; }
-  .buy-btn { display:block; width:100%; background:#d4af37; color:#1a1a1a; font-weight:700; padding:0.8rem; border:none; border-radius:6px; cursor:pointer; }
+  .buy-btn { display:block; width:100%; background:#d6304a; color:#fff; font-weight:700; padding:0.8rem; border:none; border-radius:6px; cursor:pointer; }
   .buy-btn:hover { background:#e5c158; }
   .status { font-size:0.8rem; margin-top:0.5rem; min-height:14px; text-align:center; }
   footer { text-align:center; padding:2rem; color:#999; border-top:1px solid #444; font-size:0.85rem; }
-  footer a { color:#d4af37; text-decoration:none; margin:0 8px; }
+  footer a { color:#d6304a; text-decoration:none; margin:0 8px; }
 </style>
 <style>/* Clean white theme */
 .gc-hero h1,.page-header h1{color:#1a1a1a!important;font-family:inherit!important}
@@ -89,7 +89,7 @@ footer a{color:#d6304a!important}
 
 <div id="gcPersonal" style="max-width:640px;margin:0 auto 20px;padding:18px;border:1px solid #e6e3df;border-radius:16px;background:#f7f6f4;color:#1a1a1a;font-family:system-ui,sans-serif">
   <h2 style="margin:0 0 4px;font-family:inherit;color:#1a1a1a;font-size:1.35rem;text-align:center">Make it a beautiful gift</h2>
-  <p style="margin:0 0 14px;text-align:center;font-size:.92rem;color:#d9cfb8">Choose one of our own verses and add a message. We'll present it with the gift e-card, emailed instantly.</p>
+  <p style="margin:0 0 14px;text-align:center;font-size:.92rem;color:#5f6368">Choose one of our own verses and add a message. We'll present it with the gift e-card, emailed instantly.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
     <input id="gnTo" data-clarity-mask="true" maxlength="40" placeholder="Who's it for? (name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
     <input id="gnFrom" data-clarity-mask="true" maxlength="40" placeholder="From (your name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
@@ -98,7 +98,7 @@ footer a{color:#d6304a!important}
   <div id="gnVerses" style="display:flex;flex-wrap:wrap;gap:6px"></div>
   <div id="gnPreview" style="display:none;background:#FAF7F2;color:#2B2418;border-radius:12px;padding:18px 14px;text-align:center;margin-top:10px;font-family:Georgia,serif"></div>
   <textarea id="gnMsg" data-clarity-mask="true" maxlength="200" rows="2" placeholder="Add your own message (optional)" style="font-family:inherit;width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box"></textarea>
-  <p style="margin:12px 0 6px;font-weight:700">📧 Send it straight to them? <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
+  <p style="margin:12px 0 6px;font-weight:700">📧 Send it straight to them? <span style="font-weight:400;color:#5f6368">(optional)</span></p>
   <input id="gnEmail" data-clarity-mask="true" type="email" maxlength="120" placeholder="Their email address" style="width:100%;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box">
   <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">We'll email it to them the moment you pay, and send you a copy. Leave blank to have it sent to you, to forward or print.</p>
 </div>
@@ -106,7 +106,7 @@ footer a{color:#d6304a!important}
 <div class="products" id="products"></div>
 
 <div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid #e6e3df;border-radius:14px;background:#f7f6f4;color:#1a1a1a;font-family:system-ui,sans-serif">
-  <p style="margin:0 0 6px;font-weight:700">💳 Got a gift e-card code? Enter it here to pay <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
+  <p style="margin:0 0 6px;font-weight:700">💳 Got a gift e-card code? Enter it here to pay <span style="font-weight:400;color:#5f6368">(optional)</span></p>
   <div style="display:flex;gap:8px">
     <input id="gnCode" data-clarity-mask="true" maxlength="40" autocapitalize="characters" placeholder="Gift e-card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;text-transform:uppercase">
     <button type="button" id="gnApply" style="flex:none;padding:0 18px;border:0;border-radius:10px;background:#d6304a;color:#fff;font-weight:800;font-size:16px;cursor:pointer">Apply</button>
@@ -178,10 +178,10 @@ let chosenVerse = "";
   const box = document.getElementById("gnVerses"), pv = document.getElementById("gnPreview");
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const chip = (id, label) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.dataset.v = id;
-    b.style.cssText = "padding:8px 11px;border-radius:999px;border:1px solid #e6e3df;background:transparent;color:#F6EBD4;font-size:14px;cursor:pointer";
-    b.onclick = () => { chosenVerse = id; box.querySelectorAll("button").forEach((x) => { const on = x.dataset.v === id; x.style.background = on ? "#C9960C" : "transparent"; x.style.color = on ? "#1a1205" : "#F6EBD4"; });
+    b.style.cssText = "padding:8px 11px;border-radius:999px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:14px;font-weight:600;cursor:pointer";
+    b.onclick = () => { chosenVerse = id; box.querySelectorAll("button").forEach((x) => { const on = x.dataset.v === id; x.style.background = on ? "#d6304a" : "#fff"; x.style.color = on ? "#fff" : "#1a1a1a"; x.style.borderColor = on ? "#d6304a" : "#d6d3cf"; });
       if (!id) { pv.style.display = "none"; return; }
-      const [t, l] = VERSES[id]; pv.innerHTML = `<div style="font:700 11px system-ui;letter-spacing:3px;text-transform:uppercase;color:#C9960C;margin-bottom:8px">${esc(t)}</div><div style="font-style:italic;font-size:17px;line-height:1.7">${l.split("|").map(esc).join("<br>")}</div>`; pv.style.display = "block";
+      const [t, l] = VERSES[id]; pv.innerHTML = `<div style="font:700 11px system-ui;letter-spacing:3px;text-transform:uppercase;color:#d6304a;margin-bottom:8px">${esc(t)}</div><div style="font-style:italic;font-size:17px;line-height:1.7">${l.split("|").map(esc).join("<br>")}</div>`; pv.style.display = "block";
       try { gtag("event", "gift_verse", { verse: id }); } catch (e) {} };
     box.appendChild(b); };
   Object.keys(VERSES).forEach((k) => chip(k, VERSES[k][0]));
@@ -194,7 +194,7 @@ let appliedCode = "", appliedValue = 0;
   btn.addEventListener("click", async () => {
     const code = (inp.value || "").trim().toUpperCase();
     if (!code) { msg.style.color = "#ffb4a8"; msg.textContent = "Type your gift e-card code first."; return; }
-    btn.disabled = true; msg.style.color = "#d9cfb8"; msg.textContent = "Checking…";
+    btn.disabled = true; msg.style.color = "#5f6368"; msg.textContent = "Checking…";
     try {
       const r = await fetch(`${API_BASE}/api/giftcode-check?code=${encodeURIComponent(code)}`); const j = await r.json();
       if (j.ok) { appliedCode = code; appliedValue = j.amount; msg.style.color = "#7ee2a0"; msg.textContent = `✅ Applied: £${Number(j.amount).toFixed(2)} will come off when you tap Buy Now.`; }
