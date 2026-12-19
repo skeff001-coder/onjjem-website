@@ -10,10 +10,10 @@
   // US shop: only show reviews of products the US shop sells.
   var css = document.createElement("style");
   css.textContent =
-    ".rv-strip{max-width:520px;margin:14px auto 0;text-align:center;min-height:3.2em;font-size:.92rem;line-height:1.4;color:#d9cfb8}" +
+    ".rv-strip{max-width:520px;margin:14px auto 0;text-align:center;min-height:3.2em;font-size:.92rem;line-height:1.4;color:#3c4043}" +
     ".rv-strip .rv-q{font-style:italic;transition:opacity .6s}" +
-    ".rv-strip .rv-who{display:block;font-style:normal;font-size:.78rem;color:#a89a7c;margin-top:3px}" +
-    ".rv-strip .rv-h{display:block;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#d4af37;margin-bottom:4px}";
+    ".rv-strip .rv-who{display:block;font-style:normal;font-size:.78rem;color:#5f6368;margin-top:3px}" +
+    ".rv-strip .rv-h{display:block;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#d6304a;margin-bottom:4px}";
   document.head.appendChild(css);
   function start(el) {
     el.innerHTML = '<span class="rv-h">What our customers say</span><span class="rv-q"></span>';
