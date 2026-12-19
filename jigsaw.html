@@ -285,7 +285,7 @@ document.getElementById("cb").onchange = async (e) => {
     const data = await res.json();
     if (data.alreadyUsed){ st.textContent = "You've used your free preview. The cartoon will still be added to your jigsaw when you order."; return; }
     if (!res.ok || !data.base64Image) throw new Error(data.error || "No preview");
-    const ci = new Image(); ci.onload = () => { if (cartoonOn){ img = ci; st.style.color = "#8bc34a"; st.textContent = "✅ Here's your cartoon jigsaw preview!"; showCut(); setTimeout(play, 400); } };
+    const ci = new Image(); ci.onload = () => { if (cartoonOn){ img = ci; st.style.color = "#146c2e"; st.textContent = "✅ Here's your cartoon jigsaw preview!"; showCut(); setTimeout(play, 400); } };
     ci.src = `data:${data.mimeType};base64,${data.base64Image}`;
   } catch (err){ st.textContent = "Couldn't make a preview just now. The cartoon will still be added to your jigsaw when you order."; }
 };
