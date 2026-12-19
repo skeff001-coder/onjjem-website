@@ -191,6 +191,7 @@ function ONJJEM_lateBar(t) {
 }
 
 function ONJJEM_offerBarHtml() {
+  return ""; // Christmas offer bar retired 19 Dec
   const t = Date.now(), us = ONJJEM_isUS();
   if (t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-25T00:00:00Z")) {
     const last = Date.parse(us ? "2026-12-01T00:00:00Z" : "2026-12-12T15:55:00Z");

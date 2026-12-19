@@ -1,5 +1,5 @@
 // Christmas cartoon style is offered on every product until Boxing Day.
-function ONJJEM_xmasSeason() { return Date.now() < Date.parse("2026-12-26T00:00:00Z"); }
+function ONJJEM_xmasSeason() { return false; } // Christmas style retired 19 Dec
 // Giveaway entrants get the cartoon free until 30 Nov 2026 (server double-checks the email).
 (function(){try{var g=JSON.parse(localStorage.getItem('onjjem_gw')||'null');if(g&&g.email&&Date.now()<Date.parse('2026-11-30T23:59:59Z')){window.ONJJEM_CARTOON_FREE=true;window.ONJJEM_GW_EMAIL=g.email;}}catch(e){}})();
 // ── Faster cartoons: send a smaller copy of the photo to the cartoon maker ──

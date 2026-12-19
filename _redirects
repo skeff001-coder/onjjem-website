@@ -1,2 +1,23 @@
 /api/*  https://onjjem-production-5ef8.up.railway.app/api/:splat  200
+# Christmas pages retired 19 Dec 2026: old links still work, sent to the shop
+/christmas / 301!
+/christmas.html / 301!
+/christmas-sweatshirt /shop-jumpers 301!
+/christmas-sweatshirt.html /shop-jumpers 301!
+/christmas-sack / 301!
+/christmas-sack.html / 301!
+/christmas-stocking / 301!
+/christmas-stocking.html / 301!
+/christmas-giveaway / 301!
+/christmas-giveaway.html / 301!
+/shop-christmas / 301!
+/shop-christmas.html / 301!
+/shop-xmas-extras / 301!
+/shop-xmas-extras.html / 301!
+/us/christmas /us/ 301!
+/us/christmas.html /us/ 301!
+/us/shop-christmas /us/ 301!
+/us/shop-christmas.html /us/ 301!
+/us/shop-xmas-more /us/ 301!
+/us/shop-xmas-more.html /us/ 301!
 /*      /index.html  200
