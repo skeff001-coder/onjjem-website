@@ -169,6 +169,7 @@ function ONJJEM_cutoffFor(sku) {
 }
 
 function ONJJEM_countdownHtml() {
+  return ""; // Christmas countdown retired 19 Dec
   if (ONJJEM_isUS()) return "";
   const t = Date.now(), end = Date.parse("2026-12-25T00:00:00Z");
   if (t >= end) return "";
@@ -195,7 +196,7 @@ function ONJJEM_offerBarHtml() {
     const last = Date.parse(us ? "2026-12-01T00:00:00Z" : "2026-12-12T15:55:00Z");
     const free = us ? "Cartoon always FREE" : "FREE Christmas cartoon on every gift";
     const msg = t <= last ? `🎄 ${free} · Order by ${us ? "December 8 (hoodies, T-shirts &amp; mugs: December 10)" : "12 December"} for the best chance of Christmas delivery`
-      : (!us && t <= Date.parse("2026-12-19T23:59:59Z")) ? ONJJEM_lateBar(t)
+      : false ? ONJJEM_lateBar(t)
       : `🎄 Too late for delivery? <a href="${us ? "/us/gift-cards" : "/gift-cards"}" style="color:inherit;text-decoration:underline">Send a gift card instantly</a>`;
     return `<div class="offer-bar">${msg}</div>`;
   }
@@ -251,9 +252,6 @@ const ONJJEM_GIFTS_UK = [
   ["Cartoon stickers", "/stickers", "sticker cartoon decal"],
   ["Photo pin badges", "/badges", "badge pin button"],
   ["Temporary photo tattoos & patches", "/frames-gifts.html", "tattoo tattoos temporary patch iron on"],
-  ["Christmas jumpers", "/christmas-sweatshirt", "christmas xmas jumper sweatshirt family"],
-  ["Christmas baubles & Santa sacks", "/christmas", "christmas xmas bauble santa sack stocking ornament"],
-  ["Your dog on a Christmas bauble", "/bauble", "bauble dog pet ornament christmas tree"],
   ["Gift e-cards", "/gift-cards.html", "gift card voucher present"]
 ];
 const ONJJEM_GIFTS_US = [
@@ -271,8 +269,7 @@ const ONJJEM_GIFTS_US = [
   ["Trick-or-treat pillowcase", "/us/pillowcase", "pillowcase pillow candy trick treat"],
   ["Photo T-shirts & hoodies", "/us/tshirts", "tshirt tee shirt hoodie kids baby adult"],
   ["Photo golf balls", "/us/golf", "golf ball"],
-  ["Photo pickleball paddles", "/us/pickleball", "pickleball paddle"],
-  ["Family Christmas sweatshirts & hoodies", "/us/christmas", "christmas xmas sweatshirt hoodie family"]
+  ["Photo pickleball paddles", "/us/pickleball", "pickleball paddle"]
 ];
 function ONJJEM_searchHtml() {
   return `<form class="l-search" role="search" onsubmit="return ONJJEM_search(event)"><input id="gsearch" type="search" placeholder="Search gifts: mug, blanket, tote…" autocomplete="off" enterkeyhint="search" aria-label="Search gifts" oninput="ONJJEM_search(event)" onfocus="ONJJEM_search(event)"><div id="gsuggest" class="l-suggest" role="listbox"></div></form>`;
@@ -367,7 +364,7 @@ function ONJJEM_headerHtml() {
     ${ONJJEM_searchHtml()}
   </header>
   <nav class="cat-bar" aria-label="Gift categories">
-    <a href="/us/shop-christmas">🎄 Christmas specials</a><a href="/us/gift-cards">🎁 Gift e-cards</a><a href="/us/cards">💌 Cards</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a>
+    <a href="/us/gift-cards">🎁 Gift e-cards</a><a href="/us/cards">💌 Cards</a><a href="/us/shop-tapestries">🏔️ Tapestries</a><a href="/us/shop-home">🏡 Home by room</a><a href="/us/shop-prints">📸 Prints &amp; posters</a><a href="/us/shop-mugs">☕ Mugs</a><a href="/us/shop-clothing">👕 T-shirts &amp; hoodies</a><a href="/us/shop-sports">⛳ Golf &amp; pickleball</a>
   </nav>`;
   return `
   <header class="l-header">
@@ -391,7 +388,7 @@ function ONJJEM_footerHtml() {
   const us = ONJJEM_isUS();
   const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
   const shop = us
-    ? [["/us/shop-christmas","Christmas specials"],["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
+    ? [["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
     : [["/mug","Photo &amp; magic mugs"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/playing-cards","Photo playing cards"],["/football","Kids' football tees"],["/shop-jumpers","Hoodies &amp; jumpers"],["/canvas","Canvas &amp; prints"],["/jigsaw","Photo jigsaws"],["/gift-cards","Gift e-cards"]];
   const ideas = [];
   const help = us
