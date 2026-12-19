@@ -579,3 +579,4 @@ input[style*="background:#1f1f1f"],select[style*="background:#1f1f1f"],textarea[
 .l-header .l-logo.l-logo-img img{display:block;height:62px;width:auto;border-radius:12px;box-shadow:0 4px 14px rgba(214,48,74,.18)}
 @media(min-width:820px){.l-header .l-logo.l-logo-img img{height:74px}}
 @media(max-width:380px){.l-header .l-logo.l-logo-img img{height:54px}}
+@media(max-width:600px) and (max-height:740px){.l-header .l-logo.l-logo-img img{height:48px}.l-header .l-tagline{margin:-.1rem 0 .4rem;font-size:.84rem}}
