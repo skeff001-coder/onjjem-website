@@ -787,7 +787,7 @@ function ONJJEM_openTextMaker(aspect, onDone) {
     <div class="cartoon-preview-card" style="max-width:440px">
       <div class="cartoon-preview-title">Type your words ✏️</div>
       <p class="cartoon-email-note">A slogan, a name, an in-joke or a message. Emojis work too 🎉</p>
-      <textarea id="tmText" rows="3" maxlength="120" placeholder="e.g. World's Best Grandad" style="width:100%;border-radius:10px;padding:0.7rem;font-size:1rem;border:1px solid #ccc;font-family:inherit"></textarea>
+      <textarea data-clarity-mask="true" id="tmText" rows="3" maxlength="120" placeholder="e.g. World's Best Grandad" style="width:100%;border-radius:10px;padding:0.7rem;font-size:1rem;border:1px solid #ccc;font-family:inherit"></textarea>
       <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.7rem 0 0.4rem" id="tmThemes">
         ${ONJJEM_TEXT_THEMES.map((t, i) => `<button type="button" data-t="${i}" title="${t.name}" style="width:38px;height:38px;border-radius:50%;border:3px solid ${i === 0 ? "#d4af37" : "transparent"};background:linear-gradient(135deg,${t.bg} 50%,${t.fg} 50%);cursor:pointer"></button>`).join("")}
       </div>
@@ -904,7 +904,7 @@ function ONJJEM_renderLanding(P) {
         </div>
         <div id="captionWrap" style="display:none;margin-top:0.7rem">
           <label for="captionText" style="font-weight:700;display:block;margin-bottom:0.35rem">${esc(P.captionLabel || "Add funny words to your picture?")} <span style="color:var(--muted);font-weight:400">(optional)</span></label>
-          <input id="captionText" maxlength="60" placeholder="${esc(P.captionPlaceholder || "e.g. Chief Treat Inspector 🐾")}" style="width:100%;padding:0.75rem;border-radius:10px;border:1px solid #555;background:#1f1f1f;color:#fff;font-size:1rem">
+          <input data-clarity-mask="true" id="captionText" maxlength="60" placeholder="${esc(P.captionPlaceholder || "e.g. Chief Treat Inspector 🐾")}" style="width:100%;padding:0.75rem;border-radius:10px;border:1px solid #555;background:#1f1f1f;color:#fff;font-size:1rem">
           <div style="display:${P.captionBelow ? "none" : "flex"};gap:0.4rem;margin-top:0.4rem">
             <button type="button" class="btn btn-ghost capPos" data-pos="bottom" style="padding:0.45rem;font-size:0.85rem;border-color:var(--gold)">Words at bottom</button>
             <button type="button" class="btn btn-ghost capPos" data-pos="top" style="padding:0.45rem;font-size:0.85rem">Words at top</button>

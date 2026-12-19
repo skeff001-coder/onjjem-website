@@ -54,6 +54,19 @@
 footer{border-top-color:#e6e3df!important}
 footer a{color:#d6304a!important}
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        try{if(localStorage.getItem("onjjem_notrack"))return}catch(e){}
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zv9mb5qukm");
+    // Keep customers' details and photos out of Clarity recordings: mask every text box and every uploaded photo or preview.
+    (function(){var S='input:not([type=radio]):not([type=checkbox]):not([type=hidden]),textarea,select,img[src^="data:"],img[src^="blob:"],canvas,.upload,.cartoon-preview-card,.cartoon-preview-img';
+      function m(r){try{(r.querySelectorAll?r:document).querySelectorAll(S).forEach(function(e){e.setAttribute("data-clarity-mask","true")});if(r.matches&&r.matches(S))r.setAttribute("data-clarity-mask","true")}catch(e){}}
+      function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
+      if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
+</script>
 </head>
 <body>
 
@@ -75,15 +88,15 @@ footer a{color:#d6304a!important}
   <h2 style="margin:0 0 4px;font-family:inherit;color:#1a1a1a;font-size:1.35rem;text-align:center">Make it a beautiful gift</h2>
   <p style="margin:0 0 14px;text-align:center;font-size:.92rem;color:#d9cfb8">Choose one of our own verses and add a message. We'll present it with the gift e-card, emailed instantly.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-    <input id="gnTo" maxlength="40" placeholder="Who's it for? (name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
-    <input id="gnFrom" maxlength="40" placeholder="From (your name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
+    <input id="gnTo" data-clarity-mask="true" maxlength="40" placeholder="Who's it for? (name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
+    <input id="gnFrom" data-clarity-mask="true" maxlength="40" placeholder="From (your name)" style="width:100%;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px">
   </div>
   <p style="margin:14px 0 6px;font-weight:700">Choose a verse</p>
   <div id="gnVerses" style="display:flex;flex-wrap:wrap;gap:6px"></div>
   <div id="gnPreview" style="display:none;background:#FAF7F2;color:#2B2418;border-radius:12px;padding:18px 14px;text-align:center;margin-top:10px;font-family:Georgia,serif"></div>
-  <textarea id="gnMsg" maxlength="200" rows="2" placeholder="Add your own message (optional)" style="font-family:inherit;width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box"></textarea>
+  <textarea id="gnMsg" data-clarity-mask="true" maxlength="200" rows="2" placeholder="Add your own message (optional)" style="font-family:inherit;width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box"></textarea>
   <p style="margin:12px 0 6px;font-weight:700">📧 Send it straight to them? <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
-  <input id="gnEmail" type="email" maxlength="120" placeholder="Their email address" style="width:100%;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box">
+  <input id="gnEmail" data-clarity-mask="true" type="email" maxlength="120" placeholder="Their email address" style="width:100%;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;box-sizing:border-box">
   <p style="margin:6px 0 0;font-size:.8rem;color:#a89a7c">We'll email it to them the moment you pay, and send you a copy. Leave blank to have it sent to you, to forward or print.</p>
 </div>
 
@@ -92,7 +105,7 @@ footer a{color:#d6304a!important}
 <div style="max-width:640px;margin:0 auto 18px;padding:14px 18px;border:1px solid #e6e3df;border-radius:14px;background:#f7f6f4;color:#1a1a1a;font-family:system-ui,sans-serif">
   <p style="margin:0 0 6px;font-weight:700">💳 Got a gift e-card code? Enter it here to pay <span style="font-weight:400;color:#d9cfb8">(optional)</span></p>
   <div style="display:flex;gap:8px">
-    <input id="gnCode" maxlength="40" autocapitalize="characters" placeholder="Gift e-card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;text-transform:uppercase">
+    <input id="gnCode" data-clarity-mask="true" maxlength="40" autocapitalize="characters" placeholder="Gift e-card code, e.g. GIFTAB12CD" style="flex:1;min-width:0;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:16px;text-transform:uppercase">
     <button type="button" id="gnApply" style="flex:none;padding:0 18px;border:0;border-radius:10px;background:#d6304a;color:#fff;font-weight:800;font-size:16px;cursor:pointer">Apply</button>
   </div>
   <p id="gnCodeMsg" style="margin:8px 0 0;font-weight:700;min-height:1px"></p>
