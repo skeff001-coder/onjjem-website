@@ -569,3 +569,7 @@ input[style*="background:#1f1f1f"],select[style*="background:#1f1f1f"],textarea[
 .buy-link{display:block;width:100%;margin:.55rem 0 0;padding:.5rem;background:none;border:0;color:var(--muted,#5f6368);font-size:.95rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
 .buy-link:hover{color:var(--text,#1a1a1a)}
 .buy-link:disabled{opacity:.5;cursor:default}
+
+/* 19 Dec 2026: free delivery stands out next to the price */
+.l-free{display:inline-flex;align-items:center;gap:.3rem;margin-top:.45rem;padding:.3rem .7rem;border-radius:999px;background:#e7f6ec;color:#146c2e;font-weight:800;font-size:.9rem;line-height:1.2}
+@media(min-width:820px){.l-free{font-size:1rem}}

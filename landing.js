@@ -858,7 +858,8 @@ function ONJJEM_renderLanding(P) {
       <div class="l-hero-text">
         <div class="l-kicker">${esc(P.kicker)}</div>
         <h1>${esc(P.title)}</h1>
-        <div class="l-price">${P.heroPrice ? P.heroPrice : (opts.length > 1 ? "From " : "") + money(fromPrice)} <small>· ${ONJJEM_deliveryWord()}</small></div>
+        <div class="l-price">${P.heroPrice ? P.heroPrice : (opts.length > 1 ? "From " : "") + money(fromPrice)}</div>
+        <div class="l-free">🚚 ${ONJJEM_isUS() ? "Free US shipping" : "Free UK delivery"} included</div>
       </div>
       ${(P.about || P.sub) ? `<p class="l-about">${esc(P.about || P.sub)}</p>` : ""}
     </section>`}
