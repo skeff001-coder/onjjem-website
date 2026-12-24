@@ -379,7 +379,7 @@ function ONJJEM_headerHtml() {
   <div class="cat-shade" hidden></div>
   <nav class="cat-drawer" id="catDrawer" aria-label="Gift categories" hidden>
     <div class="cd-top"><a href="/" class="cd-logo">ONJJEM</a><button type="button" class="cd-x" aria-label="Close menu">×</button></div>
-    <a href="/canvas"><span>Gallery Canvases</span><i>›</i></a><a href="/shop-posters"><span>Posters</span><i>›</i></a><a href="/shop-wall-murals"><span>Wall Murals</span><i>›</i></a><a href="/shop-tattoos"><span>Tattoos, patches &amp; badges</span><i>›</i></a><a href="/shop-mugs"><span>Drinkware</span><i>›</i></a><a href="/giftwrap"><span>Face wrapping paper</span><i>›</i></a><a href="/blanket"><span>Photo blankets</span><i>›</i></a><a href="/cushions"><span>Photo cushions</span><i>›</i></a><a href="/shop-fun"><span>Games &amp; jigsaws</span><i>›</i></a><a href="/shop-jumpers"><span>Apparel</span><i>›</i></a><a href="/gift-cards"><span>Gift e-cards</span><i>›</i></a>
+    <a href="/canvas"><span>Gallery Canvases</span><i>›</i></a><a href="/phone-case"><span>Phone cases</span><i>›</i></a><a href="/shop-mugs"><span>Drinkware</span><i>›</i></a><a href="/blanket"><span>Photo blankets</span><i>›</i></a><a href="/cushions"><span>Photo cushions</span><i>›</i></a><a href="/giftwrap"><span>Face wrapping paper</span><i>›</i></a><a href="/shop-pets"><span>Pets</span><i>›</i></a><a href="/shop-fun"><span>Games &amp; jigsaws</span><i>›</i></a><a href="/shop-posters"><span>Posters</span><i>›</i></a><a href="/shop-wall-murals"><span>Wall Murals</span><i>›</i></a><a href="/shop-home"><span>Home &amp; kitchen</span><i>›</i></a><a href="/shop-stationery"><span>Cards &amp; stationery</span><i>›</i></a><a href="/shop-tattoos"><span>Tattoos, patches &amp; badges</span><i>›</i></a><a href="/shop-jumpers"><span>Apparel</span><i>›</i></a><a href="/gift-cards"><span>Gift e-cards</span><i>›</i></a>
   </nav>`;
 }
 
@@ -389,11 +389,11 @@ function ONJJEM_footerHtml() {
   const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
   const shop = us
     ? [["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
-    : [["/canvas","Gallery Canvases"],["/shop-posters","Posters"],["/shop-wall-murals","Wall Murals"],["/shop-tattoos","Tattoos, patches &amp; badges"],["/shop-mugs","Drinkware"],["/giftwrap","Face wrapping paper"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/shop-fun","Games &amp; jigsaws"],["/shop-jumpers","Apparel"],["/gift-cards","Gift e-cards"]];
+    : [["/canvas","Gallery Canvases"],["/phone-case","Phone cases"],["/shop-mugs","Drinkware"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/giftwrap","Face wrapping paper"],["/shop-pets","Pets"],["/shop-fun","Games &amp; jigsaws"],["/shop-posters","Posters"],["/shop-wall-murals","Wall Murals"],["/shop-home","Home &amp; kitchen"],["/shop-stationery","Cards &amp; stationery"],["/shop-tattoos","Tattoos, patches &amp; badges"],["/shop-jumpers","Apparel"],["/gift-cards","Gift e-cards"]];
   const ideas = [];
   const help = us
-    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:onjjemgifts@gmail.com","Contact us"],["/?uk=1",'<img src="/flag-uk.svg" alt="" width="18" height="9" style="vertical-align:-1px;border-radius:2px;margin-right:4px">UK shop']]
-    : [["/delivery.html","Delivery"],["mailto:onjjemgifts@gmail.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/",'<img src="/flag-us.svg" alt="" width="18" height="9" style="vertical-align:-1px;border-radius:2px;margin-right:4px">US shop']];
+    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:onjjemgifts@gmail.com","Contact us"],["/?uk=1",'<img src="/flag-uk.svg" alt="" width="18" height="9" style="display:inline-block;vertical-align:-1px;border-radius:2px;margin-right:4px">UK shop']]
+    : [["/delivery.html","Delivery"],["mailto:onjjemgifts@gmail.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/",'<img src="/flag-us.svg" alt="" width="18" height="9" style="display:inline-block;vertical-align:-1px;border-radius:2px;margin-right:4px">US shop']];
   return offers + `
   <footer class="l-footer lf-rich">
     <div class="lf-cols">
@@ -408,7 +408,7 @@ function ONJJEM_footerHtml() {
     <div class="lf-block"><h4>Follow us</h4>
       <p class="l-social"><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
     </div>
-    <p class="lf-about">${us ? "Personalized gifts, made to order in the USA" : "Personalised gifts, handmade to order by a UK family business"} · <a href="mailto:onjjemgifts@gmail.com">onjjemgifts@gmail.com</a></p>
+    <p class="lf-about">${us ? "Personalized gifts, made to order in the USA" : "Personalised gifts, made to order by a UK family business"} · <a href="mailto:onjjemgifts@gmail.com">onjjemgifts@gmail.com</a></p>
     <p class="lf-copy">© 2026 ONJJEM</p>
   </footer>`;
 }
