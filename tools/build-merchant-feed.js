@@ -35,8 +35,8 @@ function apparelInfo(o, title) {
 const files = fs.readdirSync(ROOT).filter(f => f.endsWith(".html")).concat(fs.readdirSync(path.join(ROOT, "us")).filter(f => f.endsWith(".html")).map(f => "us/" + f))
   .sort((a, b) => (LATE.test(a) ? 1 : 0) - (LATE.test(b) ? 1 : 0));
 const NOUN = { blanket: "Luxury photo throw", prints: "Photo print", "us/blanket": "", cushions: "" };
-// UK: left out until the page has a picture without Christmas on it (bandanas, JemBox) or of the right product (iron-on patches).
-const HOLD_UK = /^(bandana-|cosy-bundle|PATCH-)/;
+// UK: left out: JemBox (no longer sold on the site) and iron-on patches (no picture of the right product yet).
+const HOLD_UK = /^(cosy-bundle|PATCH-)/;
 // UK: clearer names and pictures for shoppers who only see the listing. [sku, title, picture]
 const FIX_UK = [
   [/^phone-snap/, "Photo phone case, slim, for iPhone and Samsung Galaxy", null],
@@ -68,7 +68,7 @@ for (const f of files) {
     if (o.sku === "magic-mug") title += " – colour-changing";
     if (/^(Small|Medium|Large|Giant|Extra)\b/.test(title) && NOUN[g]) title = NOUN[g] + " " + title.charAt(0).toLowerCase() + title.slice(1);
     if (fix && fix[1]) title = fix[1];
-    if (!us) title = title.replace(/^Jemzsaw /, "Photo jigsaw, ").replace(/^Photo print (small|medium|large) print /, "Photo print, $1 ").replace(/^Photo print extra large /, "Photo print, extra large ");
+    if (!us) title = title.replace(/^Jemzsaw /, "Photo jigsaw, ").replace(/^(Small|Medium|Large) bandana/, (m, z) => "Pet bandana, " + z.toLowerCase()).replace(/^Photo print (small|medium|large) print /, "Photo print, $1 ").replace(/^Photo print extra large /, "Photo print, extra large ");
     // The shop is year-round: leave seasonal sentences out of the listings.
     const desc = plain([o.note, page.sub].filter(Boolean).join(". ")).split(/(?<=[.!?])\s+/).filter(x => !/christmas|xmas|santa|stocking|advent/i.test(x)).join(" ");
     feeds[region].set(o.sku, {

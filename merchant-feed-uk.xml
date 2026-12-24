@@ -705,6 +705,51 @@
 <g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
 </item>
 <item>
+<g:id>UK-bandana-s</g:id>
+<g:title>Pet bandana, small (15×9.5cm print) – Personalised with your photo</g:title>
+<g:description>Cats, puppies and small dogs. Your dog's (or cat's!) face, a cartoon of them, or their name on a soft polyester bandana. Perfect for photos, walks and showing off.</g:description>
+<g:link>https://onjjem.com/pet-bandana?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/bandana-hero.jpg?v=2</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>17.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>pet-bandana</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
+<g:id>UK-bandana-m</g:id>
+<g:title>Pet bandana, medium (22×14cm print) – Personalised with your photo</g:title>
+<g:description>Most dogs: spaniels, terriers, beagles. Your dog's (or cat's!) face, a cartoon of them, or their name on a soft polyester bandana. Perfect for photos, walks and showing off.</g:description>
+<g:link>https://onjjem.com/pet-bandana?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/bandana-hero.jpg?v=2</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>17.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>pet-bandana</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
+<g:id>UK-bandana-l</g:id>
+<g:title>Pet bandana, large (28×17cm print) – Personalised with your photo</g:title>
+<g:description>Big dogs: labradors, retrievers, shepherds. Your dog's (or cat's!) face, a cartoon of them, or their name on a soft polyester bandana. Perfect for photos, walks and showing off.</g:description>
+<g:link>https://onjjem.com/pet-bandana?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/bandana-hero.jpg?v=2</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>19.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>pet-bandana</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
 <g:id>UK-pet-tag-round</g:id>
 <g:title>Round pet ID tag (3.2×3.9cm) – Personalised with your photo</g:title>
 <g:description>Classic round tag for dogs and cats. Lightweight aluminium tags with a clear gloss finish, printed in full colour with their name, your phone number, a photo or a pattern. Round or bone shape.</g:description>
