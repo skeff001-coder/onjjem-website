@@ -511,10 +511,10 @@
 </item>
 <item>
 <g:id>UK-jemzsaw-110</g:id>
-<g:title>Photo jigsaw, 110 pieces (25×20cm) – Personalised with your photo</g:title>
+<g:title>Photo jigsaw with Jemzi the hedgehog hidden in it, 110 pieces (25×20cm) – Personalised with your photo</g:title>
 <g:description>Great for kids and quick family fun. Your photo as a proper jigsaw, with a twist: Jemzi the hedgehog is hiding somewhere in the picture. Finish the puzzle, then race to find her. Brilliant for family afternoons.</g:description>
 <g:link>https://onjjem.com/jemzsaw?utm_source=google&amp;utm_medium=shopping</g:link>
-<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:image_link>https://onjjem.com/img/shop/hidden-jemzi-jigsaw.jpg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>25.99 GBP</g:price>
 <g:condition>new</g:condition>
@@ -526,10 +526,10 @@
 </item>
 <item>
 <g:id>UK-jemzsaw-252</g:id>
-<g:title>Photo jigsaw, 252 pieces (37.5×28.5cm) – Personalised with your photo</g:title>
+<g:title>Photo jigsaw with Jemzi the hedgehog hidden in it, 252 pieces (37.5×28.5cm) – Personalised with your photo</g:title>
 <g:description>A proper challenge for the whole family. Your photo as a proper jigsaw, with a twist: Jemzi the hedgehog is hiding somewhere in the picture. Finish the puzzle, then race to find her. Brilliant for family afternoons.</g:description>
 <g:link>https://onjjem.com/jemzsaw?utm_source=google&amp;utm_medium=shopping</g:link>
-<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:image_link>https://onjjem.com/img/shop/hidden-jemzi-jigsaw.jpg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>28.99 GBP</g:price>
 <g:condition>new</g:condition>
@@ -541,10 +541,10 @@
 </item>
 <item>
 <g:id>UK-jemzsaw-500</g:id>
-<g:title>Photo jigsaw, 500 pieces (53×39cm) – Personalised with your photo</g:title>
+<g:title>Photo jigsaw with Jemzi the hedgehog hidden in it, 500 pieces (53×39cm) – Personalised with your photo</g:title>
 <g:description>For puzzle lovers. Good luck finding Jemzi!. Your photo as a proper jigsaw, with a twist: Jemzi the hedgehog is hiding somewhere in the picture. Finish the puzzle, then race to find her. Brilliant for family afternoons.</g:description>
 <g:link>https://onjjem.com/jemzsaw?utm_source=google&amp;utm_medium=shopping</g:link>
-<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:image_link>https://onjjem.com/img/shop/hidden-jemzi-jigsaw.jpg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>30.99 GBP</g:price>
 <g:condition>new</g:condition>
@@ -1427,6 +1427,81 @@
 <g:identifier_exists>no</g:identifier_exists>
 <g:is_bundle>no</g:is_bundle>
 <g:item_group_id>poster-sale</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
+<g:id>UK-jigsaw-30</g:id>
+<g:title>Photo jigsaw, 30 pieces (25×20cm) – Personalised with your photo</g:title>
+<g:description>Your own photo as a proper jigsaw, in a box with your picture on the lid. Pick a photo, choose how many pieces and see it cut into a jigsaw before you order. Made to order in the UK with free delivery.</g:description>
+<g:link>https://onjjem.com/jigsaw?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>20.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>jigsaw</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
+<g:id>UK-jigsaw-110</g:id>
+<g:title>Photo jigsaw, 110 pieces (25×20cm) – Personalised with your photo</g:title>
+<g:description>Your own photo as a proper jigsaw, in a box with your picture on the lid. Pick a photo, choose how many pieces and see it cut into a jigsaw before you order. Made to order in the UK with free delivery.</g:description>
+<g:link>https://onjjem.com/jigsaw?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>23.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>jigsaw</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
+<g:id>UK-jigsaw-252</g:id>
+<g:title>Photo jigsaw, 252 pieces (37.5×28.5cm) – Personalised with your photo</g:title>
+<g:description>Your own photo as a proper jigsaw, in a box with your picture on the lid. Pick a photo, choose how many pieces and see it cut into a jigsaw before you order. Made to order in the UK with free delivery.</g:description>
+<g:link>https://onjjem.com/jigsaw?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>26.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>jigsaw</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
+<g:id>UK-jigsaw-500</g:id>
+<g:title>Photo jigsaw, 500 pieces (53×39cm) – Personalised with your photo</g:title>
+<g:description>Your own photo as a proper jigsaw, in a box with your picture on the lid. Pick a photo, choose how many pieces and see it cut into a jigsaw before you order. Made to order in the UK with free delivery.</g:description>
+<g:link>https://onjjem.com/jigsaw?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>28.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>jigsaw</g:item_group_id>
+<g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
+</item>
+<item>
+<g:id>UK-jigsaw-1000</g:id>
+<g:title>Photo jigsaw, 1000 pieces (76.5×52.5cm) – Personalised with your photo</g:title>
+<g:description>Your own photo as a proper jigsaw, in a box with your picture on the lid. Pick a photo, choose how many pieces and see it cut into a jigsaw before you order. Made to order in the UK with free delivery.</g:description>
+<g:link>https://onjjem.com/jigsaw?utm_source=google&amp;utm_medium=shopping</g:link>
+<g:image_link>https://onjjem.com/img/app/jigsaw.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>33.99 GBP</g:price>
+<g:condition>new</g:condition>
+<g:brand>ONJJEM</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:is_bundle>no</g:is_bundle>
+<g:item_group_id>jigsaw</g:item_group_id>
 <g:shipping><g:country>GB</g:country><g:price>0.00 GBP</g:price></g:shipping>
 </item>
 </channel>

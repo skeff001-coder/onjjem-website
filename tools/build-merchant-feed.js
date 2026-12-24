@@ -46,7 +46,7 @@ const FIX_UK = [
   [/^pet-tag-round/, "Round pet ID tag (3.2×3.9cm)", "/img/app/pet-tags.jpg"],
   [/^pet-tag-bone/, "Bone pet ID tag (3.8×2.8cm)", "/img/app/pet-tags.jpg"],
   [/^giftwrap-roll2/, "Face wrapping paper, 2 metre roll (70cm wide)", "/img/app/giftwrap.jpg"],
-  [/^jemzsaw-/, null, "/img/app/jigsaw.jpg"],
+  [/^jemzsaw-/, null, "/img/shop/hidden-jemzi-jigsaw.jpg"],
   [/^towel-/, "Photo towel 70×140cm", "/img/shop/photo-towel.jpg"],
   // Google turns down pictures with writing added to them, so these have their own clean ones.
   [/^cutting-board-rect/, null, "/img/shop/chopping-board-rectangle.jpg"],
@@ -87,7 +87,7 @@ for (const f of files) {
     if (o.sku === "magic-mug") title += " – colour-changing";
     if (/^(Small|Medium|Large|Giant|Extra)\b/.test(title) && NOUN[g]) title = NOUN[g] + " " + title.charAt(0).toLowerCase() + title.slice(1);
     if (fix && fix[1]) title = fix[1];
-    if (!us) title = title.replace(/^Jemzsaw /, "Photo jigsaw, ").replace(/^(Small|Medium|Large) bandana/, (m, z) => "Pet bandana, " + z.toLowerCase()).replace(/^Photo print (small|medium|large) print /, "Photo print, $1 ").replace(/^Photo print extra large /, "Photo print, extra large ");
+    if (!us) title = title.replace(/^Jemzsaw /, "Photo jigsaw with Jemzi the hedgehog hidden in it, ").replace(/^(Small|Medium|Large) bandana/, (m, z) => "Pet bandana, " + z.toLowerCase()).replace(/^Photo print (small|medium|large) print /, "Photo print, $1 ").replace(/^Photo print extra large /, "Photo print, extra large ");
     // The shop is year-round: leave seasonal sentences out of the listings.
     const desc = plain([o.note, page.sub].filter(Boolean).join(". ")).split(/(?<=[.!?])\s+/).filter(x => !/christmas|xmas|santa|stocking|advent/i.test(x)).join(" ");
     feeds[region].set(o.sku, {
@@ -101,6 +101,18 @@ for (const f of files) {
       apparel: apparelInfo(o, title)
     });
   }
+}
+
+// The plain photo jigsaws have their own page, so read their sizes and prices from there.
+{
+  const h = fs.readFileSync(path.join(ROOT, "jigsaw.html"), "utf8");
+  const CM = { 30: "25×20cm", 110: "25×20cm", 252: "37.5×28.5cm", 500: "53×39cm", 1000: "76.5×52.5cm" };
+  for (const m of h.matchAll(/sku:"(jigsaw-(\d+))"[^}]*price:"£([\d.]+)"/g)) feeds.uk.set(m[1], {
+    id: "UK-" + m[1], title: `Photo jigsaw, ${m[2]} pieces (${CM[m[2]]}) – Personalised with your photo`,
+    description: "Your own photo as a proper jigsaw, in a box with your picture on the lid. Pick a photo, choose how many pieces and see it cut into a jigsaw before you order. Made to order in the UK with free delivery.",
+    link: SITE + "/jigsaw?utm_source=google&utm_medium=shopping", image: SITE + "/img/app/jigsaw.jpg",
+    price: m[3] + " GBP", country: "GB", group: "jigsaw", apparel: null
+  });
 }
 
 for (const [region, items] of Object.entries(feeds)) {
