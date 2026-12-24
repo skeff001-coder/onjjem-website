@@ -84,6 +84,8 @@ function ONJJEM_isUS() { return window.ONJJEM_REGION === "us"; }
 function money(p) { return (ONJJEM_isUS() ? "$" : "£") + Number(p).toFixed(2); }
 function ONJJEM_cur() { return ONJJEM_isUS() ? "USD" : "GBP"; }
 function ONJJEM_home() { return ONJJEM_isUS() ? "/us/" : "/"; }
+// Ready-made pictures: pick a number of columns that fills every row, so there are no gaps.
+function ONJJEM_gridCls(n) { return n <= 4 ? " dg" + n : (n % 5 && n % 4 === 0 ? " dg4x" : ""); }
 function ONJJEM_deliveryWord() { return ONJJEM_isUS() ? "free US shipping" : "free UK delivery"; }
 // Christmas special: the cartoon is free on every UK gift from 1 Nov to 12 Dec.
 function ONJJEM_xmasFree() { const t = Date.now(); return t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-13T00:00:00Z"); }
@@ -843,7 +845,7 @@ function ONJJEM_openTextMaker(aspect, onDone) {
 function ONJJEM_renderLanding(P) {
   // P.scenic: offer the shared scenery pictures behind one small "tap to browse" box.
   if (P.scenic && window.ONJJEM_SCENIC && !P.designs) {
-    P.designs = window.ONJJEM_SCENIC; P.designsCollapsed = true;
+    P.designs = window.ONJJEM_SCENIC; P.designsCollapsed = true; P.designAspect = P.designAspect || "4 / 5";
     P.designsLabel = P.designsLabel || "🏔️ Scenic pictures available, tap to browse";
     P.options.forEach(o => { if (o.designs === undefined) o.designs = true; });
   }
@@ -896,8 +898,8 @@ function ONJJEM_renderLanding(P) {
         <div id="variantWrap" style="display:none;margin:0.7rem 0 0.9rem">
           <span id="variantLabel" style="font-weight:700;display:block;margin-bottom:0.35rem">👕 Choose ${esc(P.variantWord || "the T-shirt")} size &amp; colour</span>
           <div style="display:flex;gap:0.5rem">
-          <select id="sizeSel" aria-label="Size" style="flex:1;padding:0.75rem;border-radius:10px;border:1px solid #555;background:#1f1f1f;color:#fff;font-size:1rem"></select>
-          <select id="colourSel" aria-label="Colour / color" style="flex:1;padding:0.75rem;border-radius:10px;border:1px solid #555;background:#1f1f1f;color:#fff;font-size:1rem"></select>
+          <select id="sizeSel" aria-label="Size" style="flex:1;padding:0.75rem;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:1rem"></select>
+          <select id="colourSel" aria-label="Colour / color" style="flex:1;padding:0.75rem;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:1rem"></select>
           </div>
         </div>
 
@@ -909,7 +911,7 @@ function ONJJEM_renderLanding(P) {
         ${P.textButton ? `<button type="button" class="btn btn-ghost" id="typeBtn" style="width:100%;margin-top:0.6rem">✏️ ${esc(P.textButton)}</button>` : ""}
         ${P.designs ? `<div id="designWrap" style="display:none;margin-top:0.9rem">
           ${P.designsCollapsed ? `<button type="button" class="btn btn-ghost" id="designToggle" style="width:100%;padding:0.7rem;font-size:0.95rem">${esc(P.designsLabel)} ▾</button>` : `<span style="font-weight:700;display:block;margin-bottom:0.45rem">${esc(P.designsLabel || "…or pick one of our designs 👇")}</span>`}
-          <div class="design-grid"${P.designsCollapsed ? ' id="designGrid" style="display:none;margin-top:0.6rem"' : ""}>${P.designs.map((d, i) => `<button type="button" class="design-tile" data-d="${i}"><img src="${d.thumb}" alt="${esc(d.name)}" loading="lazy"${P.designAspect ? ` style="aspect-ratio:${P.designAspect}"` : ""}><span>${esc(d.name)}</span></button>`).join("")}</div>
+          <div class="design-grid${ONJJEM_gridCls(P.designs.length)}"${P.designsCollapsed ? ' id="designGrid" style="display:none;margin-top:0.6rem"' : ""}>${P.designs.map((d, i) => `<button type="button" class="design-tile" data-d="${i}"><img src="${d.thumb}" alt="${esc(d.name)}" loading="lazy"${P.designAspect ? ` style="aspect-ratio:${P.designAspect}"` : ""}><span>${esc(d.name)}</span></button>`).join("")}</div>
         </div>` : ""}
         <div id="orientWrap" style="display:none;margin-top:0.7rem">
           <span style="font-weight:700;display:block;margin-bottom:0.35rem">Which way round?</span>
@@ -920,7 +922,7 @@ function ONJJEM_renderLanding(P) {
         </div>
         <div id="captionWrap" style="display:none;margin-top:0.7rem">
           <label for="captionText" style="font-weight:700;display:block;margin-bottom:0.35rem">${esc(P.captionLabel || "Add funny words to your picture?")} <span style="color:var(--muted);font-weight:400">(optional)</span></label>
-          <input data-clarity-mask="true" id="captionText" maxlength="60" placeholder="${esc(P.captionPlaceholder || "e.g. Chief Treat Inspector 🐾")}" style="width:100%;padding:0.75rem;border-radius:10px;border:1px solid #555;background:#1f1f1f;color:#fff;font-size:1rem">
+          <input data-clarity-mask="true" id="captionText" maxlength="60" placeholder="${esc(P.captionPlaceholder || "e.g. Chief Treat Inspector 🐾")}" style="width:100%;padding:0.75rem;border-radius:10px;border:1px solid #d6d3cf;background:#fff;color:#1a1a1a;font-size:1rem">
           <div style="display:${P.captionBelow ? "none" : "flex"};gap:0.4rem;margin-top:0.4rem">
             <button type="button" class="btn btn-ghost capPos" data-pos="bottom" style="padding:0.45rem;font-size:0.85rem;border-color:var(--gold)">Words at bottom</button>
             <button type="button" class="btn btn-ghost capPos" data-pos="top" style="padding:0.45rem;font-size:0.85rem">Words at top</button>
@@ -929,7 +931,7 @@ function ONJJEM_renderLanding(P) {
 
         <div class="order-total"><span>Total <small style="color:var(--muted)">(${ONJJEM_deliveryWord()})</small></span><strong id="total">${money(opts[selected].price)}</strong></div>
         <p class="order-note" style="margin:0 0 0.75rem;text-align:center">👀 See your design before you pay · ${ONJJEM_isUS() ? "Free US shipping" : "Free UK delivery"} · 🔒 Apple Pay</p>
-        ${P.confirmText ? `<label class="ft-note" style="display:flex;gap:.5rem;align-items:flex-start;text-align:left;margin:0 0 .75rem;cursor:pointer"><input type="checkbox" id="confirmBox" style="margin-top:.2rem;flex:none;width:1.1rem;height:1.1rem"><span>${P.confirmText}</span></label>` : ""}
+        ${P.confirmText ? `<label class="ft-note" id="confirmRow" style="display:none;gap:.5rem;align-items:flex-start;text-align:left;margin:0 0 .75rem;cursor:pointer"><input type="checkbox" id="confirmBox" style="margin-top:.2rem;flex:none;width:1.1rem;height:1.1rem"><span>${P.confirmText}</span></label>` : ""}
         <button class="btn" id="basketBtn">🧺 Add to basket</button>
         <button type="button" class="buy-link" id="buyBtn">or buy just this one now →</button>
         ${ONJJEM_remindHtml("remindBuy")}
@@ -1110,12 +1112,13 @@ function ONJJEM_renderLanding(P) {
   }
   document.querySelectorAll(".orientBtn").forEach(b => b.addEventListener("click", () => { orient = b.dataset.o; refreshPhoto(); }));
 
+  let afterPhoto = () => {};
   async function refreshPhoto() {
     const o0 = opts[selected];
     orientWrap.style.display = photos.length && o0.orient && !o0.wrap && o0.ratio && o0.ratio[0] !== o0.ratio[1] ? "block" : "none";
     document.querySelectorAll(".orientBtn").forEach(x => x.style.borderColor = x.dataset.o === orient ? "var(--gold)" : "");
     if (!photos.length) document.getElementById("captionWrap").style.display = "none";
-    if (!photos.length) { photo = null; box.classList.remove("has-photo"); box.innerHTML = emptyBox(); showCartoonBtn(); return; }
+    if (!photos.length) { photo = null; box.classList.remove("has-photo"); box.innerHTML = emptyBox(); showCartoonBtn(); afterPhoto(); return; }
     if (isMulti() && (photos.length > 1 || opts[selected].jemzi)) {
       box.innerHTML = `<div class="u-text">${opts[selected].jemzi ? "Jemzi is arranging your photos…" : "Building your collage…"}</div>`;
       photo = opts[selected].jemzi ? await ONJJEM_buildJemzi(photos.slice(0, opts[selected].multi), opts[selected].jemzi === "xmas") : await ONJJEM_buildCollage(photos.slice(0, opts[selected].multi), opts[selected].ratio);
@@ -1133,6 +1136,7 @@ function ONJJEM_renderLanding(P) {
     box.innerHTML = `<img class="u-preview" src="${shown}" alt="Your photo" style="${o1.wrap ? "max-height:140px" : ""}${P.round ? ";border-radius:50%" : ""}"><div class="u-text">✓ ${isPresetDesign ? "Design chosen" : (n > 1 ? n + " photos added" : "Photo added")}</div><div class="u-hint">${label}${P.designsOnly || label === "Tap to change" ? "" : " · tap to change"}</div>`;
     applySwatch();
     showCartoonBtn();
+    afterPhoto();
   }
 
   // "See my FREE cartoon" straight after upload, before any buying.
@@ -1267,7 +1271,10 @@ function ONJJEM_renderLanding(P) {
   const buyBtn = document.getElementById("buyBtn");
   const basketBtn = document.getElementById("basketBtn");
   const confirmBox = document.getElementById("confirmBox");
-  const confirmOk = () => !confirmBox || confirmBox.checked;
+  const confirmRow = document.getElementById("confirmRow");
+  // Only people's own photos need the tick, not our ready-made pictures.
+  const needConfirm = () => !!confirmBox && !!photo && !isPresetDesign && !isTextDesign;
+  const confirmOk = () => !needConfirm() || confirmBox.checked;
   // Apple devices with a card in Wallet: show the native "Buy with Apple Pay" button first (opens secure checkout, Apple Pay ready).
   try {
     if (!addTok && !P.noApplePay && window.ApplePaySession && ApplePaySession.canMakePayments()) {
@@ -1282,11 +1289,11 @@ function ONJJEM_renderLanding(P) {
     }
   } catch (e) {}
 
-  if (confirmBox) { basketBtn.disabled = true; buyBtn.disabled = true; confirmBox.addEventListener("change", () => { basketBtn.disabled = buyBtn.disabled = !confirmOk(); }); }
+  if (confirmBox) confirmBox.addEventListener("change", () => { if (confirmBox.checked) { status.textContent = ""; confirmRow.classList.remove("needs-tick"); } });
   function startFlow(then) {
-    if (!confirmOk()) return;
     if (!chosen()) { status.textContent = P.chooseMsg || "Please choose a size first 👕"; variantWrap.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-    if (!photo) { status.textContent = P.needPhotoMsg || "Please add your photo first 📸"; (P.designsOnly && designWrap ? designWrap : box).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!photo) { status.textContent = P.needPhotoMsg || (P.designs && opts[selected].designs ? "Please add your photo or pick one of our pictures first 📸" : "Please add your photo first 📸"); (P.designsOnly && designWrap ? designWrap : box).scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!confirmOk()) { status.textContent = "Please tick the box to say you're happy for us to print this photo ☝️"; confirmRow.classList.add("needs-tick"); confirmRow.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     status.textContent = "";
     if (earlyOk()) {
       const e = early;
@@ -1362,7 +1369,7 @@ function ONJJEM_renderLanding(P) {
       status.style.color = "#ffb4a8";
       status.textContent = "Sorry, that didn't add (" + (err && err.message ? err.message : "please try again") + ").";
     } finally {
-      basketBtn.disabled = !confirmOk(); buyBtn.disabled = !confirmOk();
+      basketBtn.disabled = false; buyBtn.disabled = false;
     }
   }
 
@@ -1415,8 +1422,9 @@ function ONJJEM_renderLanding(P) {
   const laterBtn = document.getElementById("laterBtn");
   function showLater() { if (laterBtn) laterBtn.style.display = laterOk(opts[selected]) && !photo ? "block" : "none"; }
   showLater();
+  afterPhoto = () => { showLater(); if (confirmRow) confirmRow.style.display = needConfirm() ? "flex" : "none"; };
+  afterPhoto();
   if (laterBtn) laterBtn.addEventListener("click", async () => {
-    if (!confirmOk()) return;
     const o = chosen();
     if (!o) { status.textContent = P.chooseMsg || "Please choose a size first 👕"; variantWrap.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     laterBtn.disabled = true; buyBtn.disabled = true;
@@ -1441,7 +1449,7 @@ function ONJJEM_renderLanding(P) {
       if (data.url) { window.location.href = data.url; return; }
       throw new Error(data.error || "Checkout didn't start");
     } catch (err) {
-      laterBtn.disabled = false; buyBtn.disabled = !confirmOk();
+      laterBtn.disabled = false; buyBtn.disabled = false;
       status.style.color = "#ffb4a8";
       status.textContent = "Sorry, checkout didn't start (" + (err && err.message ? err.message : "connection problem") + "). Please try again.";
     }
@@ -1508,7 +1516,7 @@ function ONJJEM_renderLanding(P) {
       if (i < 0) i = opts.findIndex(pat);
       if (i >= 0 && i !== selected) optionEls[i].click();
       banner.innerHTML = `<strong>${d.firstName ? "Hi " + esc(d.firstName) + "! " : ""}Your ${esc(d.productName)} is paid ✓</strong><br>Add your photo below, check it looks right, then tap <b>Send my photo</b>.`;
-      buyBtn.disabled = !confirmOk();
+      buyBtn.disabled = false;
       ob.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       banner.textContent = (err && err.message ? err.message : "We couldn't load your order.") + " Please reply to your order email and we'll sort it.";
@@ -1626,7 +1634,7 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer, sku) {
         ${rollMode && rollsLeft ? `<button class="cartoon-btn-primary" data-a="roll" style="width:100%;margin:0.4rem 0">➕ Add roll ${4 - rollsLeft} with a different picture</button>` : ""}
         ${mugOffer ? `<div style="border:1px solid rgba(243,208,120,.5);border-radius:12px;padding:10px;margin:0.4rem 0 0.6rem">
           <div style="font-weight:800">☕ Add a matching mug with the same picture?</div>
-          <div class="cartoon-email-note" style="margin:4px 0 8px">£11.99 (normally £14.99), in the same parcel</div>
+          <div class="cartoon-email-note" style="margin:4px 0 8px">£11.99 (normally £12.99), in the same parcel</div>
           <button class="cartoon-btn-primary" data-a="mug" style="width:100%">Yes, add the mug</button>
         </div>` : ""}
         <button class="cartoon-btn-primary" data-a="basket" style="width:100%;margin-top:0.4rem">Checkout now (${n} ${n === 1 ? "gift" : "gifts"}) →</button>

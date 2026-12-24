@@ -25,19 +25,21 @@ const abs = u => !u ? "" : /^https?:/.test(u) ? u : SITE + (u.startsWith("/") ? 
 const LATE = /(halloween|christmas|bauble|baby-reveal|poster-sale|winter-warmers|football)/; // seasonal pages: only for products no other page sells
 // Clothing needs colour, size, gender and age group for Google Shopping.
 function apparelInfo(o, title) {
-  if (!/t-shirt|tee\b|sweatshirt|hoodie/i.test(title)) return null;
-  const cols = (o.colours || []).map(c => c[1]).slice(0, 3);
-  const colour = cols.length ? cols.join("/") : (/christmas/i.test(title) ? "Red/Green/Navy" : "Black/White");
+  if (!/t-shirt|tee\b|sweatshirt|hoodie|bodysuit/i.test(title)) return null;
+  const cols = (o.colours || []).map(c => c[1]);
+  // One listing shows one colour: the one in its picture.
+  const colour = /^KHOOD-UK/.test(o.sku) ? "Heather grey" : cols.length ? cols[0] : (/christmas/i.test(title) ? "Red/Green/Navy" : "Black/White");
   const size = o.sizes && o.sizes.length ? String(o.sizes[0][1]).replace(/[–]/g, "-") : (/kid|youth|toddler|baby/i.test(title) ? "5-6 years" : "M");
   const age = /baby/i.test(title) ? "infant" : /toddler/i.test(title) ? "toddler" : /kid|youth/i.test(title) ? "kids" : "adult";
-  return { colour, size, age };
+  const cat = age === "infant" ? "Apparel & Accessories > Clothing > Baby & Toddler Clothing" : "212";
+  return { colour, size, age, cat };
 }
 const files = fs.readdirSync(ROOT).filter(f => f.endsWith(".html")).concat(fs.readdirSync(path.join(ROOT, "us")).filter(f => f.endsWith(".html")).map(f => "us/" + f))
   .sort((a, b) => (LATE.test(a) ? 1 : 0) - (LATE.test(b) ? 1 : 0));
 const NOUN = { blanket: "Luxury photo throw", prints: "Photo print", "us/blanket": "", cushions: "" };
 // UK: left out: JemBox (no longer sold on the site) and iron-on patches (no picture of the right product yet).
 const HOLD_UK = /^(cosy-bundle|PATCH-)/;
-// UK: clearer names and pictures for shoppers who only see the listing. [sku, title, picture]
+// UK: clearer names and pictures for shoppers who only see the listing. [sku, title, picture, words after the dash]
 const FIX_UK = [
   [/^phone-snap/, "Photo phone case, slim, for iPhone and Samsung Galaxy", null],
   [/^phone-tough/, "Photo phone case, tough, for iPhone and Samsung Galaxy", null],
@@ -45,7 +47,24 @@ const FIX_UK = [
   [/^pet-tag-bone/, "Bone pet ID tag (3.8×2.8cm)", "/img/app/pet-tags.jpg"],
   [/^giftwrap-roll2/, "Face wrapping paper, 2 metre roll (70cm wide)", "/img/app/giftwrap.jpg"],
   [/^jemzsaw-/, null, "/img/app/jigsaw.jpg"],
-  [/^towel-/, null, "/towel-mockup.jpg"]
+  [/^towel-/, "Photo towel 70×140cm", "/img/shop/photo-towel.jpg"],
+  // Google turns down pictures with writing added to them, so these have their own clean ones.
+  [/^cutting-board-rect/, null, "/img/shop/chopping-board-rectangle.jpg"],
+  [/^cutting-board-round/, null, "/img/shop/chopping-board-round.jpg"],
+  [/^coaster-/, null, "/img/shop/photo-coasters-set-of-2.jpg"],
+  [/^mousemat/, null, "/img/shop/photo-mouse-mat.jpg"],
+  [/^art-print-/, null, "/img/shop/photo-prints.jpg"],
+  [/^CLASSIC-POST/, null, "/img/shop/photo-postcard.jpg"],
+  [/^wall-sticker-100/, null, "/img/shop/photo-wall-sticker-giant.jpg"],
+  [/^wall-sticker-/, null, "/img/shop/photo-wall-sticker.jpg"],
+  [/^poster-(a1|70x100)/, null, "/img/shop/photo-poster.jpg"],
+  [/^poster-(a2|a3|50x70)/, null, "/img/shop/fine-art-print.jpg", "Scenic landscape or your own photo"],
+  [/^BOTTLE-/, null, "/img/shop/photo-water-bottle.jpg"],
+  [/^mug-(11oz|15oz)$/, null, "/img/shop/photo-mug.jpg"],
+  [/^baby-reveal-mug/, "Baby gender reveal mug (11oz), boy or girl", "/img/shop/baby-reveal-mug.jpg", "Add a name or due date"],
+  [/^TEE-STTK184/, null, "/img/shop/kids-cartoon-tshirt.jpg"],
+  [/^BODY-UK/, null, "/img/shop/baby-photo-bodysuit.jpg"],
+  [/^(wud-sticker|sticker)-/, null, "/img/shop/photo-sticker.jpg"]
 ];
 const feeds = { uk: new Map(), us: new Map() };
 for (const f of files) {
@@ -73,7 +92,7 @@ for (const f of files) {
     const desc = plain([o.note, page.sub].filter(Boolean).join(". ")).split(/(?<=[.!?])\s+/).filter(x => !/christmas|xmas|santa|stocking|advent/i.test(x)).join(" ");
     feeds[region].set(o.sku, {
       id: (us ? "US-" : "UK-") + o.sku.replace(/^US-/, ""),
-      title: `${title} – ${word} with your photo`.slice(0, 150),
+      title: `${title} – ${(fix && fix[3]) || word + " with your photo"}`.slice(0, 150),
       description: desc.slice(0, 4900),
       link, image: (fix && abs(fix[2])) || abs(o.img || o.image) || img,
       price: `${Number(o.price).toFixed(2)} ${us ? "USD" : "GBP"}`,
@@ -109,7 +128,7 @@ ${[...items.values()].map(i => `<item>
 <g:size>${esc(i.apparel.size)}</g:size>
 <g:gender>unisex</g:gender>
 <g:age_group>${i.apparel.age}</g:age_group>
-<g:google_product_category>212</g:google_product_category>` : ""}
+<g:google_product_category>${esc(i.apparel.cat)}</g:google_product_category>` : ""}
 <g:shipping><g:country>${i.country}</g:country><g:price>0.00 ${cur}</g:price></g:shipping>
 </item>`).join("\n")}
 </channel>
