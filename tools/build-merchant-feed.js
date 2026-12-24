@@ -35,6 +35,18 @@ function apparelInfo(o, title) {
 const files = fs.readdirSync(ROOT).filter(f => f.endsWith(".html")).concat(fs.readdirSync(path.join(ROOT, "us")).filter(f => f.endsWith(".html")).map(f => "us/" + f))
   .sort((a, b) => (LATE.test(a) ? 1 : 0) - (LATE.test(b) ? 1 : 0));
 const NOUN = { blanket: "Luxury photo throw", prints: "Photo print", "us/blanket": "", cushions: "" };
+// UK: left out until the page has a picture without Christmas on it (bandanas, JemBox) or of the right product (iron-on patches).
+const HOLD_UK = /^(bandana-|cosy-bundle|PATCH-)/;
+// UK: clearer names and pictures for shoppers who only see the listing. [sku, title, picture]
+const FIX_UK = [
+  [/^phone-snap/, "Photo phone case, slim, for iPhone and Samsung Galaxy", null],
+  [/^phone-tough/, "Photo phone case, tough, for iPhone and Samsung Galaxy", null],
+  [/^pet-tag-round/, "Round pet ID tag (3.2×3.9cm)", "/img/app/pet-tags.jpg"],
+  [/^pet-tag-bone/, "Bone pet ID tag (3.8×2.8cm)", "/img/app/pet-tags.jpg"],
+  [/^giftwrap-roll2/, "Face wrapping paper, 2 metre roll (70cm wide)", "/img/app/giftwrap.jpg"],
+  [/^jemzsaw-/, null, "/img/app/jigsaw.jpg"],
+  [/^towel-/, null, "/towel-mockup.jpg"]
+];
 const feeds = { uk: new Map(), us: new Map() };
 for (const f of files) {
   if (SKIP.has(path.basename(f)) && !f.startsWith("us/")) continue;
@@ -48,17 +60,22 @@ for (const f of files) {
   for (const o of page.options) {
     if (!o.sku || !o.price || o.hidden) continue;
     if (feeds[region].has(o.sku)) continue;
+    if (!us && HOLD_UK.test(o.sku)) continue;
+    const fix = us ? null : FIX_UK.find(x => x[0].test(o.sku));
     const word = us ? "Personalized" : "Personalised";
     let title = plain(o.name).replace(/\s+—\s+/g, " ");
     const g = f.replace(/\.html$/, "");
     if (o.sku === "magic-mug") title += " – colour-changing";
     if (/^(Small|Medium|Large|Giant|Extra)\b/.test(title) && NOUN[g]) title = NOUN[g] + " " + title.charAt(0).toLowerCase() + title.slice(1);
-    const desc = plain([o.note, page.sub].filter(Boolean).join(". "));
+    if (fix && fix[1]) title = fix[1];
+    if (!us) title = title.replace(/^Jemzsaw /, "Photo jigsaw, ").replace(/^Photo print (small|medium|large) print /, "Photo print, $1 ").replace(/^Photo print extra large /, "Photo print, extra large ");
+    // The shop is year-round: leave seasonal sentences out of the listings.
+    const desc = plain([o.note, page.sub].filter(Boolean).join(". ")).split(/(?<=[.!?])\s+/).filter(x => !/christmas|xmas|santa|stocking|advent/i.test(x)).join(" ");
     feeds[region].set(o.sku, {
       id: (us ? "US-" : "UK-") + o.sku.replace(/^US-/, ""),
       title: `${title} – ${word} with your photo`.slice(0, 150),
       description: desc.slice(0, 4900),
-      link, image: abs(o.img || o.image) || img,
+      link, image: (fix && abs(fix[2])) || abs(o.img || o.image) || img,
       price: `${Number(o.price).toFixed(2)} ${us ? "USD" : "GBP"}`,
       country: us ? "US" : "GB",
       group: f.replace(/\.html$/, ""),
