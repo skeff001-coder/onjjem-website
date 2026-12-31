@@ -695,6 +695,18 @@ async function ONJJEM_inlineImage(src) {
   c.getContext("2d").drawImage(img, 0, 0);
   return /\.png($|\?)/i.test(src) ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.93);
 }
+// Storybook pictures sit on plain cream, so on a gift of another shape the cream carries on. Nothing is cut off.
+async function ONJJEM_padTo(dataUrl, w, h) {
+  const img = await ONJJEM_loadImg(dataUrl), target = w / h, have = img.width / img.height;
+  if (Math.abs(have - target) < 0.01) return dataUrl;
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  c.width = Math.round(have > target ? img.width : img.height * target); c.height = Math.round(have > target ? img.width / target : img.height);
+  let paper = "#fbf6ec"; // the same cream the server paints on (storybook.ts)
+  try { g.drawImage(img, 2, 2, 4, 4, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; if (d[3] === 255) paper = `rgb(${d[0]},${d[1]},${d[2]})`; } catch (e) {}
+  g.fillStyle = paper; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, (c.width - img.width) / 2, (c.height - img.height) / 2);
+  return c.toDataURL("image/jpeg", 0.94);
+}
 async function ONJJEM_cropTo(dataUrl, w, h) {
   const img = await ONJJEM_loadImg(dataUrl);
   const target = w / h, have = img.width / img.height;
@@ -716,13 +728,13 @@ async function ONJJEM_rotate90(dataUrl) {
 }
 // Mug wrap: the whole picture (nothing cut off), shown twice so it faces
 // out whichever hand holds the mug, on a soft blurred background.
-async function ONJJEM_mugWrap(dataUrl, aspect) {
+async function ONJJEM_mugWrap(dataUrl, aspect, painted) {
   const img = await ONJJEM_loadImg(dataUrl);
   const H = 1100, W = Math.round(H * aspect);
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const ctx = c.getContext("2d");
   const s = Math.max(W / img.width, H / img.height);
-  const seamless = window.PAGE && window.PAGE.wrapSeamless;
+  const seamless = painted || (window.PAGE && window.PAGE.wrapSeamless);
   // Soft blurred background behind the two photos. Shrink-then-stretch blur, because
   // canvas filters (ctx.filter = "blur") do nothing on iPhone Safari and left a sharp zoomed photo here.
   const soft = (sx, sy, sw, sh, k) => {
@@ -869,6 +881,11 @@ function ONJJEM_openTextMaker(aspect, onDone) {
   setTimeout(() => textEl.focus(), 50);
 }
 
+// New features on trial. While this is false, only someone who has opened a page with ?try=new sees them.
+// (cartoonify-shared.js has the same switch, for the cartoon page.)
+var ONJJEM_NEW_FOR_EVERYONE = false;
+if (window.ONJJEM_NEW === undefined) window.ONJJEM_NEW = (function () { try { var t = new URLSearchParams(location.search).get("try"); if (t === "new") localStorage.setItem("onjjem_try", "1"); if (t === "off") localStorage.removeItem("onjjem_try"); return ONJJEM_NEW_FOR_EVERYONE || localStorage.getItem("onjjem_try") === "1"; } catch (e) { return ONJJEM_NEW_FOR_EVERYONE; } })();
+
 function ONJJEM_renderLanding(P) {
   // P.scenic: offer the shared scenery pictures behind one small "tap to browse" box.
   if (P.scenic && window.ONJJEM_SCENIC && !P.designs) {
@@ -878,6 +895,9 @@ function ONJJEM_renderLanding(P) {
   }
   const app = document.getElementById("app");
   const opts = P.options;
+  // Blankets: the bedtime rhyme, the Hidden Corner note and a preview that matches the print (story.js).
+  const story = !!(P.blanket && window.ONJJEM_NEW && window.ONJJEM_STORY);
+  if (story) opts.forEach(o => { const area = ONJJEM_STORY.BLANKETS[o.sku]; if (area) { o.blanket = true; o.ratio = area; o.orient = true; } });
   let selected = Math.max(0, opts.findIndex(o => o.default));
   try { const pk = new URLSearchParams(location.search).get("pick"); const pi = pk ? opts.findIndex(o => o.sku === pk) : -1; if (pi >= 0) selected = pi; } catch (e) {}
   // "Buy now, add your photo later": the emailed link brings them back here with ?addphoto=<token>.
@@ -886,7 +906,9 @@ function ONJJEM_renderLanding(P) {
   // Pages where a photo can sensibly be added after paying (not designs-only, makers or Jemzi designs).
   const laterOk = o => !addTok && !P.designsOnly && !P.makerHtml && !P.noPhotoLater && !o.multi && !o.jemzi && !o.hideJemzi;
   let photo = null;
-  let early = null; // instant free cartoon made straight after upload: { forPhoto, previewId, previewSrc }
+  let early = null; // instant free cartoon made straight after upload: { forPhoto, previewId, previewSrc, kind, two }
+  let photoKind = ""; // "storybook" when the photo itself is a painting they've already paid for
+  const painted = () => (earlyOk() ? early.kind : photoKind) === "storybook";
 
   const fromPrice = Math.min(...opts.map(o => o.price));
   // Christmas offer (UK mug + wrapping paper pages): free £10 gift card, ends Sun 20 Dec 2026.
@@ -955,6 +977,26 @@ function ONJJEM_renderLanding(P) {
             <button type="button" class="btn btn-ghost capPos" data-pos="top" style="padding:0.45rem;font-size:0.85rem">Words at top</button>
           </div>
         </div>
+
+        ${story ? `<div class="story" id="story">
+          <label class="story-sw"><input type="checkbox" id="rhymeOn"><span><b>Add a custom 4-line bedtime rhyme</b><small>Included. Nothing extra to pay.</small></span></label>
+          <div id="rhymeBox" hidden>
+            <label for="rhymeNames">Who's it about? <small>Up to 3 names or details</small></label>
+            <input id="rhymeNames" type="text" maxlength="80" autocomplete="off" data-clarity-mask="true" placeholder="e.g. Nana, Leo &amp; Barnaby the cockapoo">
+            <button type="button" class="story-btn" id="rhymeGo">Write our rhyme</button>
+            <p class="story-msg" id="rhymeMsg" role="status"></p>
+            <div id="rhymeEdit" hidden>
+              <label for="rhymeText">Your rhyme <small>Change any words you like</small></label>
+              <textarea id="rhymeText" rows="5" maxlength="320" data-clarity-mask="true"></textarea>
+              <img id="storyPic" alt="Your blanket with the rhyme" hidden>
+              <p class="story-hint" id="storyHint"></p>
+            </div>
+          </div>
+          <label for="cornerNote" class="story-top"><b>Add a 'Hidden Corner' secret note</b> <small>(optional)</small></label>
+          <input id="cornerNote" type="text" maxlength="90" autocomplete="off" data-clarity-mask="true" placeholder="Every time you wrap up in this, it's a hug from Dad — 2027">
+          <p class="story-hint">Printed neatly in the bottom-right corner, for them to find. <span id="noteLeft"></span></p>
+          <img id="cornerPic" alt="Your secret note, close up" hidden>
+        </div>` : ""}
 
         <div class="order-total"><span>Total <small id="totalNote" style="color:var(--muted)">(${ONJJEM_deliveryWord()})</small></span><strong id="total">${money(opts[selected].price)}</strong></div>
         <p class="order-note" style="margin:0 0 ${ONJJEM_nyNote() ? "0.75rem" : "0"};text-align:center">${ONJJEM_nyNote()}</p>
@@ -1119,6 +1161,7 @@ function ONJJEM_renderLanding(P) {
   function targetRatio(o) {
     if (!o.ratio) return null;
     let [w, h] = o.ratio;
+    if (o.blanket && rhymeLines().length) return w > h ? [h, w] : [w, h]; // a rhyme sits under the picture, so it's always tall
     if (o.orient && orient && orient !== nominalOrient(o) && w !== h) [w, h] = [h, w];
     return [w, h];
   }
@@ -1128,10 +1171,18 @@ function ONJJEM_renderLanding(P) {
     let out = src;
     if (o.bandana) return ONJJEM_bandana(out, words, forPrint, o.sku);
     if (o.giftwrap) return ONJJEM_giftwrap(out, words, forPrint, o.giftwrap, o.wrapBg);
-    const r = targetRatio(o);
-    if (r && !o.wrap) out = await ONJJEM_cropTo(out, r[0], r[1]);
+    const r = targetRatio(o), paint = painted();
+    if (o.blanket) {
+      const rhyme = rhymeLines(), note = noteText();
+      if (words && !rhyme.length && !paint) out = await ONJJEM_addCaption(await ONJJEM_cropTo(out, r[0], r[1]), words, note ? "top" : capPos); // the note needs the bottom corner
+      const art = await ONJJEM_STORY.blanket(out, { w: r[0], h: r[1], painted: paint, rhyme, note }, forPrint ? 4200 : 1200);
+      if (!forPrint) return showStory(art, paint || rhyme.length > 0);
+      out = art.canvas.toDataURL("image/jpeg", 0.93);
+      return (r[0] > r[1]) !== (o.ratio[0] > o.ratio[1]) ? ONJJEM_rotate90(out) : out;
+    }
+    if (r && !o.wrap) out = paint ? await ONJJEM_padTo(out, r[0], r[1]) : await ONJJEM_cropTo(out, r[0], r[1]);
     out = await ONJJEM_addCaption(out, words, capPos);
-    if (o.wrap) out = await ONJJEM_mugWrap(out, o.wrap);
+    if (o.wrap) out = await ONJJEM_mugWrap(out, o.wrap, paint);
     else if (forPrint && r && r[0] !== r[1] && (r[0] > r[1]) !== (o.ratio[0] > o.ratio[1])) out = await ONJJEM_rotate90(out);
     // Ready-made designs are file links; always send the actual picture.
     if (forPrint && typeof out === "string" && !out.startsWith("data:")) out = await ONJJEM_inlineImage(out);
@@ -1139,13 +1190,62 @@ function ONJJEM_renderLanding(P) {
   }
   document.querySelectorAll(".orientBtn").forEach(b => b.addEventListener("click", () => { orient = b.dataset.o; refreshPhoto(); }));
 
+  // ── Bedtime rhyme and Hidden Corner note (blankets) ──
+  const sid = id => document.getElementById(id);
+  const rhymeLines = () => story && sid("rhymeOn").checked ? sid("rhymeText").value.split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 4) : [];
+  const noteText = () => story ? sid("cornerNote").value.trim() : "";
+  // Turns the design into the blanket picture, and fills in the previews beside the boxes they're typing in.
+  let storyTurn = 0, storyHint = () => {};
+  async function showStory(art, plain) {
+    const turn = storyTurn, pic = await ONJJEM_STORY.asBlanket(art.canvas, plain), flat = document.createElement("canvas"), g = flat.getContext("2d");
+    flat.width = pic.width; flat.height = pic.height; g.fillStyle = "#fff"; g.fillRect(0, 0, flat.width, flat.height); g.drawImage(pic, 0, 0);
+    const src = flat.toDataURL("image/jpeg", 0.88), big = sid("storyPic"), corner = sid("cornerPic");
+    if (turn !== storyTurn) return src;
+    big.hidden = !rhymeLines().length; if (!big.hidden) big.src = src;
+    corner.hidden = !art.label; if (art.label) corner.src = ONJJEM_STORY.closeUp(pic, art.canvas, art.label).toDataURL("image/jpeg", 0.9);
+    return src;
+  }
+  // Before they've added a photo, show how it looks with one of ours.
+  async function storyExample() {
+    if (!story || photos.length) return;
+    storyTurn++;
+    if (!rhymeLines().length && !noteText()) { sid("storyPic").hidden = sid("cornerPic").hidden = true; return; }
+    await finalize("/img/home/cartoon-photo.webp", "", false).catch(() => {});
+  }
+  let storyTimer;
+  const storyLater = () => { clearTimeout(storyTimer); storyTimer = setTimeout(() => (photos.length ? refreshPhoto() : storyExample()), 350); };
+  if (story) {
+    const names = sid("rhymeNames"), go = sid("rhymeGo"), msg = sid("rhymeMsg"), text = sid("rhymeText"), note = sid("cornerNote"), cap = document.getElementById("captionWrap");
+    if (cap) cap.after(sid("story"));
+    storyHint = () => { sid("storyHint").textContent = photos.length ? "This is exactly how it will print. Blankets with a rhyme are printed tall." : "Shown with one of our photos. Add yours above to see it on your blanket."; };
+    sid("rhymeOn").addEventListener("change", e => { sid("rhymeBox").hidden = !e.target.checked; if (e.target.checked) { onjjemGa("event", "blanket_rhyme_open"); names.focus({ preventScroll: true }); } storyLater(); });
+    async function write() {
+      if (!names.value.trim()) { msg.textContent = "Type a name or two first, like Nana and Leo."; names.focus(); return; }
+      go.disabled = true; msg.textContent = "Writing your rhyme…";
+      try {
+        const lines = await ONJJEM_STORY.rhyme(names.value, text.value);
+        text.value = lines.join("\n"); sid("rhymeEdit").hidden = false; msg.textContent = ""; go.textContent = "Try another rhyme"; onjjemGa("event", "blanket_rhyme");
+        storyHint(); await (photos.length ? refreshPhoto() : storyExample());
+      } catch (e) { msg.textContent = (e && e.say) || "That didn't work. Please try again."; }
+      go.disabled = false;
+    }
+    go.addEventListener("click", write);
+    names.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); write(); } });
+    text.addEventListener("input", storyLater);
+    note.addEventListener("input", () => { const left = 90 - note.value.length; sid("noteLeft").textContent = left < 31 ? left + (left === 1 ? " letter left." : " letters left.") : ""; storyLater(); });
+    note.addEventListener("change", () => { if (note.value.trim()) onjjemGa("event", "blanket_note"); });
+    if (new URLSearchParams(location.search).get("rhyme")) { sid("rhymeOn").checked = true; sid("rhymeBox").hidden = false; }
+  }
+
   let afterPhoto = () => {};
   async function refreshPhoto() {
+    const turn = ++storyTurn, latest = () => !story || turn === storyTurn;
+    if (story) storyHint();
     const o0 = opts[selected];
-    orientWrap.style.display = photos.length && o0.orient && !o0.wrap && o0.ratio && o0.ratio[0] !== o0.ratio[1] ? "block" : "none";
+    orientWrap.style.display = photos.length && o0.orient && !o0.wrap && o0.ratio && o0.ratio[0] !== o0.ratio[1] && !(o0.blanket && rhymeLines().length) ? "block" : "none";
     document.querySelectorAll(".orientBtn").forEach(x => x.style.borderColor = x.dataset.o === orient ? "var(--gold)" : "");
     if (!photos.length) document.getElementById("captionWrap").style.display = "none";
-    if (!photos.length) { photo = null; box.classList.remove("has-photo"); box.innerHTML = emptyBox(); showCartoonBtn(); afterPhoto(); return; }
+    if (!photos.length) { photo = null; box.classList.remove("has-photo", "on-blanket"); box.innerHTML = emptyBox(); showCartoonBtn(); afterPhoto(); storyExample(); return; }
     if (isMulti() && (photos.length > 1 || opts[selected].jemzi)) {
       box.innerHTML = `<div class="u-text">${opts[selected].jemzi ? "Jemzi is arranging your photos…" : "Building your collage…"}</div>`;
       photo = opts[selected].jemzi ? await ONJJEM_buildJemzi(photos.slice(0, opts[selected].multi), opts[selected].jemzi === "xmas") : await ONJJEM_buildCollage(photos.slice(0, opts[selected].multi), opts[selected].ratio);
@@ -1155,10 +1255,13 @@ function ONJJEM_renderLanding(P) {
     if (opts[selected].hideJemzi && photo) photo = await ONJJEM_hideJemzi(photo, opts[selected].ratio);
     const n = isMulti() ? Math.min(photos.length, opts[selected].multi) : 1;
     box.classList.add("has-photo");
-    document.getElementById("captionWrap").style.display = isTextDesign ? "none" : "block";
+    document.getElementById("captionWrap").style.display = isTextDesign || (opts[selected].blanket && (painted() || rhymeLines().length)) ? "none" : "block";
     if (!orient) { const im = await ONJJEM_loadImg(photo); orient = im.width > im.height ? "landscape" : "portrait"; document.querySelectorAll(".orientBtn").forEach(x => x.style.borderColor = x.dataset.o === orient ? "var(--gold)" : ""); }
-    const shown = await finalize(photo, isTextDesign ? "" : capText.value, false);
     const o1 = opts[selected];
+    if (story) document.querySelectorAll(".capPos").forEach(b => b.style.display = o1.blanket && noteText() ? "none" : ""); // the note has the bottom corner, so words go at the top
+    const shown = painted() && earlyOk() ? early.previewSrc : await finalize(photo, isTextDesign ? "" : capText.value, false);
+    if (!latest()) return;
+    box.classList.toggle("on-blanket", !!o1.blanket);
     const label = o1.wrap ? "This wraps around your " + (P.wrapWord || "mug") + " (your picture shows on both sides)" : (o1.ratio ? "This is exactly how it will print" : "Tap to change");
     box.innerHTML = `<img class="u-preview" src="${shown}" alt="Your photo" style="${o1.wrap ? "max-height:140px" : ""}${P.round ? ";border-radius:50%" : ""}"><div class="u-text">✓ ${isPresetDesign ? "Design chosen" : (n > 1 ? n + " photos added" : "Photo added")}</div><div class="u-hint">${label}${P.designsOnly || label === "Tap to change" ? "" : " · tap to change"}</div>`;
     applySwatch();
@@ -1185,10 +1288,10 @@ function ONJJEM_renderLanding(P) {
       box.insertAdjacentElement("afterend", cartoonBtn);
       cartoonBtn.addEventListener("click", async () => {
         if (!photo) { quickMode = true; onjjemGa("event", "quick_cartoon_click", { where: "gift_page" }); input.click(); return; } // choose a photo, then straight to the cartoon
-        if (earlyOk()) { early = null; await refreshPhoto(); return; }
+        if (earlyOk()) { if (early.two) { photos = []; orient = null; } early = null; await refreshPhoto(); return; }
         const forPhoto = photos[0];
         ONJJEM_quickCartoon(photo, async r => {
-          early = { forPhoto, previewId: r.previewId, previewSrc: r.previewSrc };
+          early = { forPhoto, previewId: r.previewId, previewSrc: r.previewSrc, kind: r.kind };
           await refreshPhoto();
           box.scrollIntoView({ behavior: "smooth", block: "center" });
         });
@@ -1199,15 +1302,15 @@ function ONJJEM_renderLanding(P) {
     cartoonBtn.style.display = can ? "" : "none";
     if (!can) return;
     if (earlyOk()) {
-      box.innerHTML = `<img class="u-preview" src="${early.previewSrc}" alt="Your cartoon"><div class="u-text">✓ Your cartoon is on your gift</div><div class="u-hint">The preview mark won't be printed · tap to change photo</div>`;
+      box.innerHTML = `<img class="u-preview" src="${early.previewSrc}" alt="Your cartoon"><div class="u-text">✓ Your ${painted() ? "painting" : "cartoon"} is on your gift</div><div class="u-hint">The preview mark won't be printed · tap to change photo</div>`;
       // Show the cartoon on the actual gift (wrapping paper, mug, print…), not just the cartoon on its own.
-      const shownFor = early.previewSrc;
+      const shownFor = early.previewSrc, now = storyTurn, latestNow = () => !story || now === storyTurn;
       finalize(shownFor, isTextDesign ? "" : capText.value, false).then(img => {
         const el = box.querySelector("img.u-preview");
-        if (el && earlyOk() && early.previewSrc === shownFor) { el.src = img; if (opts[selected].wrap) el.style.maxHeight = "140px"; if (P.round) el.style.borderRadius = "50%"; }
+        if (el && earlyOk() && early.previewSrc === shownFor && latestNow()) { el.src = img; if (opts[selected].wrap) el.style.maxHeight = "140px"; if (P.round) el.style.borderRadius = "50%"; }
       }).catch(() => {});
       cartoonBtn.className = "buy-link";
-      cartoonBtn.textContent = "Use my original photo instead";
+      cartoonBtn.textContent = early.two ? "Take this picture off" : "Use my original photo instead";
     } else {
       const fee = cartoonFee();
       cartoonBtn.className = "bb bb-cartoon"; cartoonBtn.style.marginTop = ".9rem";
@@ -1238,7 +1341,8 @@ function ONJJEM_renderLanding(P) {
       if (!pc || !pc.photo || !P.cartoon || P.designsOnly) return;
       sessionStorage.removeItem("onjjem_pending_cartoon");
       photos = [pc.photo];
-      if (pc.previewId && pc.previewSrc) early = { forPhoto: photos[0], previewId: pc.previewId, previewSrc: pc.previewSrc };
+      if (pc.previewId && pc.previewSrc) early = { forPhoto: photos[0], previewId: pc.previewId, previewSrc: pc.previewSrc, kind: pc.kind, two: pc.two };
+      else photoKind = pc.kind || "";
       await refreshPhoto();
       box.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (e) {}
@@ -1274,7 +1378,7 @@ function ONJJEM_renderLanding(P) {
       const max = isMulti() ? opts[selected].multi : 1;
       if (files.length > max) status.textContent = `We've used your first ${max} photos.`;
       photos = await Promise.all(files.slice(0, max).map(ONJJEM_readPhoto));
-      orient = null;
+      orient = null; photoKind = "";
       await refreshPhoto();
       input.value = "";
       if (quickMode) {
@@ -1318,10 +1422,16 @@ function ONJJEM_renderLanding(P) {
     if (earlyOk()) {
       const e = early;
       status.style.color = "var(--muted)";
-      status.textContent = "Preparing your cartoon…";
-      ONJJEM_finalCartoon(photo, e.previewId)
+      status.textContent = `Preparing your ${painted() ? "painting" : "cartoon"}…`;
+      ONJJEM_finalCartoon(photo, e.previewId, e.kind === "storybook")
         .then(c => { status.textContent = ""; then({ addCartoon: true, confirmedCartoonBase64: c }); })
-        .catch(() => { status.textContent = ""; then({ addCartoon: true }); });
+        .catch(err => {
+          status.textContent = "";
+          if (e.kind !== "storybook") { then({ addCartoon: true }); return; }
+          ONJJEM_payWait(false); // a painting can't be made again from here, so never print something else in its place
+          status.textContent = err && err.expired ? "Your painting has timed out. Please make it again (it's free), then add it to your gift." : "We couldn't fetch your painting. Please try again in a moment.";
+          status.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
       return;
     }
     const collage = isMulti() && photos.length > 1; // cartoons are for single photos
@@ -1346,7 +1456,7 @@ function ONJJEM_renderLanding(P) {
       then(null);
     }
   }
-  buyBtn.addEventListener("click", () => { if (photo && chosen() && confirmOk() && !(opts[selected].jemzi || opts[selected].hideJemzi)) ONJJEM_payWait(true, earlyOk() ? "Preparing your cartoon…" : "Opening secure checkout…"); startFlow(checkout); });
+  buyBtn.addEventListener("click", () => { if (photo && chosen() && confirmOk() && !(opts[selected].jemzi || opts[selected].hideJemzi)) ONJJEM_payWait(true, earlyOk() ? `Preparing your ${painted() ? "painting" : "cartoon"}…` : "Opening secure checkout…"); startFlow(checkout); });
   basketBtn.addEventListener("click", () => startFlow(addToBasket));
 
   // Make the exact print file for this gift and put it in the basket.
@@ -1372,7 +1482,7 @@ function ONJJEM_renderLanding(P) {
         cartoon = true;
       }
       let print = await finalize(source, words, true);
-      print = P.pngMaxPx ? await ONJJEM_toPng(print, P.pngMaxPx) : await ONJJEM_limitSize(print, 2600);
+      print = P.pngMaxPx ? await ONJJEM_toPng(print, P.pngMaxPx) : await ONJJEM_limitSize(print, o.blanket ? 4200 : 2600);
       const preview = await finalize(source, words, false);
       // Mugs print a wide wrap (photo on both sides, blurred middle): show the picture itself in the basket, not the squashed wrap.
       const thumb = await ONJJEM_limitSize(o.wrap ? source : preview, 240);
@@ -1382,7 +1492,8 @@ function ONJJEM_renderLanding(P) {
       // UK: offer a matching mug with the same picture on wall art, blankets and cushions.
       let mugOffer = null;
       if (!ONJJEM_isUS() && /^(H-BLA|canvas|cushion|hanger|art-print|poster|CLASSIC-POST)/.test(String(o.sku || ""))) {
-        mugOffer = { photo: await ONJJEM_limitSize(source, 2000), thumb };
+        // Laid out to go round the mug, like our other mugs. (On its own the photo would be cut down to a strip.)
+        mugOffer = { photo: await ONJJEM_mugWrap(await ONJJEM_limitSize(source, 2000), 2.4, painted()), thumb: await ONJJEM_limitSize(source, 240) };
       }
       ONJJEM_showAddedToast(thumb, o.name, mugOffer, o.sku);
     } catch (err) {
@@ -1403,15 +1514,16 @@ function ONJJEM_renderLanding(P) {
     ONJJEM_payWait(true, "Opening secure checkout…");
     try {
       const words = isTextDesign ? "" : capText.value;
-      let finalPhoto = await finalize(photo, words, true);
       const extra = Object.assign({}, cartoonOpts || {});
+      let finalPhoto = painted() && extra.confirmedCartoonBase64 ? null : await finalize(photo, words, true);
       if (extra.confirmedCartoonBase64) {
         // Show the customer the exact cartoon that will be printed, with their words.
         const cartoonUrl = extra.confirmedCartoonBase64.startsWith("data:") ? extra.confirmedCartoonBase64 : "data:image/png;base64," + extra.confirmedCartoonBase64;
         const finalCartoon = await finalize(cartoonUrl, words, true);
         extra.confirmedCartoonBase64 = P.pngMaxPx ? await ONJJEM_toPng(finalCartoon, P.pngMaxPx) : finalCartoon;
-        box.innerHTML = `<img class="u-preview" src="${await finalize(cartoonUrl, words, false)}" alt="Your cartoon"><div class="u-text">✓ Cartoon added — this is what we'll print</div>`;
+        box.innerHTML = `<img class="u-preview" src="${await finalize(cartoonUrl, words, false)}" alt="Your ${painted() ? "painting" : "cartoon"}"><div class="u-text">✓ ${painted() ? "Painting" : "Cartoon"} added — this is what we'll print</div>`;
       }
+      if (!finalPhoto) finalPhoto = extra.confirmedCartoonBase64; // a painting of two photos has no single photo behind it
       const photoToSend = P.pngMaxPx ? await ONJJEM_toPng(finalPhoto, P.pngMaxPx) : finalPhoto;
       const res = await fetch(`${API_BASE}/api/stripe/checkout`, {
         method: "POST",
@@ -1491,6 +1603,7 @@ function ONJJEM_renderLanding(P) {
         const cartoonUrl = extra.confirmedCartoonBase64.startsWith("data:") ? extra.confirmedCartoonBase64 : "data:image/png;base64," + extra.confirmedCartoonBase64;
         const finalCartoon = await finalize(cartoonUrl, words, true);
         payload.confirmedCartoonBase64 = P.pngMaxPx ? await ONJJEM_toPng(finalCartoon, P.pngMaxPx) : finalCartoon;
+        if (painted()) payload.photoBase64 = payload.confirmedCartoonBase64;
       }
       const res = await fetch(`${API_BASE}/api/photo-later/${addTok}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));

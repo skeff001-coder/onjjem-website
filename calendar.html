@@ -72,6 +72,22 @@
   .slot.has .x { display:block; }
   .slot .warn { position:absolute; bottom:5px; right:6px; background:#e2a03b; color:#1a1a1a; font-size:.65rem; font-weight:800; padding:1px 6px; border-radius:8px; display:none; }
   .slot.lowres .warn { display:block; }
+  .slot .pst { position:absolute; left:6px; top:6px; background:rgba(0,0,0,.66); color:#fff; font-size:.72rem; font-weight:600; padding:2px 7px; border-radius:8px; }
+  .slot .pst:empty { display:none; }
+  .modes { display:grid; gap:.5rem; margin:.2rem 0 .7rem; }
+  @media (min-width:620px) { .modes { grid-template-columns:1fr 1fr; } }
+  .modes[hidden] { display:none; }
+  .mode { text-align:left; padding:.75rem .85rem; border-radius:12px; border:1.5px solid #cfcac3; background:#fff; color:#1a1a1a; font:inherit; font-weight:700; line-height:1.35; cursor:pointer; }
+  .mode small { display:block; font-weight:400; font-size:.85rem; color:#6b6b6b; margin-top:2px; }
+  .mode.on { border-color:#1c1c1e; box-shadow:inset 0 0 0 1px #1c1c1e; }
+  .cap { margin-top:12px; }
+  .cap[hidden] { display:none; }
+  .cap label { display:block; font-weight:700; margin-bottom:.35rem; }
+  .cap-row { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .cap-row input { flex:1 1 100%; min-width:0; padding:.65rem .75rem; border:1.5px solid #cfcac3; border-radius:10px; background:#fff; color:#1a1a1a; font:inherit; font-size:1rem; }
+  @media (min-width:620px) { .cap-row input { flex:1 1 auto; } }
+  .cap-row button { padding:.65rem .8rem; border-radius:10px; border:1.5px solid #1c1c1e; background:#fff; color:#1c1c1e; font:inherit; font-weight:700; white-space:nowrap; cursor:pointer; }
+  .cap-hint { margin:.4rem 0 0; font-size:.86rem; line-height:1.45; color:var(--muted); }
   .count { font-weight:700; margin:.2rem 0 .8rem; }
   .msg { margin-top:10px; font-weight:700; min-height:1.4em; }
   .faq details { border-bottom:1px solid var(--line); padding:.8rem 0; }
@@ -130,11 +146,21 @@
         <div class="mock-label" id="mockLabel">2027</div>
       </div>
       <div class="mock-tabs" id="mockTabs"></div>
+      <div class="cap" id="capWrap" hidden>
+        <label for="capInput" id="capLabel">Words for January</label>
+        <div class="cap-row"><input id="capInput" type="text" maxlength="120" autocomplete="off" data-clarity-mask="true"><button type="button" id="capAlt">Suggest another</button></div>
+        <p class="cap-hint">Printed across the top of this month's picture. Change the words, or tap Suggest another.</p>
+      </div>
     </div>
   </section>
 
   <section class="box" id="make">
     <h2>Make your calendar</h2>
+    <div class="modes" id="modes" role="group" aria-label="Calendar style">
+      <button type="button" class="mode on" id="modeClassic" aria-pressed="true">Classic Photo Calendar</button>
+      <button type="button" class="mode" id="modeDiary" aria-pressed="false">Pet's Secret Diary Edition <small>(Illustrated + Funny Pet Captions)</small></button>
+    </div>
+    <p class="hint" id="modeHint">Your photos, as they are.</p>
     <p class="hint">Add up to 13 photos: one for the cover and one for each month. Got fewer? No problem, we'll repeat them across the year. Landscape (sideways) photos fit best.</p>
     <div class="grid" id="grid"></div>
     <p class="count" id="count">0 of 13 photos added</p>
@@ -165,6 +191,7 @@
   <p style="margin-top:.6rem">ONJJEM · UK family business</p>
 </footer>
 
+<script src="/story.js?v=2"></script>
 <script>
 (function(){
   var US = window.ONJJEM_REGION === "us";
@@ -173,6 +200,25 @@
   var SHORT = ["Cover","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var photos = new Array(13).fill(null); // {data, w, h}
   var current = 0, pickFor = -1;
+
+  // Pet's Secret Diary: each picture is painted once (a free preview), then it's the same picture that prints.
+  // The month's words go across the top of its page. Three ready-written lines per month; the customer can change them.
+  var mode = "classic", caps = new Array(13).fill(""), capPick = new Array(13).fill(0), paintBusy = 0, paintQ = [], diaryTok = 0, capT = 0;
+  var DIARY = [
+    [],
+    ["Still waiting for the sausage that fell off the plate last Tuesday.", "New year, same plan: the warmest spot on the sofa, every single day.", "I have made one resolution this year, and it is to be extra cute at breakfast."],
+    ["Cold outside, but my favourite windowsill is toasty and all mine.", "Love is a warm lap, a long cuddle and one sock left lying around.", "I'm not saying I'm the best one in the house, but I am the cutest."],
+    ["Spring has sprung, and the mud has come indoors on my paws.", "The birds in the hedge are teasing me again, so I'm keeping watch from the window.", "Longer days, so I've found a brand-new sunny spot to sleep in."],
+    ["April showers mean a bath I never asked for, and I'm not happy about it.", "Warm sunshine on the lawn, and I have never looked so relaxed.", "The garden gate is open, so I'm personally inspecting every corner of it."],
+    ["Long evenings, open windows and a brand-new smell every few minutes.", "I've had three naps today, and I'm planning at least two more.", "Summer is coming, so I'm already practising my very best please face."],
+    ["Summer's here, so I've claimed the coolest spot on the kitchen floor.", "Heatwave report: I'm lying flat and I refuse to move for anybody.", "Ice cream is for humans only, despite my very serious request."],
+    ["Fireworks sound scary, so I'm under the bed, supervising from there.", "Holiday time means new smells, new rooms and a whole lot of fuss.", "Long grass, warm sun and my favourite toy. It's been a perfect July."],
+    ["The grass has gone crispy, but my tummy still finds the flattest spot.", "Garden picnic: I'm not begging, I'm just sitting very close to your sandwich.", "Summer is nearly over, and I haven't finished my nap yet."],
+    ["Autumn leaves to chase, and I'm definitely winning.", "Back to routine, which means I'm back on my favourite chair.", "The first cool morning, and my extra blanket is calling my name."],
+    ["Falling leaves, and a very brave nose peeking out of the back door.", "Darker evenings mean more snuggles on the sofa, and I'm the expert.", "Crunchy leaves, cosy blankets and the nicest smells in the whole park."],
+    ["Cold mornings, warm blankets, and the best seat in the house is all mine.", "Rain on the window, and I'm the only one who wants to stay in.", "Wrapped up warm, I'm the best-dressed one in the house. Obviously."],
+    ["Frosty mornings, cold paws and a bed that is definitely mine.", "The shortest days mean the longest naps, and I'm a professional.", "Another year of being spoilt, and I'm not planning on stopping."]
+  ];
 
   if (US) {
     document.getElementById("priceTxt").textContent = "$27.99";
@@ -190,9 +236,10 @@
   MONTHS.forEach(function(m, i){
     var d = document.createElement("div");
     d.className = "slot" + (i === 0 ? " cover" : "");
-    d.innerHTML = '<span class="plus">+</span><span class="warn">LOW RES</span><span class="lbl">' + (i === 0 ? "Cover" : SHORT[i]) + '</span><button class="x" type="button" aria-label="Remove">×</button>';
+    d.innerHTML = '<span class="plus">+</span><span class="warn">LOW RES</span><span class="pst"></span><span class="lbl">' + (i === 0 ? "Cover" : SHORT[i]) + '</span><button class="x" type="button" aria-label="Remove">×</button>';
     d.addEventListener("click", function(e){
       if (e.target.classList.contains("x")) { photos[i] = null; render(); return; }
+      if (mode === "diary" && photos[i] && photos[i].lookFailed) { retryLook(photos[i]); return; }
       pickFor = i; document.getElementById("single").click();
     });
     grid.appendChild(d);
@@ -246,10 +293,89 @@
 
   function renderMock() {
     var p = pageSource(current), el = document.getElementById("mockPhoto");
-    el.style.backgroundImage = p ? "url(" + p.data + ")" : "";
-    el.textContent = p ? "" : "Your photo here 📸"; el.classList.toggle("sample", !p);
     document.getElementById("mockLabel").textContent = current === 0 ? "2027" : MONTHS[current].toUpperCase() + " 2027";
     Array.prototype.forEach.call(tabs.children, function(b, i){ b.classList.toggle("on", i === current); });
+    capWrapSync();
+    if (mode === "diary" && p) { showDiaryPreview(current); return; }
+    el.style.backgroundImage = p ? "url(" + p.data + ")" : "";
+    el.textContent = p ? "" : "Your photo here 📸"; el.classList.toggle("sample", !p);
+  }
+
+  // The month as it will print: the painting, with the words across the top (the cover has none).
+  async function showDiaryPreview(i) {
+    var tok = ++diaryTok, p = pageSource(i), el = document.getElementById("mockPhoto");
+    if (!p) return;
+    el.textContent = ""; el.classList.remove("sample");
+    if (!p.lookSrc) { el.style.backgroundImage = "url(" + p.data + ")"; return; } // still painting: the photo for now
+    var c = await ONJJEM_STORY.diaryPreview(p.lookSrc, i === 0 ? "" : caps[i], 1200);
+    if (tok !== diaryTok) return;
+    el.style.backgroundImage = "url(" + c.toDataURL("image/jpeg", 0.92) + ")";
+  }
+
+  function capWrapSync() {
+    var w = document.getElementById("capWrap"), show = mode === "diary" && current > 0 && !!pageSource(current);
+    w.hidden = !show;
+    if (!show) return;
+    document.getElementById("capLabel").textContent = "Words for " + MONTHS[current];
+    var inp = document.getElementById("capInput");
+    if (document.activeElement !== inp) inp.value = caps[current];
+  }
+  document.getElementById("capInput").addEventListener("input", function(){
+    caps[current] = this.value.slice(0, 120);
+    clearTimeout(capT); capT = setTimeout(renderMock, 150);
+  });
+  document.getElementById("capAlt").addEventListener("click", function(){
+    var list = DIARY[current];
+    capPick[current] = (capPick[current] + 1) % list.length;
+    caps[current] = list[capPick[current]];
+    renderMock();
+  });
+  tabs.addEventListener("click", function(){ capWrapSync(); });
+
+  // ── Classic or Pet's Secret Diary ──
+  function setMode(m) {
+    mode = m;
+    document.getElementById("modeClassic").classList.toggle("on", m === "classic");
+    document.getElementById("modeDiary").classList.toggle("on", m === "diary");
+    document.getElementById("modeClassic").setAttribute("aria-pressed", m === "classic");
+    document.getElementById("modeDiary").setAttribute("aria-pressed", m === "diary");
+    document.getElementById("modeHint").textContent = m === "diary"
+      ? "Each picture is hand-painted in our storybook style, and the month's words go across the top. The free preview is the picture you get."
+      : "Your photos, as they are.";
+    if (m === "diary") {
+      for (var i = 1; i < 13; i++) if (!caps[i]) caps[i] = DIARY[i][capPick[i]];
+      queueLooks();
+    }
+    render();
+  }
+  document.getElementById("modeClassic").addEventListener("click", function(){ setMode("classic"); });
+  document.getElementById("modeDiary").addEventListener("click", function(){ setMode("diary"); });
+  // The style switch is on trial too: only on for people who opened the page with ?try=new (see story.js).
+  if (US || !window.ONJJEM_NEW) document.getElementById("modes").hidden = true;
+
+  // Each photo is painted once (two at a time), however many months it prints on.
+  function queueLooks() {
+    photos.forEach(function(p){ if (p && !p.look && !p.queued) { p.queued = true; paintQ.push(p); } });
+    paintNext();
+  }
+  function paintNext() { while (paintBusy < 2 && paintQ.length) startPaint(paintQ.shift()); }
+  function startPaint(p) {
+    paintBusy++;
+    paintOne(p).then(function(){ paintBusy--; p.queued = false; render(); paintNext(); });
+  }
+  function retryLook(p) { p.lookFailed = null; p.queued = true; paintQ.push(p); paintNext(); render(); }
+  async function paintOne(p) {
+    p.lookFailed = null;
+    try {
+      var r = await fetch(API + "/api/calendar-look", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ base64Image: p.data, mimeType: "image/jpeg" }) });
+      var d = await r.json().catch(function(){ return {}; });
+      if (!r.ok || !d.previewId) throw new Error(d.error || "We couldn't paint that picture. Please try another photo.");
+      p.look = d.previewId; p.lookSrc = "data:" + d.mimeType + ";base64," + d.base64Image;
+    } catch (e) { p.lookFailed = (e && e.message) || "We couldn't paint that picture."; }
+  }
+  function diaryReady() {
+    for (var i = 0; i < 13; i++) { var p = pageSource(i); if (!p || !p.look) return false; }
+    return true;
   }
 
   function render() {
@@ -258,36 +384,56 @@
       var p = photos[i];
       d.classList.toggle("has", !!p);
       d.classList.toggle("lowres", !!p && Math.max(p.w, p.h) < 1400);
-      d.style.backgroundImage = p ? "url(" + p.data + ")" : "";
+      var shown = p && mode === "diary" && p.lookSrc ? p.lookSrc : (p ? p.data : null);
+      d.style.backgroundImage = shown ? "url(" + shown + ")" : "";
+      var st = d.querySelector(".pst");
+      if (st) st.textContent = !p || mode !== "diary" ? "" : p.lookFailed ? "Tap to try again" : p.look ? "" : "Painting…";
     });
     document.getElementById("count").textContent = n + " of 13 photos added" + (n && n < 13 ? " (we'll repeat them to fill the year)" : "");
     var buy = document.getElementById("buyBtn");
     buy.disabled = !n;
     var wallet = "Card"; try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) wallet = "Apple Pay or Card"; } catch (e) {}
-    buy.innerHTML = '<span><b>Buy Now</b><span class="bd"> — </span><small>' + (n ? (US ? "$27.99" : "£24.99") + ", " + wallet : "Add a photo first") + "</small></span>";
+    var waiting = mode === "diary" && n && !diaryReady();
+    buy.disabled = !n || !!waiting;
+    var failed = Array.prototype.some.call(grid.children, function(d, i){ return photos[i] && photos[i].lookFailed; });
+    var note = !n ? "Add a photo first" : waiting ? (failed ? "Tap a picture to try again" : "Painting your pictures…") : (US ? "$27.99" : "£24.99") + ", " + wallet;
+    buy.innerHTML = '<span><b>Buy Now</b><span class="bd"> — </span><small>' + note + "</small></span>";
     document.getElementById("addBtn").textContent = n ? "📸 Add more photos" : "📸 Add photos";
     renderMock();
   }
 
   document.getElementById("buyBtn").onclick = async function(){
     var btn = this, msg = document.getElementById("msg");
-    var pages = []; for (var i = 0; i < 13; i++) pages.push(pageSource(i).data);
-    btn.disabled = true; msg.style.color = "#e8c75a"; msg.textContent = "Uploading your photos… (this can take up to a minute)";
+    if (mode === "diary" && !diaryReady()) { msg.style.color = "#ffb4a8"; msg.textContent = "Please wait while we finish painting your pictures (or tap any picture that didn't paint, to try again)."; return; }
+    var diary = mode === "diary", pages = [], diaryPayload = null;
+    if (diary) {
+      var looks = [], bands = [];
+      for (var k = 0; k < 13; k++) {
+        looks.push(pageSource(k).look);
+        bands.push(k === 0 || !caps[k] ? null : (await ONJJEM_STORY.diaryBand(caps[k], 1)).toDataURL("image/jpeg", 0.93));
+      }
+      diaryPayload = { looks: looks, bands: bands };
+    } else {
+      for (var i = 0; i < 13; i++) pages.push(pageSource(i).data);
+    }
+    btn.disabled = true; msg.style.color = "#e8c75a"; msg.textContent = diary ? "Sending your calendar…" : "Uploading your photos… (this can take up to a minute)";
     try { gtag("event", "begin_checkout", { currency: US ? "USD" : "GBP", value: US ? 27.99 : 24.99, items: [{ item_id: US ? "US-CALENDAR-A4" : "calendar-a4", item_name: "2027 Photo Calendar" }] }); } catch (e) {}
     try {
       var home = location.origin + (US ? "/us/" : "/");
       var r = await fetch(API + "/api/stripe/calendar-checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ region: US ? "us" : "uk", photos: pages,
+        body: JSON.stringify({ region: US ? "us" : "uk", photos: diary ? undefined : pages, diary: diaryPayload || undefined,
           successUrl: home + "?order=success&session_id={CHECKOUT_SESSION_ID}",
           cancelUrl: location.href.split("#")[0] })
       });
       var j = await r.json().catch(function(){ return {}; });
       if (j.url) { location.href = j.url; return; }
+      if (r.status === 410 && j.expired) { photos.forEach(function(p){ if (p) { p.look = null; p.lookSrc = null; } }); queueLooks(); }
       throw new Error(j.error || "Checkout didn't start");
     } catch (err) {
       btn.disabled = false; msg.style.color = "#ffb4a8";
       msg.textContent = "Sorry, checkout didn't start (" + (err && err.message ? err.message : "connection problem") + "). Please try again, or email onjjemgifts@gmail.com.";
+      render();
     }
   };
 

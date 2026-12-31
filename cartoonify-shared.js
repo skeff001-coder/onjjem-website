@@ -4,6 +4,10 @@ function ONJJEM_xmasSeason() { return false; } // Christmas style retired 19 Dec
 (function(){try{var g=JSON.parse(localStorage.getItem('onjjem_gw')||'null');if(g&&g.email&&Date.now()<Date.parse('2026-11-30T23:59:59Z')){window.ONJJEM_CARTOON_FREE=true;window.ONJJEM_GW_EMAIL=g.email;}}catch(e){}})();
 // Bubble button styles, for pages that don't already load them through landing.css.
 (function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bb").trim()&&!document.querySelector('link[href*="bubbles.css"],link[href*="landing.css"]')){var l=document.createElement("link");l.rel="stylesheet";l.href="/bubbles.css?v=20261231a";document.head.appendChild(l)}}catch(e){}})();
+// New features on trial (Storybook, Combine 2 Photos, blanket rhymes and notes, the pet diary).
+// While this is false, only someone who has opened a page with ?try=new sees them. ?try=off hides them again.
+var ONJJEM_NEW_FOR_EVERYONE = false;
+if (window.ONJJEM_NEW === undefined) window.ONJJEM_NEW = (function () { try { var t = new URLSearchParams(location.search).get("try"); if (t === "new") localStorage.setItem("onjjem_try", "1"); if (t === "off") localStorage.removeItem("onjjem_try"); return ONJJEM_NEW_FOR_EVERYONE || localStorage.getItem("onjjem_try") === "1"; } catch (e) { return ONJJEM_NEW_FOR_EVERYONE; } })();
 // Free looks used today on this phone (each one costs us money to draw). The count never leaves the phone.
 function ONJJEM_looks(add){var k="onjjem_looks",t=new Date().toISOString().slice(0,10),o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(!o||o.day!==t)o={day:t,n:0};if(add){o.n+=1;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}return o.n}
 var ONJJEM_LOOKS_CARTOON_PAGE=3,ONJJEM_LOOKS_GIFT_PAGE=6;
@@ -276,6 +280,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
       ${ONJJEM_xmasSeason() && ps !== "christmas" ? `<button class="cartoon-btn-primary" data-s="christmas" style="width:100%;margin-top:10px">🎄 Christmas cartoon</button>` : ""}
       ${ONJJEM_bub("cartoon", ps === "halloween" ? "🎃" : ps === "christmas" ? "🎄" : "✨", ps === "halloween" ? "Halloween" : ps === "christmas" ? "Christmas" : "Classic", "Like a character in an animated film", 'data-s="' + ps + '" style="margin-top:10px"')}
       ${ps === "christmas" ? `<button class="cartoon-btn-primary" data-s="" style="width:100%;margin-top:10px">✨ Classic cartoon</button>` : ""}
+      ${window.ONJJEM_NEW ? ONJJEM_bub("cartoon", "🖌️", "Storybook", "Hand-painted in soft watercolour", 'data-s="storybook" style="margin-top:14px"') : ""}
       ${ONJJEM_bub("royal", "👑", "Royal", "Crowns, velvet robes and a palace", 'data-s="royal" style="margin-top:14px"')}
       <button class="cartoon-btn-secondary" data-s="x" style="width:100%;margin-top:16px">No thanks, keep my photo</button></div>`;
     document.body.appendChild(pick);
@@ -294,7 +299,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
   const overlay = document.createElement("div");
   overlay.className = "cartoon-preview-overlay";
   overlay.innerHTML = `<div class="cartoon-preview-card">
-      <div class="cartoon-preview-title">Making your cartoon… ✨</div>
+      <div class="cartoon-preview-title">${style === "storybook" ? "Painting your picture…" : "Making your cartoon… ✨"}</div>
       <p class="cartoon-email-note">This takes a few seconds.</p>
       <div class="cartoon-preview-loading"></div></div>`;
   document.body.appendChild(overlay);
@@ -333,7 +338,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
       }
       if (!res.ok || !data.base64Image) throw new Error("preview failed");
       const src = `data:${data.mimeType};base64,${data.base64Image}`;
-      card.innerHTML = `<div class="cartoon-preview-title">Here's your cartoon! ✨</div>
+      card.innerHTML = `<div class="cartoon-preview-title">${style === "storybook" ? "Here's your painting!" : "Here's your cartoon! ✨"}</div>
         <img class="cartoon-preview-img" src="${src}" alt="Your cartoon preview" style="display:block;margin:0 auto 12px;border-radius:12px;max-height:44vh;max-height:44svh;width:auto;max-width:100%;object-fit:contain">
         ${ONJJEM_bub("cartoon bb-main", "🎨", "Yes, use this", free ? "Free with your gift. The mark won't be printed" : "£1.99 extra. The mark won't be printed", 'data-role="use"')}
         <button class="cartoon-btn-secondary" data-role="share" style="width:100%;margin-top:16px">Share it with friends</button>
@@ -342,7 +347,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
       card.querySelector('[data-role="no"]').onclick = close;
       card.querySelector('[data-role="use"]').onclick = () => {
         close();
-        onDone({ addCartoon: true, previewId: data.previewId, previewSrc: src });
+        onDone({ addCartoon: true, previewId: data.previewId, previewSrc: src, kind: style === "storybook" ? "storybook" : "" });
         // Take the customer straight to the buy buttons, so they know what to do next.
         setTimeout(() => {
           const b = document.getElementById("basketBtn") || document.getElementById("buyBtn");
@@ -357,7 +362,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
 }
 
 // Share the preview with a small "made free at onjjem.com" strip, so friends find us.
-async function ONJJEM_shareCartoon(src) {
+async function ONJJEM_shareCartoon(src, painting) {
   try { if (typeof gtag === "function") gtag("event", "cartoon_share"); } catch (e) {}
   const site = window.ONJJEM_REGION === "us" ? "onjjem.com/us" : "onjjem.com";
   const pageUrl = location.origin + location.pathname + "?utm_source=share&utm_medium=cartoon";
@@ -372,7 +377,7 @@ async function ONJJEM_shareCartoon(src) {
   x.fillText(`Make yours at ${site}`, w / 2, img.height + strip / 2);
   const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
   const file = new File([blob], "my-cartoon.jpg", { type: "image/jpeg" });
-  const text = `Look at my cartoon! 😂 Make yours at ${site}`;
+  const text = painting ? `Look at our painting ♥ Make yours at ${site}` : `Look at my cartoon! 😂 Make yours at ${site}`;
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text, url: pageUrl }); return; }
     if (navigator.share) { await navigator.share({ text, url: pageUrl }); return; }
@@ -381,9 +386,10 @@ async function ONJJEM_shareCartoon(src) {
 }
 
 // The full-quality (unwatermarked) version of a preview, made at checkout time.
-async function ONJJEM_finalCartoon(photoBase64, previewId) {
-  const r = await fetch(`${API_BASE}/api/cartoonify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ base64Image: photoBase64, mimeType: ONJJEM_toDataUrlParts(photoBase64), watermark: false, style: window.ONJJEM_LAST_STYLE || window.ONJJEM_CARTOON_STYLE || undefined, previewId }) });
+// exact = only the picture they saw will do (paintings made from two photos can't be made again from one).
+async function ONJJEM_finalCartoon(photoBase64, previewId, exact) {
+  const r = await fetch(`${API_BASE}/api/cartoonify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ base64Image: photoBase64, mimeType: ONJJEM_toDataUrlParts(photoBase64), watermark: false, style: window.ONJJEM_LAST_STYLE || window.ONJJEM_CARTOON_STYLE || undefined, previewId, exact: exact || undefined }) });
   const d = await r.json();
-  if (!r.ok || !d.base64Image) throw new Error("the cartoon couldn't be prepared");
+  if (!r.ok || !d.base64Image) throw Object.assign(new Error("the cartoon couldn't be prepared"), { expired: !!d.expired });
   return d.base64Image;
 }
