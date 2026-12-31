@@ -6,7 +6,7 @@ function ONJJEM_xmasSeason() { return false; } // Christmas style retired 19 Dec
 (function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bb").trim()&&!document.querySelector('link[href*="bubbles.css"],link[href*="landing.css"]')){var l=document.createElement("link");l.rel="stylesheet";l.href="/bubbles.css?v=20261231a";document.head.appendChild(l)}}catch(e){}})();
 // New features on trial (Storybook, Combine 2 Photos, blanket rhymes and notes, the pet diary).
 // While this is false, only someone who has opened a page with ?try=new sees them. ?try=off hides them again.
-var ONJJEM_NEW_FOR_EVERYONE = false;
+var ONJJEM_NEW_FOR_EVERYONE = true;
 if (window.ONJJEM_NEW === undefined) window.ONJJEM_NEW = (function () { try { var t = new URLSearchParams(location.search).get("try"); if (t === "new") localStorage.setItem("onjjem_try", "1"); if (t === "off") localStorage.removeItem("onjjem_try"); return ONJJEM_NEW_FOR_EVERYONE || localStorage.getItem("onjjem_try") === "1"; } catch (e) { return ONJJEM_NEW_FOR_EVERYONE; } })();
 // Free looks used today on this phone (each one costs us money to draw). The count never leaves the phone.
 function ONJJEM_looks(add){var k="onjjem_looks",t=new Date().toISOString().slice(0,10),o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(!o||o.day!==t)o={day:t,n:0};if(add){o.n+=1;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}return o.n}

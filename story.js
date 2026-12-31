@@ -1,6 +1,6 @@
 // New features on trial: on for anyone who opens a page with ?try=new (on that phone until ?try=off), and for everyone
 // once ONJJEM_NEW_FOR_EVERYONE is switched to true. landing.js and cartoonify-shared.js use the same switch.
-var ONJJEM_NEW_FOR_EVERYONE = false;
+var ONJJEM_NEW_FOR_EVERYONE = true;
 if (window.ONJJEM_NEW === undefined) window.ONJJEM_NEW = (function () { try { var t = new URLSearchParams(location.search).get("try"); if (t === "new") localStorage.setItem("onjjem_try", "1"); if (t === "off") localStorage.removeItem("onjjem_try"); return ONJJEM_NEW_FOR_EVERYONE || localStorage.getItem("onjjem_try") === "1"; } catch (e) { return ONJJEM_NEW_FOR_EVERYONE; } })();
 
 // Storybook words and pictures: the bedtime rhyme and Hidden Corner note on blankets, and the pet diary

@@ -883,7 +883,7 @@ function ONJJEM_openTextMaker(aspect, onDone) {
 
 // New features on trial. While this is false, only someone who has opened a page with ?try=new sees them.
 // (cartoonify-shared.js has the same switch, for the cartoon page.)
-var ONJJEM_NEW_FOR_EVERYONE = false;
+var ONJJEM_NEW_FOR_EVERYONE = true;
 if (window.ONJJEM_NEW === undefined) window.ONJJEM_NEW = (function () { try { var t = new URLSearchParams(location.search).get("try"); if (t === "new") localStorage.setItem("onjjem_try", "1"); if (t === "off") localStorage.removeItem("onjjem_try"); return ONJJEM_NEW_FOR_EVERYONE || localStorage.getItem("onjjem_try") === "1"; } catch (e) { return ONJJEM_NEW_FOR_EVERYONE; } })();
 
 function ONJJEM_renderLanding(P) {
