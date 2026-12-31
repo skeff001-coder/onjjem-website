@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "uk": {
+  "notice": null,
+  "hero": {
+   "img": "front.jpg",
+   "title": "Turn your favourite photos\ninto luxury keepsakes",
+   "text": "Canvases, blankets, mugs and more.\nPrinted in the UK."
+  },
+  "cartoon": {
+   "title": "Your photo,\nas a cartoon",
+   "button": "Cartoon my photo",
+   "note": "Preview free"
+  },
+  "tiles": [
+   {
+    "name": "Canvases",
+    "from": "From £19.99",
+    "url": "https://onjjem.com/canvas",
+    "img": "canvas.jpg"
+   },
+   {
+    "name": "Blankets",
+    "from": "From £49.99",
+    "url": "https://onjjem.com/blanket",
+    "img": "blanket.jpg"
+   },
+   {
+    "name": "Mugs & bottles",
+    "from": "From £12.99",
+    "url": "https://onjjem.com/shop-mugs",
+    "img": "drinkware.jpg"
+   },
+   {
+    "name": "Face wrapping paper",
+    "from": "£19.99",
+    "url": "https://onjjem.com/giftwrap",
+    "img": "giftwrap.jpg"
+   },
+   {
+    "name": "Cushions",
+    "from": "From £23.49",
+    "url": "https://onjjem.com/cushions",
+    "img": "cushion.jpg"
+   },
+   {
+    "name": "2027 calendars",
+    "from": "£24.99",
+    "url": "https://onjjem.com/calendar",
+    "img": "calendar.jpg"
+   },
+   {
+    "name": "Games & jigsaws",
+    "from": "From £15.99",
+    "url": "https://onjjem.com/shop-fun",
+    "img": "jigsaw.jpg"
+   },
+   {
+    "name": "Clothing",
+    "from": "From £15.99",
+    "url": "https://onjjem.com/shop-jumpers",
+    "img": "apparel.jpg"
+   },
+   {
+    "name": "Phone cases",
+    "from": "From £17.99",
+    "url": "https://onjjem.com/phone-case",
+    "img": "phone-case.jpg"
+   },
+   {
+    "name": "Pets",
+    "from": "From £12.99",
+    "url": "https://onjjem.com/shop-pets",
+    "img": "pets.jpg"
+   },
+   {
+    "name": "Posters",
+    "from": "From £15.49",
+    "url": "https://onjjem.com/shop-posters",
+    "img": "posters.jpg"
+   },
+   {
+    "name": "Wall murals",
+    "from": "From £15.49",
+    "url": "https://onjjem.com/shop-wall-murals",
+    "img": "murals.jpg"
+   },
+   {
+    "name": "Home & kitchen",
+    "from": "From £7.49",
+    "url": "https://onjjem.com/shop-home",
+    "img": "kitchen.jpg"
+   },
+   {
+    "name": "Cards & stationery",
+    "from": "From £3.99",
+    "url": "https://onjjem.com/shop-stationery",
+    "img": "cards.jpg"
+   },
+   {
+    "name": "Hanging wall art",
+    "from": "From £24.99",
+    "url": "https://onjjem.com/poster-hanger",
+    "img": "hanging.jpg"
+   },
+   {
+    "name": "Tattoos & badges",
+    "from": "From £6.99",
+    "url": "https://onjjem.com/shop-tattoos",
+    "img": "tattoos.jpg"
+   }
+  ],
+  "feature": {
+   "img": "magic.jpg",
+   "label": "Watch it appear",
+   "title": "The Magic Reveal Mug",
+   "text": "Black when it's cold. Pour in a hot drink and your photo appears.",
+   "price": "£14.99",
+   "button": "Make a magic mug",
+   "url": "https://onjjem.com/mug"
+  },
+  "gift": {
+   "img": "ecard.jpg",
+   "title": "Gift e-cards",
+   "text": "£5 to £100 by email",
+   "url": "https://onjjem.com/gift-cards"
+  },
+  "points": [
+   {
+    "icon": "cube-outline",
+    "text": "Free UK delivery"
+   },
+   {
+    "icon": "eye-outline",
+    "text": "See it first"
+   },
+   {
+    "icon": "lock-closed-outline",
+    "text": "Secure checkout"
+   }
+  ],
+  "reviews": [
+   {
+    "name": "Louise",
+    "bought": "Blanket and wrapping paper",
+    "text": "Easy to order from, fast delivery and great quality."
+   },
+   {
+    "name": "Worz",
+    "bought": "Personalised gifts",
+    "text": "Very professional, fast and friendly. Would recommend to anyone."
+   },
+   {
+    "name": "Lee Jones",
+    "bought": "Personalised gift",
+    "text": "Brilliant product... & well worth the money."
+   }
+  ]
+ },
+ "us": {
+  "notice": null,
+  "hero": {
+   "img": "us-front.jpg",
+   "title": "Your photo on a gift\nthey'll love",
+   "text": "Mugs, blankets, wall art and more.\nMade to order in the USA."
+  },
+  "cartoon": {
+   "title": "Your photo,\nas a cartoon",
+   "button": "Cartoon my photo",
+   "note": "Preview free"
+  },
+  "tiles": [
+   {
+    "name": "Photo mugs",
+    "from": "From $19.99",
+    "url": "https://onjjem.com/us/mug",
+    "img": "us-mugs.jpg"
+   },
+   {
+    "name": "Photo blankets",
+    "from": "From $49.99",
+    "url": "https://onjjem.com/us/blanket",
+    "img": "blanket.jpg"
+   },
+   {
+    "name": "Wall tapestries",
+    "from": "From $44.99",
+    "url": "https://onjjem.com/us/tapestry",
+    "img": "us-tapestry.jpg"
+   },
+   {
+    "name": "Canvas prints",
+    "from": "From $64.99",
+    "url": "https://onjjem.com/us/canvas",
+    "img": "canvas.jpg"
+   },
+   {
+    "name": "Prints & posters",
+    "from": "From $19.99",
+    "url": "https://onjjem.com/us/prints",
+    "img": "posters.jpg"
+   },
+   {
+    "name": "Tees & hoodies",
+    "from": "From $24.99",
+    "url": "https://onjjem.com/us/tshirts",
+    "img": "us-tees.jpg"
+   },
+   {
+    "name": "Bedspreads",
+    "from": "From $119.99",
+    "url": "https://onjjem.com/us/bedspread",
+    "img": "us-blankets.jpg"
+   },
+   {
+    "name": "Photo golf balls",
+    "from": "From $65.99",
+    "url": "https://onjjem.com/us/golf",
+    "img": "us-golf.jpg"
+   },
+   {
+    "name": "Candles & home",
+    "url": "https://onjjem.com/us/shop-home",
+    "img": "us-home.jpg"
+   },
+   {
+    "name": "Photo cards",
+    "url": "https://onjjem.com/us/cards",
+    "img": "cards.jpg"
+   }
+  ],
+  "feature": null,
+  "gift": {
+   "img": "ecard.jpg",
+   "title": "Gift e-cards",
+   "text": "Emailed in minutes",
+   "url": "https://onjjem.com/us/gift-cards"
+  },
+  "points": [
+   {
+    "icon": "cube-outline",
+    "text": "Free US shipping"
+   },
+   {
+    "icon": "eye-outline",
+    "text": "See it first"
+   },
+   {
+    "icon": "lock-closed-outline",
+    "text": "Secure checkout"
+   }
+  ],
+  "reviews": [
+   {
+    "name": "Louise",
+    "bought": "Blanket and wrapping paper",
+    "text": "Easy to order from, fast delivery and great quality."
+   },
+   {
+    "name": "Worz",
+    "bought": "Personalised gifts",
+    "text": "Very professional, fast and friendly. Would recommend to anyone."
+   },
+   {
+    "name": "Lee Jones",
+    "bought": "Personalised gift",
+    "text": "Brilliant product... & well worth the money."
+   }
+  ]
+ }
+}
