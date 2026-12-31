@@ -274,6 +274,7 @@
       if (slot < 0) break;
       try { photos[slot] = await load(list[k]); } catch (e) { failed++; }
       render();
+      if (mode === "diary") queueLooks(); // they chose the diary before adding photos
     }
     msg.textContent = failed ? (failed + " photo" + (failed > 1 ? "s" : "") + " couldn't be opened. Please try another.") : "";
     try { gtag("event", "calendar_add_photos", { count: photos.filter(Boolean).length }); } catch (e) {}
@@ -296,8 +297,17 @@
     Array.prototype.forEach.call(tabs.children, function(b, i){ b.classList.toggle("on", i === current); });
     capWrapSync();
     if (mode === "diary" && p) { showDiaryPreview(current); return; }
+    if (mode === "diary") { showDiaryEmpty(current); return; }
     el.style.backgroundImage = p ? "url(" + p.data + ")" : "";
     el.textContent = p ? "" : "Your photo here 📸"; el.classList.toggle("sample", !p);
+  }
+
+  // No photos yet: the page as it will print, with that month's words, and a space for the painting.
+  async function showDiaryEmpty(i) {
+    var tok = ++diaryTok, el = document.getElementById("mockPhoto");
+    var c = await ONJJEM_STORY.diaryPreview(null, i === 0 ? "" : DIARY[i][capPick[i]], 1200);
+    if (tok !== diaryTok) return;
+    el.classList.remove("sample"); el.textContent = "🐾 Your pet, painted, goes here"; el.style.backgroundImage = "url(" + c.toDataURL("image/jpeg", 0.92) + ")";
   }
 
   // The month as it will print: the painting, with the words across the top (the cover has none).
@@ -339,7 +349,7 @@
     document.getElementById("modeClassic").setAttribute("aria-pressed", m === "classic");
     document.getElementById("modeDiary").setAttribute("aria-pressed", m === "diary");
     document.getElementById("modeHint").textContent = m === "diary"
-      ? "Each picture is hand-painted in our storybook style, and the month's words go across the top. The free preview is the picture you get."
+      ? "Each picture is painted in our storybook style, and the month's words go across the top. The free preview is the picture you get."
       : "Your photos, as they are.";
     if (m === "diary") {
       for (var i = 1; i < 13; i++) if (!caps[i]) caps[i] = DIARY[i][capPick[i]];
@@ -442,6 +452,12 @@
   addEventListener("scroll", onScroll, { passive: true });
 
   render();
+  // Came from "Pet's Secret Diary" on the homepage: open in that style.
+  if (!US && window.ONJJEM_NEW && /[?&]style=diary\b/.test(location.search)) {
+    document.querySelector(".hero h1").textContent = "Your pet's secret diary";
+    document.querySelector(".hero .sub").textContent = "Add photos of your pet. We paint each one in our storybook style, and every month of 2027 says what they were really thinking. A proper A4 wall calendar, posted free.";
+    current = 1; setMode("diary");
+  }
 })();
 </script>
 </body>

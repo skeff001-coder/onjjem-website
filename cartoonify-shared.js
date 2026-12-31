@@ -280,7 +280,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
       ${ONJJEM_xmasSeason() && ps !== "christmas" ? `<button class="cartoon-btn-primary" data-s="christmas" style="width:100%;margin-top:10px">🎄 Christmas cartoon</button>` : ""}
       ${ONJJEM_bub("cartoon", ps === "halloween" ? "🎃" : ps === "christmas" ? "🎄" : "✨", ps === "halloween" ? "Halloween" : ps === "christmas" ? "Christmas" : "Classic", "Like a character in an animated film", 'data-s="' + ps + '" style="margin-top:10px"')}
       ${ps === "christmas" ? `<button class="cartoon-btn-primary" data-s="" style="width:100%;margin-top:10px">✨ Classic cartoon</button>` : ""}
-      ${window.ONJJEM_NEW ? ONJJEM_bub("cartoon", "🖌️", "Storybook", "Hand-painted in soft watercolour", 'data-s="storybook" style="margin-top:14px"') : ""}
+      ${window.ONJJEM_NEW ? ONJJEM_bub("cartoon", "🖌️", "Storybook", "Like a soft watercolour painting", 'data-s="storybook" style="margin-top:14px"') : ""}
       ${ONJJEM_bub("royal", "👑", "Royal", "Crowns, velvet robes and a palace", 'data-s="royal" style="margin-top:14px"')}
       <button class="cartoon-btn-secondary" data-s="x" style="width:100%;margin-top:16px">No thanks, keep my photo</button></div>`;
     document.body.appendChild(pick);

@@ -78,6 +78,8 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 .det{display:block;margin:0 0 1.2rem}.det b span{font-weight:400;color:#5f6368}
 .det input{display:block;width:100%;min-height:50px;padding:.7rem .85rem;border:1.5px solid #cfcac3;border-radius:12px;background:#fff;color:#1a1a1a;font-family:inherit;font-size:1rem}
 .det small{display:block;margin:.45rem 0 0;font-size:.88rem;line-height:1.45;color:#5f6368}
+.m.wait img{visibility:hidden}.m.real{height:auto!important;aspect-ratio:1;display:block}.m canvas{display:block;width:100%;height:100%;animation:mkin .5s ease both}@keyframes mkin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.m canvas{animation:none}}
 .sb .m{background:#efe8dc}.sb .m img{object-fit:contain!important;background:#fbf6ec}
 .pic{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;border-radius:16px;margin:0 auto 1.2rem;background:#f7f6f4}
 .pic.small{max-height:34vh}
@@ -97,8 +99,9 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 .err{color:#b3261e;text-align:center;font-size:.95rem;margin:.7rem 0 0}.err:empty{display:none}
 #giftBox{margin:2rem 0 0;padding:1.4rem 0 0;border-top:1px solid #eceae6}#giftBox .under{margin:0 0 1rem}
 .us #giftBox{margin-top:.5rem;border:0;padding:0}
-.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.9rem 0 1.2rem}.mk.four{grid-template-columns:1fr 1fr;gap:.9rem .7rem}.mk.four .m{height:132px}
-@media(min-width:560px){.mk.four{grid-template-columns:repeat(4,1fr)}.mk.four .m{height:118px}.mk.four .m-blanket img{width:88px;height:74px}}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.9rem 0 1.2rem}.mk.four{grid-template-columns:1fr 1fr;gap:.9rem .7rem}.mk.four .m{height:auto;aspect-ratio:1}
+@media(min-width:560px){.mk.four{grid-template-columns:repeat(4,1fr)}}
+.cartoon-preview-card .mk.four{grid-template-columns:1fr 1fr}
 .mk a{text-align:center;text-decoration:none;color:#1a1a1a;font-size:.95rem;line-height:1.3}.mk small{display:block;color:#5f6368;font-size:.84rem}
 .m{height:118px;border-radius:14px;background:#efe8de;display:flex;align-items:center;justify-content:center;margin:0 0 .5rem;overflow:hidden}
 .m img{display:block;object-fit:cover}
@@ -163,7 +166,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 <section id="v-two" class="v" hidden>
   <h1 id="twoHead">Bring two photos together</h1>
   <div class="seg" role="group" aria-label="How many photos?" hidden><button type="button" data-mode="1" aria-pressed="false">1 Photo</button><button type="button" data-mode="2" aria-pressed="true">Combine 2 Photos</button></div>
-  <figure class="ex" id="twoEx"><img src="/img/home/together-example.webp" alt="A cream blanket with a painting of a grandad in a flat cap and a toddler laughing together on a garden bench, with a robin on the arm" width="1080" height="810" loading="lazy"><figcaption>An example in our hand-painted Storybook style</figcaption></figure>
+  <figure class="ex" id="twoEx"><img src="/img/home/together-example.webp" alt="A cream blanket with a painting of a grandad in a flat cap and a toddler laughing together on a garden bench, with a robin on the arm" width="1080" height="810" loading="lazy"><figcaption>An example in our Storybook style</figcaption></figure>
   <p class="tw">Bring two loved ones together in one illustration—ideal for grandparents &amp; new babies, or two pets.</p>
   <div class="slots">
     <button type="button" class="slot" data-slot="0" aria-label="Add the first photo"><i aria-hidden="true">📷</i><span>First photo</span><small>Tap to add</small></button>
@@ -186,7 +189,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
   <h2>Pick your style</h2>
   <img id="stylePic" class="pic small" alt="Your photo">
   <button type="button" class="bb bb-cartoon" data-style=""><i aria-hidden="true">✨</i><span><b>Classic</b><span class="bd"> — </span><small>Like a character in an animated film</small></span></button>
-  <button type="button" class="bb bb-cartoon" data-style="storybook" id="styleBook" hidden><i aria-hidden="true">🖌️</i><span><b>Storybook</b><span class="bd"> — </span><small>Hand-painted in soft watercolour</small></span></button>
+  <button type="button" class="bb bb-cartoon" data-style="storybook" id="styleBook" hidden><i aria-hidden="true">🖌️</i><span><b>Storybook</b><span class="bd"> — </span><small>Like a soft watercolour painting</small></span></button>
   <button type="button" class="bb bb-royal" data-style="royal"><i aria-hidden="true">👑</i><span><b>Royal</b><span class="bd"> — </span><small>Crowns, velvet robes and a palace</small></span></button>
   <button type="button" class="link" data-pick>Choose a different photo</button>
 </section>
@@ -214,7 +217,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
   </div>
   <div id="giftBox">
     <h3 id="giftHead">Or put it on a gift</h3>
-    <p class="under" id="giftNote">The cartoon is £1.99 on top. Free UK delivery.</p>
+    <p class="under" id="giftNote">The cartoon is £1.99 on top, and the watermark won't be printed. Free UK delivery.</p>
     <div class="mk" id="mocks"></div>
   </div>
   <div class="row"><button type="button" class="ghost" id="shareBtn">Share it</button><button type="button" class="ghost" data-pick id="againOne">Try another photo</button><button type="button" class="ghost" id="againTwo" hidden>Change photos or scene</button></div>
@@ -238,7 +241,8 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 </main>
 <input type="file" id="file" accept="image/*" hidden>
 <script>const API_BASE = "https://onjjem-production-5ef8.up.railway.app";</script>
-<script src="/cartoonify-shared.js?v=20261231h"></script>
+<script src="/cartoonify-shared.js?v=20261231i"></script>
+<script src="/mockups.js?v=20261231a"></script>
 <script>
 (function () {
   var Q = new URLSearchParams(location.search), US = Q.get("region") === "us", $ = function (id) { return document.getElementById(id); };
@@ -281,10 +285,22 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
       img.onerror = function () { URL.revokeObjectURL(url); bad(); }; img.src = url;
     });
   }
-  function gotPhoto(d) { S.photo = d; S.two = null; $("stylePic").src = d; show("style"); }
+  function gotPhoto(d) {
+    S.photo = d; S.two = null; $("stylePic").src = d;
+    if (book) { book = false; S.style = "storybook"; ga("event", "cartoon_style", { style: "storybook" }); return look(); }
+    show("style");
+  }
 
   // ── Combine 2 Photos ──
   var slots = [null, null], slot = null, NEW = !!window.ONJJEM_NEW, NAMES = ["first", "second"];
+  // Came from "Storybook paintings" on the homepage: show that style, and skip the style step for their first photo.
+  var book = NEW && !Q.get("mode") && Q.get("style") === "storybook";
+  if (book) (function (v) {
+    v.querySelector("h1").textContent = "Turn any photo into a painting";
+    v.querySelector(".ba").outerHTML = '<figure class="ex"><img src="/img/new/storybook.webp" alt="A watercolour painting of a grandad and a toddler laughing together on a bench, on a canvas" width="800" height="800" style="aspect-ratio:1"><figcaption>An example in our Storybook style</figcaption></figure>';
+    v.querySelector("[data-pick] i").textContent = "🖌️"; v.querySelector("[data-pick] b").textContent = "Paint my photo";
+    v.querySelectorAll(".prices span").forEach(function (x) { x.textContent = x.textContent.replace("cartoon", "painting"); });
+  })($("v-start"));
   if (NEW) { document.querySelectorAll(".seg").forEach(function (e) { e.hidden = !!packId; }); $("styleBook").hidden = $("moreTwo").hidden = false; }
   if (packId) { $("twoEx").hidden = $("twoNote").hidden = true; $("twoBack").hidden = false; }
   function openTwo() { $("twoErr").textContent = ""; show("two"); }
@@ -351,7 +367,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
     var art = painted(S.style), what = art ? "picture" : "cartoon";
     $("againOne").hidden = !!S.two; $("againTwo").hidden = !S.two;
     $("lookTitle").textContent = S.two ? "Here they are, together" : art ? "Here's your painting!" : "Here's your cartoon!"; $("lookPic").alt = "Your " + what + ", with our watermark"; $("lookPic").hidden = false; $("lookPic").src = S.previewSrc; $("giftBox").hidden = false; $("shareBtn").hidden = false;
-    if (!US) $("giftNote").textContent = "The " + what + " is £1.99 on top. Free UK delivery.";
+    if (!US) $("giftNote").textContent = "The " + what + " is £1.99 on top, and the watermark won't be printed. Free UK delivery.";
     $("keepHead").textContent = "Love it? Keep it."; $("p1").textContent = "This " + what; $("p3").textContent = "This one and 2 more photos"; $("p5").textContent = "This one and 4 more photos";
     // Hand it to whichever gift page they choose, so they don't upload again.
     try { sessionStorage.setItem("onjjem_pending_cartoon", JSON.stringify({ photo: S.photo, previewId: S.previewId, previewSrc: S.previewSrc, kind: art ? "storybook" : "", two: !!S.two })); } catch (e) { try { sessionStorage.removeItem("onjjem_pending_cartoon"); } catch (e2) {} }
@@ -370,6 +386,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
     box.innerHTML = g.map(function (x) { return '<a href="' + x[0] + '" data-g="' + x[1] + '"><div class="m m-' + x[1] + '"><img alt=""></div>' + x[2] + "<small>" + x[3] + "</small></a>"; }).join("");
     box.classList.toggle("four", g.length === 4); box.classList.toggle("sb", !!art);
     box.querySelectorAll("img").forEach(function (i) { i.src = src; });
+    if (window.ONJJEM_MOCK) ONJJEM_MOCK.show(box, src, art);
     box.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { ga("event", "cartoon_mock_click", { gift: a.getAttribute("data-g") }); }); });
   }
 
@@ -417,7 +434,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
     d.items.slice().reverse().forEach(function (i) {
       var el = document.createElement("article"); el.className = "it";
       el.innerHTML = '<img class="pic" alt="Your cartoon" loading="lazy"><button type="button" class="bb bb-main" data-a="save"><i aria-hidden="true">📲</i><span><b>Save it</b><span class="bd"> — </span><small>Full quality, no watermark</small></span></button><div class="row"><button type="button" class="ghost" data-a="gift">Put it on a gift</button>' + (i.canRedraw ? '<button type="button" class="ghost" data-a="redo">Redraw it once, free</button>' : "") + "</div>" +
-        (i.sealed ? '<p class="sealed">🔒 In a time capsule until ' + i.sealed + "</p>" : '<details class="cap"><summary><b>Send it to 2027</b> <span>Seal it in a time capsule with a secret note. We\'ll email both back to you on the day you pick.</span></summary><label>Your secret note<textarea maxlength="500" rows="3" placeholder="Remember how good tonight was?"></textarea></label><label>Open it on<input type="date"></label><button type="button" class="seal" data-a="seal">Seal it</button><p class="err" role="alert"></p></details>');
+        (i.sealed ? '<p class="sealed">🔒 In a time capsule until ' + i.sealed + "</p>" : '<details class="cap"><summary><b>' + (new Date().getFullYear() > 2026 ? "Send it to the future" : "Send it to 2027") + '</b> <span>Seal it in a time capsule with a secret note. We\'ll email both back to you on the day you pick.</span></summary><label>Your secret note<textarea maxlength="500" rows="3" placeholder="Remember how good tonight was?"></textarea></label><label>Open it on<input type="date"></label><button type="button" class="seal" data-a="seal">Seal it</button><p class="err" role="alert"></p></details>');
       el.querySelector("img").src = url(i);
       el.querySelector('[data-a="save"]').onclick = function () { save(i); };
       el.querySelector('[data-a="gift"]').onclick = function () { gift(i); };

@@ -83,10 +83,17 @@ window.PAGE = {
     ["What if something's wrong?", "Email onjjemgifts@gmail.com with a photo and we'll put it right with a replacement or refund."]
   ]
 };
+// Came from "Bedtime rhyme blankets" on the homepage: say so at the top (the rhyme box is already open for them).
+if (/[?&]rhyme=/.test(location.search)) Object.assign(window.PAGE, {
+  title: "Bedtime rhyme blankets",
+  about: "Your picture with a four line bedtime rhyme about them, and a secret note in the corner if you'd like one. Printed on soft 285gsm fleece. Machine washable at 30°C.",
+  heroImg: "/img/new/bedtime.webp",
+  heroAlt: "A cream blanket on a bed, with a painting of a grandad and a toddler and a four line rhyme under it"
+});
 </script>
 <script src="/scenic-designs.js?v=1"></script>
 <script src="/story.js?v=3"></script>
 <script src="/landing.js?v=20261231p"></script>
-<script src="/cartoonify-shared.js?v=20261231h"></script>
+<script src="/cartoonify-shared.js?v=20261231i"></script>
 </body>
 </html>
