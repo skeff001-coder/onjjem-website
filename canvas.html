@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://onjjem.com/canvas">
 <meta property="og:title" content="Personalised Photo Canvas Prints | ONJJEM">
 <meta property="og:description" content="Your photo, or a cartoon of the family or pet, on a stretched canvas ready to hang. From £19.99 with free UK delivery.">
-<meta property="og:image" content="https://onjjem.com/canvas-hero.jpg?v=1">
+<meta property="og:image" content="https://onjjem.com/img/canvas/share.jpg?v=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3L30Q5L3MW"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -24,8 +24,12 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261231h">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/landing.css?v=20261231p">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261219b">
+<link rel="stylesheet" href="/showcase.css?v=20261231a">
+<link rel="preload" as="image" href="/img/canvas/wall-living-760.webp" imagesrcset="/img/canvas/wall-living-760.webp 760w, /img/canvas/wall-living.webp 1280w" imagesizes="(min-width:900px) 620px, 94vw">
+<link rel="preload" as="image" href="/img/canvas/art-family.webp">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         try{if(localStorage.getItem("onjjem_notrack"))return}catch(e){}
@@ -40,22 +44,21 @@
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
-<script src="/consent.js?v=20261231y" defer></script>
+<script src="/consent.js?v=20261231z" defer></script>
 </head>
 <body>
 <div id="app"></div>
 <script>
 window.PAGE = {
   uploadMaxPx: 4200,
-  kicker: "New: canvas prints",
   title: "Photo canvases",
-  about: "Eco canvas made in the UK from recycled materials, stretched over a solid wooden frame with mirrored edges. It looks and feels like a classic canvas print and arrives ready to hang.",
-  sub: "Your favourite photo, or a cartoon of the family or pet, printed on a thick stretched canvas with mirrored edges. From a little 8-inch square to a big 20×30 for over the sofa, from £19.99.",
-  heroImg: "/canvas-hero.jpg?v=1",
+  about: "Your photo on a deep, stretched canvas made in the UK from recycled materials. The edges are mirrored, so nobody gets cut off, and it arrives ready to hang.",
+  sub: "Your favourite photo, or a cartoon of the family or pet, printed on a deep stretched canvas with mirrored edges. From a little 8-inch square to a big 20×30 for over the sofa, from £19.99.",
+  heroImg: "/canvas-hero.jpg?v=2",
   heroVideo: "/canvas-unboxing.mp4?v=1",
   heroAlt: "A cartoon family portrait printed on a canvas hanging on a living room wall",
   ticks: [
-    "Eco canvas made from recycled materials, stretched on a wooden frame",
+    "Satin canvas and a light inner frame, both made from recycled materials",
     "Mirrored edges, so nothing important gets cut off",
     "Arrives ready to hang",
     "Made in the UK with free delivery"
@@ -65,7 +68,9 @@ window.PAGE = {
   orderTitle: "Make your canvas",
   cartoon: true,
   photoHint: "Use the original photo, not a screenshot, especially for the big sizes.",
-  designsLabel: "…or pick one of our scenic landscapes 👇",
+  captionLabel: "Add a few words?",
+  captionPlaceholder: "e.g. Summer 2026",
+  designsLabel: "Or hang one of our landscapes",
   designAspect: "4 / 5",
   designs: [
     { name: "Irish cliffs at sunset", img: "/products/designs/tap-cliffs-1.jpg", thumb: "/products/designs/tap-cliffs-1-thumb.jpg" },
@@ -87,21 +92,137 @@ window.PAGE = {
     { sku: "canvas-eco-12x12", designs: true, ratio: [1, 1], name: "Canvas 12×12\" (30×30cm)", note: "Square, great for phone photos and pets", price: 24.99, multi: 4, multiHint: "1 photo, or up to 4 as a collage." },
     { sku: "canvas-eco-16x16", designs: true, ratio: [1, 1], name: "Canvas 16×16\" (40×40cm)", note: "A bigger square for the wall", price: 29.99, multi: 4, multiHint: "1 photo, or up to 4 as a collage." },
     { sku: "canvas-eco-12x18", designs: true, ratio: [12, 18], orient: true, name: "Canvas 12×18\" (30×46cm)", note: "Shelf or hallway size", price: 32.99, multi: 6, multiHint: "1 photo, or up to 6 as a collage." },
-    { sku: "canvas-eco-16x24", designs: true, ratio: [16, 24], orient: true, name: "Canvas 16×24\" (40×61cm)", note: "Our most popular wall size", price: 39.99, badge: "POPULAR", default: true, multi: 6, multiHint: "1 photo, or up to 6 as a collage." },
+    { sku: "canvas-eco-16x24", designs: true, ratio: [16, 24], orient: true, name: "Canvas 16×24\" (40×61cm)", note: "A good size for most walls", price: 39.99, badge: "OUR PICK", default: true, multi: 6, multiHint: "1 photo, or up to 6 as a collage." },
     { sku: "canvas-eco-20x30", ratio: [20, 30], orient: true, name: "Large canvas 20×30\" (51×76cm)", note: "A real centrepiece over the sofa", price: 49.99, badge: "BIGGEST", multi: 9, multiHint: "1 photo, or up to 9 as a collage." }
   ],
   faq: [
     ["What are the edges like?", "Mirror-wrapped: the edge of your picture is reflected round the sides of the frame, so nobody's face or the dog's ears get cut off round the back."],
-    ["What is eco canvas?", "A recycled canvas made in the UK. It looks and feels like a classic canvas print, stretched over a wooden frame, just kinder to the planet."],
-    ["Does it come ready to hang?", "Yes. It's stretched over a solid wooden frame and arrives ready to hang straight on the wall."],
+    ["What is it made of?", "A satin canvas made from recycled plastic bottles, stretched over a light inner frame that's also made from recycled materials. It looks and feels like a classic canvas print."],
+    ["Does it come ready to hang?", "Yes. The fitting is built into the back, so all you need is a hook or a nail in the wall."],
     ["Will a phone photo look good this big?", "Usually, yes. We'll warn you if a photo is too small for the size you pick. For the 16×24 and 20×30 sizes, use the original photo rather than a screenshot."],
-    ["How long does it take?", "Made to order in the UK in 1–2 working days, then a few days in the post."],
+    ["How long does it take?", "It's made to order in the UK, usually in 2 to 5 working days, then it's a few days in the post."],
     ["Is there anything you can't print?", "Please only send pictures you have the right to use. We can't print football club badges, brand logos or cartoon characters from films and TV, or anything offensive."],
     ["What if something's wrong?", "If it arrives damaged or misprinted, email onjjemgifts@gmail.com with a photo and we'll replace it free."]
-  ]
+  ],
+
+  // The picture-led page (see showcase.js). Pictures are in /img/canvas: name.webp (1280 wide),
+  // name-760.webp (phones) and name-t.webp (the little one).
+  look: {
+    layout: "landscape",
+    go: "Start my canvas",
+    lead: "Your favourite photo on a deep, stretched canvas. See it on the wall, at its real size, before you pay.",
+    under: "Card or Apple Pay. Made to order in the UK.",
+    wallThumb: "/img/canvas/living",
+    rooms: {
+      far: { img: "/img/canvas/wall-living", light: "/img/canvas/light-living", wide: 1.828, x: -0.02, y: 0.225 },
+      near: { img: "/img/canvas/wall-shelf", light: "/img/canvas/light-shelf", wide: 1.2748, x: 0.03, y: 0.03 }
+    },
+    samples: { landscape: "/img/canvas/art-family.webp", portrait: "/img/canvas/art-cartoon.webp", square: "/img/canvas/art-dog.webp" },
+    gallery: [
+      { img: "/img/canvas/cartoon", alt: "A family photo redrawn as a cartoon, on a tall canvas above a sideboard, with the real photo beside it" },
+      { img: "/img/canvas/collage", alt: "Six photos on one canvas above a green chair" },
+      { img: "/img/canvas/gallery", alt: "A wall of seven canvases in different sizes" },
+      { img: "/img/canvas/love", alt: "A wedding photo on canvas above a bed" },
+      { img: "/img/canvas/edge", alt: "The side of a canvas, where the picture is mirrored round the edge" },
+      { img: "/img/canvas/weave", alt: "The weave of the canvas, very close up" }
+    ],
+    description: [
+      "Some photos are too good to stay on a phone. Choose yours, pick a size, and we'll print it on a deep stretched canvas that's ready for the wall.",
+      "It takes a couple of minutes on your phone or laptop, with nothing to download. Use one photo, gather up to nine into a collage, or ask for it as a cartoon. You can add a few words too.",
+      "Then you'll see it on a wall at its real size. Only pay if you love it."
+    ],
+    points: [
+      "Soft satin canvas made from recycled plastic bottles",
+      "Deep 3.8cm sides, with your picture mirrored round them",
+      "A light inner frame with hidden corners that keep the canvas tight",
+      "Ready to hang, with the fitting built into the back",
+      "Made to order in the UK, with free UK delivery"
+    ],
+    spec: [
+      ["Canvas", "Satin finish, 330gsm, made from recycled plastic bottles"],
+      ["Frame", "Light inner frame made from recycled materials"],
+      ["Depth", "3.8cm"],
+      ["Edges", "Mirrored, so your whole picture stays on the front"],
+      ["Back", "Black backing with a built-in hanging fitting"],
+      ["Square sizes", "20 × 20cm, 30 × 30cm and 40 × 40cm"],
+      ["Tall or wide sizes", "30 × 46cm, 40 × 61cm and 51 × 76cm"],
+      ["Photos", "1 on the smallest, up to 9 on the largest"],
+      ["Care", "Dust with a soft, dry cloth and keep it out of strong sunlight"],
+      ["Made in", "The UK"]
+    ],
+    delivery: [
+      "Delivery is free anywhere in the UK.",
+      "We make each canvas when you order it. That usually takes 2 to 5 working days, then 1 to 3 days in the post. It travels in a strong cardboard box.",
+      "If it arrives damaged or misprinted, send us a photo and we'll replace it free. There's more on our [delivery page](/delivery.html)."
+    ],
+    links: [["Photo blankets", "/blanket"], ["Photo cushions", "/cushions"], ["Cartoon portraits", "/cartoon"], ["Gifts for pet lovers", "/shop-pets"], ["2027 calendars", "/calendar"], ["Photo mugs", "/shop-mugs"], ["Jigsaws", "/jigsaw"], ["Gift e-cards", "/gift-cards"]],
+    explore: {
+      title: "Explore our canvases",
+      tabs: [
+        { name: "Ideas", cards: [
+          { img: "/img/canvas/gallery", alt: "A wall of seven canvases above a sideboard", title: "A wall that grows with you", text: "Start with one photo you love. Add another every birthday, holiday and new arrival.", go: "Start my canvas" },
+          { img: "/img/canvas/love", alt: "A wedding photo on canvas above a bed", title: "The two of you", text: "The wedding, the first flat, that rainy camping trip. Hang it where you'll both see it every morning.", go: "Start my canvas" },
+          { img: "/img/canvas/pets", alt: "A dog portrait on a square canvas above a dog bed", title: "The one who's always pleased to see you", text: "Dogs, cats and the odd hamster all look good on a canvas.", go: "Start my canvas" },
+          { img: "/img/canvas/cartoon", alt: "A cartoon family on canvas, with the real photo beside it", title: "Same family, now a cartoon", text: "We can redraw any photo as a cartoon before it's printed. Seeing it is free, and it's {fee} if you keep it.", go: "Turn mine into a cartoon", act: "cartoon" }
+        ] },
+        { name: "Materials", cards: [
+          { img: "/img/canvas/weave", alt: "The weave of the canvas, very close up", title: "It used to be bottles", text: "The canvas is made from recycled plastic bottles. It has a soft satin finish, with none of the glare you get from glass." },
+          { img: "/img/canvas/edge", alt: "The side of a canvas, where the picture is mirrored round the edge", title: "Sides worth seeing", text: "Your photo is mirrored round the deep 3.8cm sides, so nobody's ear ends up round the back." },
+          { img: "/img/canvas/pair", alt: "Two finished canvases, a family photo and a view of the Amalfi Coast", title: "Light, and it stays tight", text: "Hidden corners inside the recycled frame keep the canvas flat. It's light enough to hang on your own." }
+        ] },
+        { name: "Features", cards: [
+          { img: "/img/canvas/collage", alt: "Six photos on one canvas above a green chair", title: "Up to nine photos on one canvas", text: "Can't choose? You don't have to. We'll space them out evenly for you.", go: "Start my canvas" },
+          { img: "/img/canvas/living", alt: "A family photo on canvas above a sofa", title: "See it on the wall first", text: "Pick a size and add your photo. We'll show it above a sofa at its real size, before you pay.", go: "Try it", act: "wall" },
+          { img: "/img/canvas/scenic", alt: "A Scottish mountain view on canvas above a wooden sideboard", title: "Twelve views, ready to hang", text: "No photo to hand? Choose the Highlands, Santorini or Tower Bridge at sunset.", go: "Choose a view" }
+        ] }
+      ]
+    },
+    closer: {
+      title: "A closer look",
+      text: "Tap a dot to see what goes into every canvas.",
+      img: "/img/canvas/pair", alt: "Two finished canvases, a family photo and a view of the Amalfi Coast",
+      spots: [
+        { x: 19, y: 38, title: "Soft satin canvas", text: "Rich colour, with none of the glare you get from glass." },
+        { x: 52.8, y: 36, title: "Mirrored sides, 3.8cm deep", text: "The picture carries on round the edge, so the front keeps everyone in it." },
+        { x: 84.5, y: 45, title: "Ready to hang", text: "The fitting is built into the back. One hook or nail in the wall is all you need." }
+      ]
+    },
+    ways: {
+      title: "Four ways to fill it",
+      list: [
+        { img: "/img/canvas/living", alt: "One family photo on canvas above a sofa", title: "One photo", text: "The classic. One good photo, nice and big." },
+        { img: "/img/canvas/cartoon", alt: "A cartoon family on canvas", title: "A cartoon", text: "The same photo, redrawn. {fee} extra, and free to try." },
+        { img: "/img/canvas/collage", alt: "Six photos on one canvas", title: "A collage", text: "Two to nine photos, neatly spaced." },
+        { img: "/img/canvas/scenic", alt: "A Scottish mountain view on canvas", title: "One of our views", text: "Twelve landscapes, at no extra cost." }
+      ]
+    },
+    phone: {
+      img: "/img/canvas/phone", alt: "A phone on a wooden table showing a canvas being designed on onjjem.com",
+      title: "Make it on your phone",
+      text: "Or a tablet, or a laptop. There's no app to download and no account to set up.",
+      pay: ["VISA", "Mastercard", "Amex", "Apple Pay"]
+    },
+    others: {
+      title: "More for your walls",
+      cards: [
+        { href: "/poster-hanger", img: "/img/home/lux-hanging.webp", title: "Hanging wall art", text: "Wooden rails and a cord" },
+        { href: "/shop-posters", img: "/prints-hero-scenic.webp", title: "Posters and prints", text: "Your photo or our views" },
+        { href: "/shop-wall-murals", img: "/img/home/mural-2.webp", title: "Peel-and-stick murals", text: "Up to a metre across" },
+        { href: "/calendar", img: "/img/home/lux-calendar.webp", title: "2027 calendars", text: "A photo for every month" }
+      ]
+    },
+    promise: {
+      title: "The ONJJEM promise",
+      text: [
+        "Every canvas is printed, stretched and packed in the UK, one at a time, from the photo you choose. You'll always see exactly how it will print before you pay.",
+        "We're a small family business, so there's a real person at the other end of [onjjemgifts@gmail.com](mailto:onjjemgifts@gmail.com). If your canvas arrives damaged or misprinted, send us a photo and we'll replace it free."
+      ]
+    }
+  }
 };
 </script>
-<script src="/landing.js?v=20261231h"></script>
+<script src="/showcase.js?v=20261231a"></script>
+<script src="/landing.js?v=20261231p"></script>
 <script src="/cartoonify-shared.js?v=20261231h"></script>
 </body>
 </html>

@@ -1,7 +1,3 @@
-;(function(){try{var h=document.head;if(!h)return;var has=function(n){return !!document.querySelector('link[href*="'+n+'"]')};
-if(!has("fonts.gstatic.com")){var p=document.createElement("link");p.rel="preconnect";p.href="https://fonts.gstatic.com";p.crossOrigin="";h.appendChild(p)}
-var fams=[];if(!has("Playfair")&&!has("Playfair+Display"))fams.push("family=Playfair+Display:wght@600;700");
-if(fams.length){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+fams.join("&")+"&display=swap";h.appendChild(l)}}catch(e){}})();
 // Funnel tracking for Google Analytics: photo_added (a photo was chosen) and begin_checkout (went to payment).
 (function(){try{var f=window.fetch;if(f&&!f.__onj){var w=function(u,o){try{var s=String((u&&u.url)||u);if(/\/api\/stripe\/(cart-)?checkout/.test(s)&&window.gtag)gtag('event','begin_checkout',{page:location.pathname});}catch(e){}return f.apply(this,arguments)};w.__onj=1;window.fetch=w;}
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.type==='file'&&t.files&&t.files.length&&window.gtag)gtag('event','photo_added',{page:location.pathname});},true);}catch(e){}})();
@@ -412,35 +408,75 @@ function ONJJEM_headerHtml() {
   </nav>`;
 }
 
+// The bottom of every page: who we are, offers by email, the other shop, ways to pay, follow us.
+const ONJJEM_FOLLOW = [
+  ["Instagram", "https://www.instagram.com/onjjemgifts", '<path d="M4 8.2h3.2L8.8 6h6.4l1.6 2.2H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.3" r="3.3"/>'],
+  ["TikTok", "https://www.tiktok.com/@onjjem123", '<path d="M9.5 17.5V6l9-2v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/>'],
+  ["Pinterest", "https://uk.pinterest.com/onjjem", '<path d="M12 21.5V15M8.5 3.5h7l-1 6 2.5 3.5a1 1 0 0 1-.8 2H7.8a1 1 0 0 1-.8-2l2.5-3.5z"/>']
+];
 function ONJJEM_footerHtml() {
-  const offers = ONJJEM_offersCardHtml();
-  const us = ONJJEM_isUS();
-  const col = (title, links) => `<div class="lf-col"><h4>${title}</h4>${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>`;
+  const offers = ONJJEM_offersCardHtml(), us = ONJJEM_isUS(), year = new Date().getFullYear();
+  const links = l => l.map(x => `<a href="${x[0]}">${x[1]}</a>`).join("");
   const shop = us
     ? [["/us/gift-cards","Gift e-cards"],["/us/cards","Cards"],["/us/shop-tapestries","Tapestries"],["/us/shop-home","Home by room"],["/us/shop-prints","Prints &amp; posters"],["/us/shop-mugs","Mugs"],["/us/shop-clothing","T-shirts &amp; hoodies"],["/us/shop-sports","Golf &amp; pickleball"]]
     : [["/cartoon","Cartoons"],...(ONJJEM_calendarSeason() ? [["/calendar","2027 calendars"]] : []),["/canvas","Gallery Canvases"],["/phone-case","Phone cases"],["/shop-mugs","Drinkware"],["/blanket","Photo blankets"],["/cushions","Photo cushions"],["/giftwrap","Face wrapping paper"],["/shop-pets","Pets"],["/shop-fun","Games &amp; jigsaws"],["/shop-posters","Posters"],["/shop-wall-murals","Wall Murals"],["/shop-home","Home &amp; kitchen"],["/shop-stationery","Cards &amp; stationery"],["/shop-tattoos","Tattoos, patches &amp; badges"],["/shop-jumpers","Apparel"],["/gift-cards","Gift e-cards"]];
-  const ideas = [];
   const help = us
-    ? [["/us/shipping","Shipping"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["mailto:onjjemgifts@gmail.com","Contact us"],["/?uk=1",'<img src="/flag-uk.svg" alt="" width="18" height="9" style="display:inline-block;vertical-align:-1px;border-radius:2px;margin-right:4px">UK shop']]
-    : [["/delivery.html","Delivery"],["mailto:onjjemgifts@gmail.com","Contact us"],["/terms.html","Terms &amp; returns"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"],["/us/",'<img src="/flag-us.svg" alt="" width="18" height="9" style="display:inline-block;vertical-align:-1px;border-radius:2px;margin-right:4px">US shop']];
+    ? [["/us/shipping","Shipping"],["mailto:onjjemgifts@gmail.com","Contact us"],["/terms.html","Terms"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"]]
+    : [["/delivery.html","Delivery"],["/terms.html","Terms &amp; returns"],["mailto:onjjemgifts@gmail.com","Contact us"],["/privacy.html","Privacy"],["#cookie-preferences","Cookie preferences"]];
+  const place = (flag, name, money, href) => `<${href ? `a href="${href}"` : "span"} class="ft-place"><img src="/flag-${flag}.svg" alt="" width="44" height="44" loading="lazy"><b>${name}<small>${money}</small></b></${href ? "a" : "span"}>`;
   return offers + `
-  <footer class="l-footer lf-rich">
-    <div class="lf-cols">
-      ${col("Shop", shop)}
-      ${ideas.length ? col("Gift ideas", ideas) : ""}
-      ${col("Help", help)}
+  <footer class="ft">
+    <div class="ft-in">
+      <section class="ft-about"><h4>About us</h4>
+        <p>ONJJEM is a UK family business${us ? " with a US shop" : ""}. Each letter of our name is the first initial of one of the six children in the family. Every gift is made to order${us ? " in the USA" : ""}, from your own photo.</p>
+        <nav aria-label="Help">${links(help)}</nav>
+      </section>
+      ${us ? "" : `<section class="ft-mail" id="offers"><h4>Offers by email</h4>
+        <p class="ft-big">Sign up for 10% off your first order</p>
+        <form class="ft-form" novalidate>
+          <label class="ft-hide" for="ftEmail">Your email address</label>
+          <input id="ftEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" placeholder="Your email address" data-clarity-mask="true" required>
+          <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="ft-trap">
+          <button type="submit">Sign up</button>
+          <p class="ft-msg" role="status"></p>
+        </form>
+        <p class="ft-fine">We'll send you offers and gift ideas by email. Unsubscribe at any time. The code works once, on an order of £25 or more. <a href="/privacy.html">Privacy</a></p>
+      </section>`}
+      <section class="ft-abroad"><img src="/img/footer-abroad.webp?v=1" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <div><h4>Sending love abroad?</h4>
+        <p class="ft-big">${us ? "Someone special in the UK? Our UK shop makes their gift over there, with free UK delivery." : "Someone special in America? Our US shop makes their gift over there, with free US shipping."}</p>
+        <div class="ft-places">${us ? place("us", "United States", "You're here") + place("uk", "United Kingdom", "Priced in pounds", "/?uk=1") : place("uk", "United Kingdom", "You're here") + place("us", "United States", "Priced in dollars", "/us/")}</div>
+        <p class="ft-fine">Somewhere else? <a href="mailto:onjjemgifts@gmail.com">Email us</a> and we'll see what we can do.</p></div>
+      </section>
+      <section class="ft-shop"><h4>Shop</h4><nav aria-label="Shop">${links(shop)}</nav></section>
+      <div class="ft-trio">
+        <section><h4>Pay securely with</h4><p class="ft-pay"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span></p></section>
+        <section><h4>Secured by</h4><p class="ft-safe"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>Stripe</b> handles every payment. We never see or store your card details.</span></p></section>
+        <section><h4>Follow us</h4><p class="ft-social">${ONJJEM_FOLLOW.map(f => `<a href="${f[1]}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${f[2]}</svg></i>${f[0]}</a>`).join("")}</p></section>
+      </div>
+      <p class="ft-copy">© 2026${year > 2026 ? "–" + year : ""} ONJJEM · Capture the moment. Treasure the gift.</p>
     </div>
-    <div class="lf-block"><h4>Pay securely with</h4>
-      <div class="lf-pay"><span>VISA</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span></div>
-      <p class="lf-sub">🔒 Payments processed securely by Stripe. We never store your card details.</p>
-    </div>
-    <div class="lf-block"><h4>Follow us</h4>
-      <p class="l-social"><a href="https://www.instagram.com/onjjemgifts" target="_blank" rel="noopener">📸 Instagram</a></p>
-    </div>
-    <p class="lf-about">${us ? "Personalized gifts, made to order in the USA" : "Personalised gifts, made to order by a UK family business"} · <a href="mailto:onjjemgifts@gmail.com">onjjemgifts@gmail.com</a></p>
-    <p class="lf-copy">© 2026${new Date().getFullYear() > 2026 ? "–" + new Date().getFullYear() : ""} ONJJEM · Capture the moment. Treasure the gift.</p>
   </footer>`;
 }
+// Offers by email: the server emails them their own code, so it always goes to a real address.
+document.addEventListener("submit", async e => {
+  const f = e.target.closest && e.target.closest(".ft-form");
+  if (!f) return;
+  e.preventDefault();
+  const box = f.elements.email, msg = f.querySelector(".ft-msg"), btn = f.querySelector("button"), email = box.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Please check your email address."; box.focus(); return; }
+  btn.disabled = true; msg.textContent = "";
+  try {
+    const r = await fetch(`${API_BASE}/api/email-signup`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, website: f.elements.website.value, page: location.pathname }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "Sorry, that didn't save. Please try again.");
+    f.innerHTML = `<p class="ft-done" role="status" tabindex="-1"><b>Thank you, you're on the list.</b> Your 10% code is on its way to ${esc(email)}. If it's not there in a few minutes, look in your junk folder.</p>`;
+    const done = f.querySelector(".ft-done"), r2 = done.getBoundingClientRect();
+    done.focus({ preventScroll: true });
+    if (r2.top < 90 || r2.bottom > window.innerHeight - 90) done.scrollIntoView({ block: "center" });
+    onjjemGa("event", "sign_up", { method: "offers_email" });
+  } catch (err) { btn.disabled = false; msg.textContent = err && err.message && !/fetch/i.test(err.message) ? err.message : "Sorry, that didn't send. Please try again."; }
+});
 
 
 // Full-screen "Opening secure checkout" cover, so a tap on Apple Pay / Buy never looks frozen.
@@ -1142,7 +1178,7 @@ function ONJJEM_renderLanding(P) {
     designWrap.querySelectorAll(".design-tile").forEach(x => x.classList.toggle("picked", x === t));
     status.textContent = "";
     box.innerHTML = `<div class="u-text">Loading ${esc(d.name)}…</div>`;
-    photos = [d.img]; isTextDesign = false; isPresetDesign = true; orient = null;
+    photos = [d.img]; isTextDesign = false; isPresetDesign = true; orient = pickedLayout;
     box.style.display = "";
     await refreshPhoto();
     onjjemGa("event", "select_content", { content_type: "design", item_id: d.name });
@@ -1156,6 +1192,7 @@ function ONJJEM_renderLanding(P) {
     refreshPhoto();
   }));
   let orient = null; // "portrait" | "landscape", set from the photo, customer can switch
+  let pickedLayout = null; // the layout they chose at the top of the page (pages with P.look)
   const orientWrap = document.getElementById("orientWrap");
   const nominalOrient = o => (o.ratio && o.ratio[0] > o.ratio[1]) ? "landscape" : "portrait";
   function targetRatio(o) {
@@ -1245,10 +1282,10 @@ function ONJJEM_renderLanding(P) {
     orientWrap.style.display = photos.length && o0.orient && !o0.wrap && o0.ratio && o0.ratio[0] !== o0.ratio[1] && !(o0.blanket && rhymeLines().length) ? "block" : "none";
     document.querySelectorAll(".orientBtn").forEach(x => x.style.borderColor = x.dataset.o === orient ? "var(--gold)" : "");
     if (!photos.length) document.getElementById("captionWrap").style.display = "none";
-    if (!photos.length) { photo = null; box.classList.remove("has-photo", "on-blanket"); box.innerHTML = emptyBox(); showCartoonBtn(); afterPhoto(); storyExample(); return; }
+    if (!photos.length) { photo = null; box.classList.remove("has-photo", "on-blanket"); box.innerHTML = emptyBox(); tellLook(null); showCartoonBtn(); afterPhoto(); storyExample(); return; }
     if (isMulti() && (photos.length > 1 || opts[selected].jemzi)) {
       box.innerHTML = `<div class="u-text">${opts[selected].jemzi ? "Jemzi is arranging your photos…" : "Building your collage…"}</div>`;
-      photo = opts[selected].jemzi ? await ONJJEM_buildJemzi(photos.slice(0, opts[selected].multi), opts[selected].jemzi === "xmas") : await ONJJEM_buildCollage(photos.slice(0, opts[selected].multi), opts[selected].ratio);
+      photo = opts[selected].jemzi ? await ONJJEM_buildJemzi(photos.slice(0, opts[selected].multi), opts[selected].jemzi === "xmas") : await ONJJEM_buildCollage(photos.slice(0, opts[selected].multi), P.look ? targetRatio(opts[selected]) : opts[selected].ratio);
     } else {
       photo = photos[0];
     }
@@ -1265,9 +1302,12 @@ function ONJJEM_renderLanding(P) {
     const label = o1.wrap ? "This wraps around your " + (P.wrapWord || "mug") + " (your picture shows on both sides)" : (o1.ratio ? "This is exactly how it will print" : "Tap to change");
     box.innerHTML = `<img class="u-preview" src="${shown}" alt="Your photo" style="${o1.wrap ? "max-height:140px" : ""}${P.round ? ";border-radius:50%" : ""}"><div class="u-text">✓ ${isPresetDesign ? "Design chosen" : (n > 1 ? n + " photos added" : "Photo added")}</div><div class="u-hint">${label}${P.designsOnly || label === "Tap to change" ? "" : " · tap to change"}</div>`;
     applySwatch();
+    tellLook(shown, n > 1 ? "collage" : isPresetDesign ? "design" : "photo");
     showCartoonBtn();
     afterPhoto();
   }
+  let lookSees = null;
+  const tellLook = (src, kind) => { if (lookSees) lookSees(src, kind); };
 
   // "See my FREE cartoon" straight after upload, before any buying.
   let cartoonBtn = null;
@@ -1288,7 +1328,7 @@ function ONJJEM_renderLanding(P) {
       box.insertAdjacentElement("afterend", cartoonBtn);
       cartoonBtn.addEventListener("click", async () => {
         if (!photo) { quickMode = true; onjjemGa("event", "quick_cartoon_click", { where: "gift_page" }); input.click(); return; } // choose a photo, then straight to the cartoon
-        if (earlyOk()) { if (early.two) { photos = []; orient = null; } early = null; await refreshPhoto(); return; }
+        if (earlyOk()) { if (early.two) { photos = []; orient = pickedLayout; } early = null; await refreshPhoto(); return; }
         const forPhoto = photos[0];
         ONJJEM_quickCartoon(photo, async r => {
           early = { forPhoto, previewId: r.previewId, previewSrc: r.previewSrc, kind: r.kind };
@@ -1307,7 +1347,7 @@ function ONJJEM_renderLanding(P) {
       const shownFor = early.previewSrc, now = storyTurn, latestNow = () => !story || now === storyTurn;
       finalize(shownFor, isTextDesign ? "" : capText.value, false).then(img => {
         const el = box.querySelector("img.u-preview");
-        if (el && earlyOk() && early.previewSrc === shownFor && latestNow()) { el.src = img; if (opts[selected].wrap) el.style.maxHeight = "140px"; if (P.round) el.style.borderRadius = "50%"; }
+        if (el && earlyOk() && early.previewSrc === shownFor && latestNow()) { el.src = img; if (opts[selected].wrap) el.style.maxHeight = "140px"; if (P.round) el.style.borderRadius = "50%"; tellLook(img, "cartoon"); }
       }).catch(() => {});
       cartoonBtn.className = "buy-link";
       cartoonBtn.textContent = early.two ? "Take this picture off" : "Use my original photo instead";
@@ -1350,7 +1390,7 @@ function ONJJEM_renderLanding(P) {
   showDesigns();
   // Pages that build their own design (e.g. football shirts) hand it over here.
   window.ONJJEM_setDesign = async (dataUrl) => {
-    photos = dataUrl ? [dataUrl] : []; isTextDesign = true; isPresetDesign = true; orient = null;
+    photos = dataUrl ? [dataUrl] : []; isTextDesign = true; isPresetDesign = true; orient = pickedLayout;
     box.style.display = dataUrl ? "" : (P.designsOnly ? "none" : "");
     await refreshPhoto();
   };
@@ -1378,7 +1418,7 @@ function ONJJEM_renderLanding(P) {
       const max = isMulti() ? opts[selected].multi : 1;
       if (files.length > max) status.textContent = `We've used your first ${max} photos.`;
       photos = await Promise.all(files.slice(0, max).map(ONJJEM_readPhoto));
-      orient = null; photoKind = "";
+      orient = pickedLayout; photoKind = "";
       await refreshPhoto();
       input.value = "";
       if (quickMode) {
@@ -1661,7 +1701,14 @@ function ONJJEM_renderLanding(P) {
   const sticky = document.getElementById("stickyBuy");
   const orderBox = document.getElementById("order");
   document.body.classList.add("has-sticky");
-  if ("IntersectionObserver" in window) {
+  if (P.look && !addTok && window.ONJJEM_look) {
+    ONJJEM_look(P, {
+      app, opts, fee: cartoonFee, photoShape: async () => { if (!photos.length || (isMulti() && photos.length > 1)) return null; const im = await ONJJEM_loadImg(photos[0]); return im.width / im.height; },
+      selected: () => selected, select: i => { if (i !== selected) optionEls[i].click(); },
+      orient: () => orient, layout: (o, keep) => { pickedLayout = keep ? o : null; orient = o; return photos.length ? refreshPhoto() : null; },
+      watch: f => { lookSees = f; }, count: () => photos.length
+    });
+  } else if ("IntersectionObserver" in window) {
     new IntersectionObserver(entries => {
       sticky.classList.toggle("show", !entries[0].isIntersecting && window.scrollY > 200);
     }).observe(orderBox);

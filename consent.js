@@ -70,7 +70,7 @@
   // page's main button (first-time visitors on phones), wait until they've scrolled past it.
   function ask() {
     show();
-    var b = document.querySelector(".lx-try, .hx-act .bb, #v-start .bb");
+    var b = document.querySelector(".lx-try, .hx-act .bb, #v-start .bb, .sc-start");
     if (!bar || !b || !b.offsetHeight) return;
     var h = bar.offsetHeight, covered = function () { return b.getBoundingClientRect().bottom + 8 > window.innerHeight - h; };
     if (!covered()) return;
@@ -85,7 +85,8 @@
   function start() {
     var v = get();
     if (v === "granted" || v === "denied") apply(v);
-    if (mustAsk()) ask();
+    // Product pages draw themselves a moment later, so give them time to put their main button on the page.
+    if (mustAsk()) { if (document.getElementById("app")) setTimeout(ask, 900); else ask(); }
     // Pages without the shared footer get a small link at the bottom.
     setTimeout(function () {
       if (!document.querySelector('a[href="#cookie-preferences"]')) {
