@@ -63,9 +63,25 @@
     if (a) { e.preventDefault(); show(); }
   });
 
+  // Cookies stay off until they choose, so there's no rush to ask. If the banner would sit on top of the
+  // page's main button (first-time visitors on phones), wait until they've scrolled past it.
+  function ask() {
+    show();
+    var b = document.querySelector(".hx-act .bb, #v-start .bb");
+    if (!bar || !b || !b.offsetHeight) return;
+    var h = bar.offsetHeight, covered = function () { return b.getBoundingClientRect().bottom + 8 > window.innerHeight - h; };
+    if (!covered()) return;
+    close();
+    window.addEventListener("scroll", function later() {
+      if (covered()) return;
+      window.removeEventListener("scroll", later);
+      if (!get()) show();
+    }, { passive: true });
+  }
+
   function start() {
     var v = get();
-    if (v === "granted" || v === "denied") apply(v); else show();
+    if (v === "granted" || v === "denied") apply(v); else ask();
     // Pages without the shared footer get a small link at the bottom.
     setTimeout(function () {
       if (!document.querySelector('a[href="#cookie-preferences"]')) {

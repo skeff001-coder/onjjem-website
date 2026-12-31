@@ -55,7 +55,7 @@ function g(){var h=location.hash.slice(1);if(m[h])location.replace("/"+m[h]);}g(
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
-<script src="/consent.js?v=20261219a" defer></script>
+<script src="/consent.js?v=20261231a" defer></script>
 <script>
 /* New Year bits switch themselves off: "ny" until Sun 10 Jan, "cal" (2027 calendars) until 31 Jan. */
 (function(c,t){if(t<Date.parse("2027-01-11T00:00:00Z"))c.add("ny");if(t<Date.parse("2027-02-01T00:00:00Z"))c.add("cal")})(document.documentElement.classList,Date.now());
