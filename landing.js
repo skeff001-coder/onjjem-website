@@ -96,8 +96,9 @@ function ONJJEM_nyBar() {
   if (!/^\/(index\.html)?$/.test(location.pathname)) return ONJJEM_nyNote() ? `<div class="ny-bar">${ONJJEM_nyNote()}</div>` : "";
   return Date.now() < ONJJEM_NY.hook ? `<div class="ny-bar"><span class="ny-long">Don't let your 2026 memories stay trapped on your phone. </span>Turn your favourite moments into 2027 keepsakes ✨</div>` : "";
 }
-// Bubble buttons: pink = cartoon, green = pay, yellow = basket (styles in bubbles.css).
-function ONJJEM_bubble(icon, big, small) { return `${icon ? `<i aria-hidden="true">${icon}</i>` : ""}<span><b>${big}</b>${small ? `<small>${small}</small>` : ""}</span>`; }
+// The shop buttons: pay = solid, basket and cartoon = bordered (styles in bubbles.css).
+// The "bd" bits are the dash (or brackets) between the two halves, so the words never run together when read out or copied.
+function ONJJEM_bubble(icon, big, small, brackets) { return `${icon ? `<i aria-hidden="true">${icon}</i>` : ""}<span><b>${big}</b>${small ? `<span class="bd">${brackets ? " (" : " — "}</span><small>${small}</small>${brackets ? `<span class="bd">)</span>` : ""}` : ""}</span>`; }
 function ONJJEM_payWords() { try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) return "Apple Pay or Card"; } catch (e) {} return "Secure Card Payment"; }
 // Christmas special: the cartoon is free on every UK gift from 1 Nov to 12 Dec.
 function ONJJEM_xmasFree() { const t = Date.now(); return t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-13T00:00:00Z"); }
@@ -1210,7 +1211,7 @@ function ONJJEM_renderLanding(P) {
     } else {
       const fee = cartoonFee();
       cartoonBtn.className = "bb bb-cartoon"; cartoonBtn.style.marginTop = ".9rem";
-      cartoonBtn.innerHTML = ONJJEM_bubble("🎨", "Turn my photo into a cartoon", addTok ? "Preview free" : fee ? `+${money(fee)}, preview free` : "Included free with this gift");
+      cartoonBtn.innerHTML = ONJJEM_bubble("🎨", "Turn my photo into a cartoon", addTok ? "Preview free" : fee ? `+${money(fee)}, preview free` : "Included free with this gift", !addTok && !!fee);
     }
   }
 

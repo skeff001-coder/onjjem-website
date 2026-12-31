@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="https://onjjem.com/img/home/cartoon-share.jpg">
 <link rel="canonical" href="https://onjjem.com/cartoon">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261231a">
-<link rel="stylesheet" href="/bubbles.css?v=20261231b">
+<link rel="stylesheet" href="/bubbles.css?v=20261231c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -126,10 +126,10 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
     <figure><img src="/img/home/cartoon-photo.webp" alt="A family and their dog, the real photo" width="600" height="600"><figcaption>Your photo</figcaption></figure>
     <figure><img src="/img/home/cartoon-square.webp" alt="The same family and dog as cartoon characters" width="800" height="800"><figcaption>Your cartoon</figcaption></figure>
   </div>
-  <button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">🎨</i><span><b>Turn my photo into a cartoon</b><small>Preview free</small></span></button>
+  <button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">🎨</i><span><b>Turn my photo into a cartoon</b><span class="bd"> — </span><small>Preview free</small></span></button>
   <p class="under" id="startNote">No sign-up, no card. Only pay if you love it.</p>
   <div class="uk prices" aria-label="Prices">
-    <div><b>£1.99</b><span>1 cartoon</span></div><div><b>£4.99</b><span>3 cartoons</span></div><div><b>£6.99</b><span>5 cartoons</span></div>
+    <div><b>£1.99</b> <span>1 cartoon</span></div><div><b>£4.99</b> <span>3 cartoons</span></div><div><b>£6.99</b> <span>5 cartoons</span></div>
   </div>
   <p class="uk fine">Full quality with no watermark, yours to print, share and keep. Or add it to any gift for £1.99.</p>
   <div class="rv-strip"></div>
@@ -139,8 +139,8 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 <section id="v-style" class="v" hidden>
   <h2>Pick your style</h2>
   <img id="stylePic" class="pic small" alt="Your photo">
-  <button type="button" class="bb bb-cartoon" data-style=""><i aria-hidden="true">✨</i><span><b>Classic</b><small>Like a character in an animated film</small></span></button>
-  <button type="button" class="bb bb-royal" data-style="royal"><i aria-hidden="true">👑</i><span><b>Royal</b><small>Crowns, velvet robes and a palace</small></span></button>
+  <button type="button" class="bb bb-cartoon" data-style=""><i aria-hidden="true">✨</i><span><b>Classic</b><span class="bd"> — </span><small>Like a character in an animated film</small></span></button>
+  <button type="button" class="bb bb-royal" data-style="royal"><i aria-hidden="true">👑</i><span><b>Royal</b><span class="bd"> — </span><small>Crowns, velvet robes and a palace</small></span></button>
   <button type="button" class="link" data-pick>Choose a different photo</button>
 </section>
 
@@ -157,11 +157,11 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
   <img id="lookPic" class="pic" alt="Your cartoon, with our watermark">
   <div class="uk">
     <fieldset class="packs"><legend id="keepHead">Love it? Keep it.</legend>
-      <label><input type="radio" name="pack" value="1" checked><span><b id="p1">This cartoon</b><small>Full quality, no watermark</small></span><em>£1.99</em></label>
-      <label><input type="radio" name="pack" value="3"><span><b id="p3">This one and 2 more photos</b><small>Save 98p</small></span><em>£4.99</em></label>
-      <label><input type="radio" name="pack" value="5"><span><b id="p5">This one and 4 more photos</b><small>Save £2.96</small></span><em>£6.99</em></label>
+      <label><input type="radio" name="pack" value="1" checked><span><b id="p1">This cartoon</b> <small>Full quality, no watermark</small></span> <em>£1.99</em></label>
+      <label><input type="radio" name="pack" value="3"><span><b id="p3">This one and 2 more photos</b> <small>Save 98p</small></span> <em>£4.99</em></label>
+      <label><input type="radio" name="pack" value="5"><span><b id="p5">This one and 4 more photos</b> <small>Save £2.96</small></span> <em>£6.99</em></label>
     </fieldset>
-    <button type="button" class="bb bb-pay" id="payBtn"><span><b>Buy Now</b><small id="paySmall">£1.99</small></span></button>
+    <button type="button" class="bb bb-pay" id="payBtn"><span><b>Buy Now</b><span class="bd"> — </span><small id="paySmall">£1.99</small></span></button>
     <p class="err" id="payErr" role="alert"></p>
     <p class="fine">Download it straight after you pay, and we'll email it too. We start as soon as you pay, so it can't be cancelled, but if it isn't right we'll redraw it or refund you.</p>
   </div>
@@ -177,7 +177,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 <section id="v-pack" class="v" hidden>
   <h2 id="packTitle">Your cartoons</h2>
   <p class="under" id="packNote"></p>
-  <div id="moreBox" class="more" hidden><p id="moreText"></p><button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">📸</i><span><b id="moreBtn">Next photo</b><small>Already paid for</small></span></button></div>
+  <div id="moreBox" class="more" hidden><p id="moreText"></p><button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">📸</i><span><b id="moreBtn">Next photo</b><span class="bd"> — </span><small>Already paid for</small></span></button></div>
   <p class="err" id="packErr" role="alert"></p>
   <div id="items"></div>
 </section>
@@ -186,12 +186,12 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 <section id="v-oops" class="v" hidden>
   <h2 id="oopsTitle">That didn't work</h2>
   <p class="under" id="oopsText" style="margin-bottom:1.3rem"></p>
-  <button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">📸</i><span><b>Try a photo</b><small>You haven't been charged</small></span></button>
+  <button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">📸</i><span><b>Try a photo</b><span class="bd"> — </span><small>You haven't been charged</small></span></button>
 </section>
 </main>
 <input type="file" id="file" accept="image/*" hidden>
 <script>const API_BASE = "https://onjjem-production-5ef8.up.railway.app";</script>
-<script src="/cartoonify-shared.js?v=20261231b"></script>
+<script src="/cartoonify-shared.js?v=20261231c"></script>
 <script>
 (function () {
   var Q = new URLSearchParams(location.search), US = Q.get("region") === "us", $ = function (id) { return document.getElementById(id); };
@@ -315,8 +315,8 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
     $("packErr").textContent = ""; box.innerHTML = "";
     d.items.slice().reverse().forEach(function (i) {
       var el = document.createElement("article"); el.className = "it";
-      el.innerHTML = '<img class="pic" alt="Your cartoon" loading="lazy"><button type="button" class="bb bb-main" data-a="save"><i aria-hidden="true">📲</i><span><b>Save it</b><small>Full quality, no watermark</small></span></button><div class="row"><button type="button" class="ghost" data-a="gift">Put it on a gift</button>' + (i.canRedraw ? '<button type="button" class="ghost" data-a="redo">Redraw it once, free</button>' : "") + "</div>" +
-        (i.sealed ? '<p class="sealed">🔒 In a time capsule until ' + i.sealed + "</p>" : '<details class="cap"><summary><b>Send it to 2027</b><span>Seal it in a time capsule with a secret note. We\'ll email both back to you on the day you pick.</span></summary><label>Your secret note<textarea maxlength="500" rows="3" placeholder="Remember how good tonight was?"></textarea></label><label>Open it on<input type="date"></label><button type="button" class="seal" data-a="seal">Seal it</button><p class="err" role="alert"></p></details>');
+      el.innerHTML = '<img class="pic" alt="Your cartoon" loading="lazy"><button type="button" class="bb bb-main" data-a="save"><i aria-hidden="true">📲</i><span><b>Save it</b><span class="bd"> — </span><small>Full quality, no watermark</small></span></button><div class="row"><button type="button" class="ghost" data-a="gift">Put it on a gift</button>' + (i.canRedraw ? '<button type="button" class="ghost" data-a="redo">Redraw it once, free</button>' : "") + "</div>" +
+        (i.sealed ? '<p class="sealed">🔒 In a time capsule until ' + i.sealed + "</p>" : '<details class="cap"><summary><b>Send it to 2027</b> <span>Seal it in a time capsule with a secret note. We\'ll email both back to you on the day you pick.</span></summary><label>Your secret note<textarea maxlength="500" rows="3" placeholder="Remember how good tonight was?"></textarea></label><label>Open it on<input type="date"></label><button type="button" class="seal" data-a="seal">Seal it</button><p class="err" role="alert"></p></details>');
       el.querySelector("img").src = url(i);
       el.querySelector('[data-a="save"]').onclick = function () { save(i); };
       el.querySelector('[data-a="gift"]').onclick = function () { gift(i); };

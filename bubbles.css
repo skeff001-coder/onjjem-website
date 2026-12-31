@@ -4,7 +4,8 @@
      .bb-cartoon  bordered         turn my photo into a cartoon
      .bb-royal    bordered         the royal cartoon style
      .bb-main     makes any of them solid charcoal, for the one main step on a page
-   Markup: <button class="bb bb-pay"><span><b>Buy Now</b><small>Apple Pay or Card</small></span></button>
+   Markup: <button class="bb bb-pay"><span><b>Buy Now</b><span class="bd"> — </span><small>Apple Pay or Card</small></span></button>
+   The "bd" dash is always in the words; it only shows where both halves sit on one line.
    An icon is optional and goes before the span: <i aria-hidden="true">🎨</i> */
 :root{--ink:#1c1c1e}
 .bb{position:relative;display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:56px;margin:0;padding:.7rem 1.1rem;box-sizing:border-box;font-family:inherit;font-weight:600;font-size:1.05rem;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;transition:background .15s,border-color .15s}
@@ -12,18 +13,21 @@
 .bb.bb-pay,.bb.bb-main{background:var(--ink)!important;color:#fff!important}
 .bb.bb:not([hidden]):not([style*="none"]){display:flex!important}
 .bb i{flex:none;font-style:normal;font-size:1.25rem;line-height:1}
-.bb span{display:block;min-width:0}
+.bb>span{display:block;min-width:0}
+.bb .bd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre;font-weight:400}
 .bb b{display:block;font-weight:600;font-size:1.05rem;line-height:1.3}
 .bb b,.bb small{text-wrap:balance}
 .bb small{display:block;margin-top:.08rem;font-weight:400;font-size:.88rem;line-height:1.3;opacity:.82}
 /* Paying reads as one line: Buy Now — Apple Pay or Card */
 .bb-pay b,.bb-pay small{display:inline;margin:0;font-size:1.05rem;opacity:1}
-.bb-pay span{text-wrap:balance}
-.bb-pay small::before{content:" — "}
+.bb-pay>span{text-wrap:balance}
+.bb-pay .bd{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+/* Laptops and tablets have room for the cartoon button to do the same */
+@media(min-width:640px){.order-box .bb b,.order-box .bb small{display:inline;margin:0;font-size:1.05rem;opacity:1}.order-box .bb .bd{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}}
 @media(hover:hover){.bb.bb:not(:disabled):hover{background:#f6f3ee!important}.bb.bb-pay:not(:disabled):hover,.bb.bb-main:not(:disabled):hover{background:#000!important}}
 .bb:focus-visible{outline:3px solid #8a8378;outline-offset:3px}
 .bb.bb:disabled,.bb.bb[aria-disabled="true"]{background:#ebe8e3!important;border-color:#ebe8e3!important;color:#5f5b55!important;cursor:default}
-.bb-s{min-height:50px;padding:.6rem 1rem}.bb-s b,.bb-s.bb-pay small{font-size:1rem}
+.bb-s{min-height:50px;padding:.6rem 1rem}.bb-s b,.bb-s.bb-pay small,.bb-s.bb-pay b{font-size:1rem}
 .bb+.bb{margin-top:.7rem}
 /* The plain buttons in the pop-ups and the basket ("No thanks", "Keep shopping") match */
 .cartoon-btn-primary.cartoon-btn-primary,.cartoon-btn-secondary.cartoon-btn-secondary{min-height:48px;border-radius:10px!important;font-family:inherit!important;font-weight:600!important;font-size:.98rem!important}

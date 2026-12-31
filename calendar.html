@@ -85,7 +85,7 @@
   @keyframes logoShine{to{background-position:220% center}}
   @media (prefers-reduced-motion:reduce){.logo{animation:none}}
 </style>
-<link rel="stylesheet" href="/bubbles.css?v=20261231b">
+<link rel="stylesheet" href="/bubbles.css?v=20261231c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -264,7 +264,7 @@
     var buy = document.getElementById("buyBtn");
     buy.disabled = !n;
     var wallet = "Card"; try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) wallet = "Apple Pay or Card"; } catch (e) {}
-    buy.innerHTML = '<span><b>Buy Now</b><small>' + (n ? (US ? "$27.99" : "£24.99") + ", " + wallet : "Add a photo first") + "</small></span>";
+    buy.innerHTML = '<span><b>Buy Now</b><span class="bd"> — </span><small>' + (n ? (US ? "$27.99" : "£24.99") + ", " + wallet : "Add a photo first") + "</small></span>";
     document.getElementById("addBtn").textContent = n ? "📸 Add more photos" : "📸 Add photos";
     renderMock();
   }

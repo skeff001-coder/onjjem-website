@@ -7,7 +7,7 @@ function ONJJEM_xmasSeason() { return false; } // Christmas style retired 19 Dec
 // Free looks used today on this phone (each one costs us money to draw). The count never leaves the phone.
 function ONJJEM_looks(add){var k="onjjem_looks",t=new Date().toISOString().slice(0,10),o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(!o||o.day!==t)o={day:t,n:0};if(add){o.n+=1;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}return o.n}
 var ONJJEM_LOOKS_CARTOON_PAGE=3,ONJJEM_LOOKS_GIFT_PAGE=6;
-function ONJJEM_bub(kind,icon,big,small,attrs){return '<button type="button" class="bb bb-'+kind+'" '+(attrs||"")+'><i aria-hidden="true">'+icon+'</i><span><b>'+big+'</b>'+(small?'<small>'+small+'</small>':'')+'</span></button>'}
+function ONJJEM_bub(kind,icon,big,small,attrs){return '<button type="button" class="bb bb-'+kind+'" '+(attrs||"")+'><i aria-hidden="true">'+icon+'</i><span><b>'+big+'</b>'+(small?'<span class="bd"> — </span><small>'+small+'</small>':'')+'</span></button>'}
 // ── Faster cartoons: send a smaller copy of the photo to the cartoon maker ──
 // Phone photos are 2–5 MB; uploading that on mobile data and having the AI
 // read it is most of the wait. The cartoon only needs ~1500px, so every
