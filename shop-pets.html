@@ -29,7 +29,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261231b">
+<link rel="stylesheet" href="/landing.css?v=20261231c">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .rm-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
@@ -154,9 +154,9 @@
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
-<script src="/consent.js?v=20261231a" defer></script>
+<script src="/consent.js?v=20261231x" defer></script>
 <style>
-.pc{margin-top:1.6rem}.pc-in{background:#fff5fb;border-radius:18px;padding:1.2rem 1rem 1.4rem;display:grid;gap:1.1rem;align-items:center}
+.pc{margin-top:1.6rem}.pc-in{background:#f7f5f2;border-radius:18px;padding:1.2rem 1rem 1.4rem;display:grid;gap:1.1rem;align-items:center}
 .pc-ba{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.pc-ba figure{margin:0}.pc-ba img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.pc-ba figcaption{text-align:center;font-size:.88rem;color:#5f6368;margin-top:.3rem}
 .pc h2{font-size:1.45rem;font-weight:700;margin:0 0 .4rem}.pc p{color:#3c4043;line-height:1.55;margin:0 0 1rem}
 @media(min-width:820px){.pc-in{grid-template-columns:1.2fr 1fr;padding:2rem;gap:2rem}}
@@ -182,7 +182,7 @@
       <div>
         <h2 id="pch">Fur, feathers or fins</h2>
         <p>Dogs, cats, hamsters, even the fish. Add a photo of your pet and see them as a cartoon, free. Love it? Keep it from £1.99, or put it on a gift.</p>
-        <a class="bb bb-cartoon" href="/cartoon"><i aria-hidden="true">🎨</i><span><b>Cartoon here</b><small>See your pet free</small></span></a>
+        <a class="bb bb-cartoon" href="/cartoon"><i aria-hidden="true">🎨</i><span><b>Turn my pet into a cartoon</b><small>Preview free</small></span></a>
       </div>
     </div>
   </section>
@@ -190,7 +190,7 @@
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261231a"></script>
+<script src="/landing.js?v=20261231b"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();

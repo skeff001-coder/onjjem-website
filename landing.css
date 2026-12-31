@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap");
-@import url("/bubbles.css?v=20261231a");
+@import url("/bubbles.css?v=20261231b");
 /* ONJJEM landing pages — shared styles (mug, magnets, blanket, tiktok, home) */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -612,7 +612,9 @@ html{touch-action:manipulation} /* a quick double tap no longer zooms the page a
 @media(min-width:900px){.lh-in{padding:.55rem 1rem}.lh-logo img{height:54px}
   .lh-nav{display:flex;justify-content:center;gap:1.9rem;padding:.1rem 1rem .75rem}
   .lh-nav a{color:#3c4043;text-decoration:none;font-size:.95rem;font-weight:400}.lh-nav a:hover{color:var(--accent)}}
-.basket-fab{background:#fff0a3!important;border:3px solid #ffb800!important;color:#6b3f00!important}
+.basket-fab{background:#fff!important;border:1.5px solid #1c1c1e!important;color:#1c1c1e!important}
+.sticky-buy .btn{background:#1c1c1e!important}.sticky-buy .btn:hover{background:#000!important}
+.upload .u-btn{border-radius:10px;font-weight:600}
 .order-box .bb-pay{margin-top:.2rem}
 .order-total{align-items:baseline}
 #totalNote{font-size:.85rem;font-weight:400}

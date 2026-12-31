@@ -67,7 +67,7 @@
   // page's main button (first-time visitors on phones), wait until they've scrolled past it.
   function ask() {
     show();
-    var b = document.querySelector(".hx-act .bb, #v-start .bb");
+    var b = document.querySelector(".lx-try, .hx-act .bb, #v-start .bb");
     if (!bar || !b || !b.offsetHeight) return;
     var h = bar.offsetHeight, covered = function () { return b.getBoundingClientRect().bottom + 8 > window.innerHeight - h; };
     if (!covered()) return;

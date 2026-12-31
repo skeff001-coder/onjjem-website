@@ -78,11 +78,11 @@
     add.className = "bb bb-basket bb-s"; add.style.margin = ".7rem 0 0";
     add.dataset.item = i;
     add.dataset.type = "basket";
-    add.innerHTML = ONJJEM_bubble("🧺", "Basket here", "Add it and keep shopping");
+    add.innerHTML = ONJJEM_bubble("", "Add to Basket");
     add.style.display = buy.style.display;
     buy.after(add);
     buy.className = "bb bb-pay bb-s";
-    buy.innerHTML = ONJJEM_bubble("💳", "Pay here", ONJJEM_payWords());
+    buy.innerHTML = ONJJEM_bubble("", "Buy Now", ONJJEM_payWords());
     add.addEventListener("click", () => addToBasket(i, add));
     // Show the basket button whenever the page shows its Buy button.
     new MutationObserver(() => { add.style.display = buy.style.display; })

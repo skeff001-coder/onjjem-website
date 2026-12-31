@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="https://onjjem.com/img/home/cartoon-share.jpg">
 <link rel="canonical" href="https://onjjem.com/cartoon">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261231a">
-<link rel="stylesheet" href="/bubbles.css?v=20261231a">
+<link rel="stylesheet" href="/bubbles.css?v=20261231b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -54,7 +54,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 .ba figure:first-child img{object-position:46% 50%}
 .ba figcaption{text-align:center;font-size:.9rem;color:#5f6368;margin-top:.35rem}
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:1.5rem 0 0;text-align:center}
-.prices div{border:1px solid #f5bfe0;border-radius:16px;background:#fff5fb;padding:.75rem .3rem}
+.prices div{border:1px solid #e6e3df;border-radius:12px;background:#fff;padding:.75rem .3rem}
 .prices b{display:block;font-size:1.25rem;font-weight:600;line-height:1.2}.prices span{font-size:.88rem;color:#5f6368}
 .us .uk{display:none}
 .pic{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;border-radius:16px;margin:0 auto 1.2rem;background:#f7f6f4}
@@ -64,13 +64,13 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 .work img{display:block;width:100%;max-height:46vh;object-fit:cover;filter:saturate(.7) brightness(1.04)}.work img[hidden]{display:none}
 .work::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);background-size:220% 100%;animation:sw 1.7s linear infinite}
 @keyframes sw{from{background-position:160% 0}to{background-position:-60% 0}}
-.bar{height:6px;background:#ffe3f3}.bar i{display:block;height:100%;width:8%;background:#ff4fb8;animation:gr 18s cubic-bezier(.2,.7,.3,1) forwards}
+.bar{height:6px;background:#ece8e1}.bar i{display:block;height:100%;width:8%;background:#1c1c1e;animation:gr 18s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes gr{to{width:94%}}
 .packs{border:0;margin:0 0 1.1rem}.packs legend{font-size:1.15rem;font-weight:600;text-align:center;width:100%;margin:0 0 .6rem}
 .packs label{display:flex;align-items:center;gap:.8rem;border:1.5px solid #dcd8d2;border-radius:14px;padding:.75rem .95rem;margin:0 0 .55rem;cursor:pointer}
-.packs label:has(:checked){border-color:#17d36a;background:#f1fdf5}
+.packs label:has(:checked){border-color:#1c1c1e;background:#f8f6f3}
 .packs label:has(:focus-visible){outline:2px solid #1a1a1a;outline-offset:2px}
-.packs input{width:20px;height:20px;accent-color:#0f9d4f;flex:none}
+.packs input{width:20px;height:20px;accent-color:#1c1c1e;flex:none}
 .packs span{flex:1;min-width:0}.packs b{display:block;font-weight:500;line-height:1.3}.packs small{color:#5f6368;font-size:.88rem}.packs em{font-style:normal;font-weight:600;font-size:1.1rem}
 .err{color:#b3261e;text-align:center;font-size:.95rem;margin:.7rem 0 0}.err:empty{display:none}
 #giftBox{margin:2rem 0 0;padding:1.4rem 0 0;border-top:1px solid #eceae6}#giftBox .under{margin:0 0 1rem}
@@ -84,8 +84,8 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 .m-cushion img{width:88px;height:88px;border-radius:18px/22px;box-shadow:0 10px 16px rgba(80,50,30,.32)}
 .m-blanket img{width:104px;height:82px;border-radius:9px;transform:rotate(-5deg);outline:5px solid #fbf7f1;box-shadow:0 9px 14px rgba(80,50,30,.3)}
 .row{display:flex;gap:.6rem;margin:.9rem 0 0}
-.ghost{flex:1;min-height:50px;padding:.5rem .8rem;border:1px solid #cfcac3;border-radius:999px;background:#fff;color:#1a1a1a;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.25;font-family:inherit;cursor:pointer}.ghost:hover{border-color:#8a867f}.ghost[hidden]{display:none}
-.more{margin:1.3rem 0 0;padding:1.1rem 1rem;border-radius:18px;background:#fff5fb}.more[hidden]{display:none}.more p{text-align:center;font-size:1.05rem;margin:0 0 .8rem}
+.ghost{flex:1;min-height:50px;padding:.5rem .8rem;border:1px solid #cfcac3;border-radius:10px;background:#fff;color:#1a1a1a;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.25;font-family:inherit;cursor:pointer}.ghost:hover{border-color:#8a867f}.ghost[hidden]{display:none}
+.more{margin:1.3rem 0 0;padding:1.1rem 1rem;border-radius:14px;background:#f7f5f2}.more[hidden]{display:none}.more p{text-align:center;font-size:1.05rem;margin:0 0 .8rem}
 .it{margin:1.8rem 0 0;padding:0 0 1.8rem;border-bottom:1px solid #eceae6}.it:last-child{border:0}
 .sealed{margin:1.1rem 0 0;padding:.9rem;border-radius:14px;background:#eeeefb;color:#2a2a6a;text-align:center;font-size:.98rem}
 .cap{margin:1.1rem 0 0;border-radius:16px;background:#17163a;color:#fff;padding:0 1.1rem}
@@ -94,7 +94,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 .cap summary b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;font-weight:600}.cap summary span{display:block;color:#cfcfe6;font-size:.92rem;line-height:1.45;margin-top:.15rem}
 .cap label{display:block;font-size:.92rem;margin:0 0 .9rem;color:#e6e6f5}
 .cap textarea,.cap input{display:block;width:100%;margin-top:.35rem;padding:.7rem .8rem;border:0;border-radius:10px;background:#fff;color:#1a1a1a;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.4;font-family:inherit;min-height:48px}
-.seal{width:100%;min-height:50px;border:0;border-radius:999px;background:#fff;color:#17163a;font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;margin:0 0 1.1rem}.seal:disabled{opacity:.6}
+.seal{width:100%;min-height:50px;border:0;border-radius:10px;background:#fff;color:#17163a;font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;margin:0 0 1.1rem}.seal:disabled{opacity:.6}
 .cap .err{color:#ffc9c4;margin:-.4rem 0 1rem}
 @media(min-width:760px){#main{padding-top:2.2rem}h1{font-size:2.6rem}.m{height:150px}.m-canvas img{width:104px;height:112px}}
 @media(prefers-reduced-motion:reduce){.work::after{animation:none}}
@@ -113,7 +113,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
-<script src="/consent.js?v=20261231a" defer></script>
+<script src="/consent.js?v=20261231x" defer></script>
 </head>
 <body>
 <header class="top"><a href="/" id="shopLink" class="bk" aria-label="Back to the shop">‹ Shop</a><a href="/" id="homeLink"><img src="/img/onjjem-logo.webp?v=1" alt="ONJJEM personalised gifts" width="782" height="380"></a><span></span></header>
@@ -126,7 +126,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
     <figure><img src="/img/home/cartoon-photo.webp" alt="A family and their dog, the real photo" width="600" height="600"><figcaption>Your photo</figcaption></figure>
     <figure><img src="/img/home/cartoon-square.webp" alt="The same family and dog as cartoon characters" width="800" height="800"><figcaption>Your cartoon</figcaption></figure>
   </div>
-  <button type="button" class="bb bb-cartoon" data-pick><i aria-hidden="true">📸</i><span><b>Cartoon here</b><small>Add your photo and see it free</small></span></button>
+  <button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">🎨</i><span><b>Turn my photo into a cartoon</b><small>Preview free</small></span></button>
   <p class="under" id="startNote">No sign-up, no card. Only pay if you love it.</p>
   <div class="uk prices" aria-label="Prices">
     <div><b>£1.99</b><span>1 cartoon</span></div><div><b>£4.99</b><span>3 cartoons</span></div><div><b>£6.99</b><span>5 cartoons</span></div>
@@ -161,7 +161,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
       <label><input type="radio" name="pack" value="3"><span><b id="p3">This one and 2 more photos</b><small>Save 98p</small></span><em>£4.99</em></label>
       <label><input type="radio" name="pack" value="5"><span><b id="p5">This one and 4 more photos</b><small>Save £2.96</small></span><em>£6.99</em></label>
     </fieldset>
-    <button type="button" class="bb bb-pay" id="payBtn"><i aria-hidden="true">💳</i><span><b>Pay here</b><small id="paySmall">£1.99</small></span></button>
+    <button type="button" class="bb bb-pay" id="payBtn"><span><b>Buy Now</b><small id="paySmall">£1.99</small></span></button>
     <p class="err" id="payErr" role="alert"></p>
     <p class="fine">Download it straight after you pay, and we'll email it too. We start as soon as you pay, so it can't be cancelled, but if it isn't right we'll redraw it or refund you.</p>
   </div>
@@ -177,7 +177,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 <section id="v-pack" class="v" hidden>
   <h2 id="packTitle">Your cartoons</h2>
   <p class="under" id="packNote"></p>
-  <div id="moreBox" class="more" hidden><p id="moreText"></p><button type="button" class="bb bb-cartoon" data-pick><i aria-hidden="true">📸</i><span><b id="moreBtn">Next photo</b><small>Already paid for</small></span></button></div>
+  <div id="moreBox" class="more" hidden><p id="moreText"></p><button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">📸</i><span><b id="moreBtn">Next photo</b><small>Already paid for</small></span></button></div>
   <p class="err" id="packErr" role="alert"></p>
   <div id="items"></div>
 </section>
@@ -186,12 +186,12 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 <section id="v-oops" class="v" hidden>
   <h2 id="oopsTitle">That didn't work</h2>
   <p class="under" id="oopsText" style="margin-bottom:1.3rem"></p>
-  <button type="button" class="bb bb-cartoon" data-pick><i aria-hidden="true">📸</i><span><b>Try a photo</b><small>You haven't been charged</small></span></button>
+  <button type="button" class="bb bb-cartoon bb-main" data-pick><i aria-hidden="true">📸</i><span><b>Try a photo</b><small>You haven't been charged</small></span></button>
 </section>
 </main>
 <input type="file" id="file" accept="image/*" hidden>
 <script>const API_BASE = "https://onjjem-production-5ef8.up.railway.app";</script>
-<script src="/cartoonify-shared.js?v=20261231a"></script>
+<script src="/cartoonify-shared.js?v=20261231b"></script>
 <script>
 (function () {
   var Q = new URLSearchParams(location.search), US = Q.get("region") === "us", $ = function (id) { return document.getElementById(id); };
@@ -275,7 +275,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
 
   // ── Paying ──
   var chosen = function () { return +document.querySelector("[name=pack]:checked").value; }, wallet = "card";
-  try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) wallet = "Apple Pay or card"; } catch (e) {}
+  try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) wallet = "Apple Pay or Card"; } catch (e) {}
   function price() { $("paySmall").textContent = PRICES[chosen()] + ", " + wallet; }
   document.querySelectorAll("[name=pack]").forEach(function (r) { r.onchange = price; });
   $("payBtn").onclick = async function () {
@@ -315,7 +315,7 @@ h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
     $("packErr").textContent = ""; box.innerHTML = "";
     d.items.slice().reverse().forEach(function (i) {
       var el = document.createElement("article"); el.className = "it";
-      el.innerHTML = '<img class="pic" alt="Your cartoon" loading="lazy"><button type="button" class="bb bb-pay" data-a="save"><i aria-hidden="true">📲</i><span><b>Save it</b><small>Full quality, no watermark</small></span></button><div class="row"><button type="button" class="ghost" data-a="gift">Put it on a gift</button>' + (i.canRedraw ? '<button type="button" class="ghost" data-a="redo">Redraw it once, free</button>' : "") + "</div>" +
+      el.innerHTML = '<img class="pic" alt="Your cartoon" loading="lazy"><button type="button" class="bb bb-main" data-a="save"><i aria-hidden="true">📲</i><span><b>Save it</b><small>Full quality, no watermark</small></span></button><div class="row"><button type="button" class="ghost" data-a="gift">Put it on a gift</button>' + (i.canRedraw ? '<button type="button" class="ghost" data-a="redo">Redraw it once, free</button>' : "") + "</div>" +
         (i.sealed ? '<p class="sealed">🔒 In a time capsule until ' + i.sealed + "</p>" : '<details class="cap"><summary><b>Send it to 2027</b><span>Seal it in a time capsule with a secret note. We\'ll email both back to you on the day you pick.</span></summary><label>Your secret note<textarea maxlength="500" rows="3" placeholder="Remember how good tonight was?"></textarea></label><label>Open it on<input type="date"></label><button type="button" class="seal" data-a="seal">Seal it</button><p class="err" role="alert"></p></details>');
       el.querySelector("img").src = url(i);
       el.querySelector('[data-a="save"]').onclick = function () { save(i); };

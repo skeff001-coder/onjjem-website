@@ -21,7 +21,7 @@
   } catch (e) {}
   gtag('config', 'G-3L30Q5L3MW');
 </script>
-<link rel="stylesheet" href="/landing.css?v=20261231b">
+<link rel="stylesheet" href="/landing.css?v=20261231c">
 <style>
   .gc-wrap{max-width:1100px;margin:0 auto}
   .gc-hero{display:grid;gap:1rem;align-items:center;max-width:900px;margin:1.2rem auto 0;padding:0 1.2rem}
@@ -69,7 +69,7 @@ footer a{color:#d6304a!important}
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
-<script src="/consent.js?v=20261231a" defer></script>
+<script src="/consent.js?v=20261231x" defer></script>
 </head>
 <body>
 
@@ -97,7 +97,7 @@ footer a{color:#d6304a!important}
 </main>
 <div id="ftr"></div>
 <script>window.ONJJEM_REGION = "us";</script>
-<script src="/landing.js?v=20261231a"></script>
+<script src="/landing.js?v=20261231b"></script>
 <script>document.getElementById("hdr").innerHTML = ONJJEM_headerHtml(); document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();</script>
 
 <script>
@@ -120,7 +120,7 @@ const grid = document.getElementById("products");
     '<select id="gcSel" style="width:100%;padding:.85rem;border:1px solid #d6d3cf;border-radius:10px;font-size:1.1rem;font-weight:700;background:#fff;color:#1a1a1a;margin-bottom:.8rem">' +
     ITEMS.map(function (it, i) { return '<option value="' + i + '"' + '' + '>$' + it.amount + ' Gift Card</option>'; }).join("") + '</select>' +
     '<p class="price" id="gcPrice"></p><p class="desc" id="gcDesc"></p>' +
-    '<button class="bb bb-pay buy-btn" id="gcBuy" data-i="0"><i aria-hidden="true">💳</i><span><b>Pay here</b><small>Secure card payment</small></span></button><p class="status" id="gcStatus" data-status="0"></p></div>';
+    '<button class="bb bb-pay buy-btn" id="gcBuy" data-i="0"><span><b>Buy Now</b><small>Secure Card Payment</small></span></button><p class="status" id="gcStatus" data-status="0"></p></div>';
   grid.appendChild(card);
   const sel = card.querySelector("#gcSel"), pr = card.querySelector("#gcPrice"), ds = card.querySelector("#gcDesc"), bt = card.querySelector("#gcBuy"), st = card.querySelector("#gcStatus");
   function show() { const i = sel.value; pr.textContent = "$" + ITEMS[i].amount; ds.textContent = ITEMS[i].desc; bt.dataset.i = i; st.dataset.status = i; st.textContent = ""; }
@@ -147,7 +147,7 @@ document.querySelectorAll(".buy-btn").forEach(function (btn) {
 });
 </script>
 <script>
-try{if(window.ApplePaySession&&ApplePaySession.canMakePayments())document.querySelector("#gcBuy small").textContent="Apple Pay or card"}catch(e){}
+try{if(window.ApplePaySession&&ApplePaySession.canMakePayments())document.querySelector("#gcBuy small").textContent="Apple Pay or Card"}catch(e){}
 </script>
 </body>
 </html>

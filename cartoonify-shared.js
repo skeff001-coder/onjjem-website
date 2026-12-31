@@ -137,11 +137,11 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
       <p class="cartoon-email-note cartoon-highlight">${isHalloween ? "We'll turn your photo into a cute Halloween cartoon, with a costume, pumpkins and a spooky moonlit night, for just £1.99." : isChristmas ? "We'll turn your photo into a cosy Christmas cartoon, with a Santa hat, fairy lights and falling snow, for just £1.99." : "Turn everyone in your photo into their own unique cartoon character — for just £1.99."}</p>
       <p class="cartoon-email-note">Free to preview first. No obligation, no risk — just tap below and see the magic.</p>
       ${canPick ? `<div data-role="stylepick" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px">
-        <button type="button" data-style="${baseStyle}" class="cartoon-btn-secondary" style="border:2px solid #ff4fb8;font-weight:800">${baseLabel}</button>
+        <button type="button" data-style="${baseStyle}" class="cartoon-btn-secondary" style="border:2px solid #1c1c1e;font-weight:800">${baseLabel}</button>
         ${ONJJEM_xmasSeason() && !isChristmas && !isHalloween ? `<button type="button" data-style="christmas" class="cartoon-btn-secondary" style="font-weight:800">🎄 Christmas</button>` : ""}
         <button type="button" data-style="royal" class="cartoon-btn-secondary" style="font-weight:800">👑 Royal</button>
       </div><p class="cartoon-email-note" style="margin:0 0 4px;font-size:12px">Royal: crowns, velvet robes and a palace, for pets and people!</p>` : ""}
-      ${ONJJEM_bub("cartoon", "🎨", "Cartoon here", "See it free first", 'data-role="generate" style="margin-top:12px"')}
+      ${ONJJEM_bub("cartoon bb-main", "🎨", "Turn my photo into a cartoon", "Preview free", 'data-role="generate" style="margin-top:12px"')}
       <div style="margin-top: 10px;">
         <button class="cartoon-btn-secondary" data-role="skip" style="width:100%">No Thanks, Just My Order</button>
       </div>
@@ -155,7 +155,7 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
   });
   overlay.querySelectorAll('[data-role="stylepick"] button').forEach((btn) => btn.addEventListener("click", () => {
     style = btn.getAttribute("data-style") || undefined;
-    overlay.querySelectorAll('[data-role="stylepick"] button').forEach((x) => { x.style.border = x === btn ? "2px solid #ff4fb8" : ""; });
+    overlay.querySelectorAll('[data-role="stylepick"] button').forEach((x) => { x.style.border = x === btn ? "2px solid #1c1c1e" : ""; });
     try { gtag("event", "cartoon_style", { style: style || "classic" }); } catch (e) {}
   }));
 
@@ -180,7 +180,7 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
         card.innerHTML = ONJJEM_freeText(`
           <div class="cartoon-preview-title">You've used your free previews ✨</div>
           <p class="cartoon-email-note">No problem — you can still add a Custom Cartoon upgrade for £1.99 and see the real, unwatermarked result once your order is placed.</p>
-          ${ONJJEM_bub("cartoon", "🎨", "Yes, add it", "Cartoon for £1.99", 'data-role="yes-blind" style="margin-top:12px"')}
+          ${ONJJEM_bub("cartoon bb-main", "🎨", "Yes, add it", "Cartoon for £1.99", 'data-role="yes-blind" style="margin-top:12px"')}
           <div style="margin-top: 10px;">
             <button class="cartoon-btn-secondary" data-role="skip2" style="width:100%">No Thanks, Just My Order</button>
           </div>
@@ -206,7 +206,7 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
         <div class="cartoon-preview-title">Here's your cartoon! ✨</div>
         <img class="cartoon-preview-img" src="${previewSrc}" alt="Your cartoon preview" style="display:block; margin:0 auto 14px; border-radius: 12px; max-height:44vh; max-height:44svh; width:auto; max-width:100%; object-fit:contain;">
         <p class="cartoon-email-note">This exact cartoon goes on your gift, in full quality.</p>
-        ${ONJJEM_bub("cartoon", "🎨", "Yes, use this", "Cartoon for £1.99, no watermark", 'data-role="yes" style="margin-top:12px"')}
+        ${ONJJEM_bub("cartoon bb-main", "🎨", "Yes, use this", "Cartoon for £1.99, no watermark", 'data-role="yes" style="margin-top:12px"')}
         <div style="margin-top: 10px;">
           <button class="cartoon-btn-secondary" data-role="no" style="width:100%">No Thanks, Use My Plain Photo</button>
         </div>
@@ -313,7 +313,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
         // No more free looks today. In the UK they can still buy the cartoon and put it on their gift with nothing extra to pay.
         card.innerHTML = `<div class="cartoon-preview-title">That's today's free looks</div>
           <p class="cartoon-email-note">${free ? "Come back tomorrow for more, or order with your photo just as it is." : "Still want this one? Buy the cartoon for £1.99, then put it on your gift at no extra cost."}</p>
-          ${free ? "" : ONJJEM_bub("cartoon", "🎨", "Get this cartoon", "£1.99, then free on your gift", 'data-role="buy"')}
+          ${free ? "" : ONJJEM_bub("cartoon bb-main", "🎨", "Get this cartoon", "£1.99, then free on your gift", 'data-role="buy"')}
           <button class="cartoon-btn-secondary" data-role="ok" style="width:100%;margin-top:14px">${free ? "OK" : "No thanks, keep my photo"}</button>`;
         card.querySelector('[data-role="ok"]').onclick = close;
         const buy = card.querySelector('[data-role="buy"]');
@@ -335,7 +335,7 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
       const src = `data:${data.mimeType};base64,${data.base64Image}`;
       card.innerHTML = `<div class="cartoon-preview-title">Here's your cartoon! ✨</div>
         <img class="cartoon-preview-img" src="${src}" alt="Your cartoon preview" style="display:block;margin:0 auto 12px;border-radius:12px;max-height:44vh;max-height:44svh;width:auto;max-width:100%;object-fit:contain">
-        ${ONJJEM_bub("cartoon", "🎨", "Yes, use this", free ? "Free with your gift. The mark won't be printed" : "£1.99 extra. The mark won't be printed", 'data-role="use"')}
+        ${ONJJEM_bub("cartoon bb-main", "🎨", "Yes, use this", free ? "Free with your gift. The mark won't be printed" : "£1.99 extra. The mark won't be printed", 'data-role="use"')}
         <button class="cartoon-btn-secondary" data-role="share" style="width:100%;margin-top:16px">Share it with friends</button>
         <button class="cartoon-btn-secondary" data-role="no" style="width:100%;margin-top:10px">No thanks, keep my photo</button>`;
       card.querySelector('[data-role="share"]').onclick = () => ONJJEM_shareCartoon(src);

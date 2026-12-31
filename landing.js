@@ -97,8 +97,8 @@ function ONJJEM_nyBar() {
   return Date.now() < ONJJEM_NY.hook ? `<div class="ny-bar"><span class="ny-long">Don't let your 2026 memories stay trapped on your phone. </span>Turn your favourite moments into 2027 keepsakes ✨</div>` : "";
 }
 // Bubble buttons: pink = cartoon, green = pay, yellow = basket (styles in bubbles.css).
-function ONJJEM_bubble(icon, big, small) { return `<i aria-hidden="true">${icon}</i><span><b>${big}</b>${small ? `<small>${small}</small>` : ""}</span>`; }
-function ONJJEM_payWords() { try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) return "Apple Pay or card"; } catch (e) {} return "Secure card payment"; }
+function ONJJEM_bubble(icon, big, small) { return `${icon ? `<i aria-hidden="true">${icon}</i>` : ""}<span><b>${big}</b>${small ? `<small>${small}</small>` : ""}</span>`; }
+function ONJJEM_payWords() { try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) return "Apple Pay or Card"; } catch (e) {} return "Secure Card Payment"; }
 // Christmas special: the cartoon is free on every UK gift from 1 Nov to 12 Dec.
 function ONJJEM_xmasFree() { const t = Date.now(); return t >= Date.parse("2026-11-01T00:00:00Z") && t < Date.parse("2026-12-13T00:00:00Z"); }
 if (ONJJEM_xmasFree()) window.ONJJEM_CARTOON_FREE = true;
@@ -958,8 +958,8 @@ function ONJJEM_renderLanding(P) {
         <div class="order-total"><span>Total <small id="totalNote" style="color:var(--muted)">(${ONJJEM_deliveryWord()})</small></span><strong id="total">${money(opts[selected].price)}</strong></div>
         <p class="order-note" style="margin:0 0 ${ONJJEM_nyNote() ? "0.75rem" : "0"};text-align:center">${ONJJEM_nyNote()}</p>
         ${P.confirmText ? `<label class="ft-note" id="confirmRow" style="display:none;gap:.5rem;align-items:flex-start;text-align:left;margin:0 0 .75rem;cursor:pointer"><input type="checkbox" id="confirmBox" style="margin-top:.2rem;flex:none;width:1.1rem;height:1.1rem"><span>${P.confirmText}</span></label>` : ""}
-        <button type="button" class="bb bb-pay" id="buyBtn">${ONJJEM_bubble("💳", "Pay here", ONJJEM_payWords())}</button>
-        <button type="button" class="bb bb-basket" id="basketBtn">${ONJJEM_bubble("🧺", "Basket here", "Add it and keep shopping")}</button>
+        <button type="button" class="bb bb-pay" id="buyBtn">${ONJJEM_bubble("", "Buy Now", ONJJEM_payWords())}</button>
+        <button type="button" class="bb bb-basket" id="basketBtn">${ONJJEM_bubble("", "Add to Basket")}</button>
         ${ONJJEM_remindHtml("remindBuy")}
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="order-note" style="margin-top:0.5rem;color:#F3D078;font-weight:700;text-align:center">🎁 Order by 12 December and we'll email you a code for 10% off your next order</p>` : ""}
         <div class="order-status" id="status"></div>
@@ -1210,7 +1210,7 @@ function ONJJEM_renderLanding(P) {
     } else {
       const fee = cartoonFee();
       cartoonBtn.className = "bb bb-cartoon"; cartoonBtn.style.marginTop = ".9rem";
-      cartoonBtn.innerHTML = ONJJEM_bubble("🎨", "Cartoon here", addTok ? "See your photo as a cartoon" : fee ? `See it free. Only ${money(fee)} to print it` : "See it free, included with this gift");
+      cartoonBtn.innerHTML = ONJJEM_bubble("🎨", "Turn my photo into a cartoon", addTok ? "Preview free" : fee ? `+${money(fee)}, preview free` : "Included free with this gift");
     }
   }
 
@@ -1662,7 +1662,7 @@ function ONJJEM_showAddedToast(thumb, name, mugOffer, sku) {
           <div class="cartoon-email-note" style="margin:4px 0 8px">£11.99 (normally £12.99), in the same parcel</div>
           <button class="cartoon-btn-primary" data-a="mug" style="width:100%">Yes, add the mug</button>
         </div>` : ""}
-        <button type="button" class="bb bb-basket" data-a="basket" style="margin-top:.6rem">${ONJJEM_bubble("🧺", "My basket", `${items.length} ${items.length === 1 ? "gift" : "gifts"} inside`)}</button>
+        <button type="button" class="bb bb-basket bb-main" data-a="basket" style="margin-top:.6rem">${ONJJEM_bubble("", "My basket", `${items.length} ${items.length === 1 ? "gift" : "gifts"} inside`)}</button>
         <button class="${/^XSWEAT/.test(String(sku||"")) ? "cartoon-btn-primary" : "cartoon-btn-secondary"}" data-a="more" style="width:100%;margin-top:0.5rem">${/^XSWEAT/.test(String(sku||"")) ? "➕ Add another family member" : "Keep shopping"}</button>
       </div>`;
     document.body.appendChild(t);
@@ -1723,7 +1723,7 @@ async function ONJJEM_openBasket() {
         ${!ONJJEM_isUS() && Date.now() < Date.parse("2026-12-13T00:00:00Z") ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700;text-align:center">🎁 Order by 12 December and we'll email you a code for 10% off your next order</p>` : ""}
         ${nextPct > pct ? `<p class="cartoon-email-note" style="color:#F3D078;font-weight:700">Add ${items.length === 1 ? "1 more gift to save 10%" : "1 more gift to save 12%"} 🎁</p>` : ""}
         ${ONJJEM_nyNote() ? `<p class="cartoon-email-note" style="margin:.5rem 0 0">${ONJJEM_nyNote()}</p>` : ""}
-        <button type="button" class="bb bb-pay" id="basketCheckout" style="margin-top:.8rem">${ONJJEM_bubble("💳", "Pay here", ONJJEM_payWords())}</button>
+        <button type="button" class="bb bb-pay" id="basketCheckout" style="margin-top:.8rem">${ONJJEM_bubble("", "Checkout", ONJJEM_payWords())}</button>
         ${ONJJEM_remindHtml("remindBasket")}
         <div id="basketStatus" class="cartoon-email-note" style="min-height:1.2em;margin-top:0.4rem"></div>
         <p class="cartoon-email-note" style="margin:0.5rem 0 0;font-size:0.82rem;color:#cfc6b4">🔒 Secure checkout by Stripe. Damaged? Replaced free.</p>` : ""}

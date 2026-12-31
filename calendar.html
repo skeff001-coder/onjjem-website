@@ -85,7 +85,7 @@
   @keyframes logoShine{to{background-position:220% center}}
   @media (prefers-reduced-motion:reduce){.logo{animation:none}}
 </style>
-<link rel="stylesheet" href="/bubbles.css?v=20261231a">
+<link rel="stylesheet" href="/bubbles.css?v=20261231b">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -101,7 +101,7 @@
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
-<script src="/consent.js?v=20261231a" defer></script>
+<script src="/consent.js?v=20261231x" defer></script>
 </head>
 <body class="has-sticky">
 <header class="hdr">
@@ -263,8 +263,8 @@
     document.getElementById("count").textContent = n + " of 13 photos added" + (n && n < 13 ? " (we'll repeat them to fill the year)" : "");
     var buy = document.getElementById("buyBtn");
     buy.disabled = !n;
-    var wallet = "card"; try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) wallet = "Apple Pay or card"; } catch (e) {}
-    buy.innerHTML = '<i aria-hidden="true">💳</i><span><b>Pay here</b><small>' + (n ? (US ? "$27.99" : "£24.99") + ", " + wallet : "Add a photo first") + "</small></span>";
+    var wallet = "Card"; try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) wallet = "Apple Pay or Card"; } catch (e) {}
+    buy.innerHTML = '<span><b>Buy Now</b><small>' + (n ? (US ? "$27.99" : "£24.99") + ", " + wallet : "Add a photo first") + "</small></span>";
     document.getElementById("addBtn").textContent = n ? "📸 Add more photos" : "📸 Add photos";
     renderMock();
   }
