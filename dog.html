@@ -15,7 +15,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  try { gtag('consent', 'default', { analytics_storage: localStorage.getItem('onjjem_consent') === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 }); } catch (e) { gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
+  try { (function (s) { var yes = s.getItem('onjjem_consent') === 'granted', ads = yes && s.getItem('onjjem_consent_v') === '2' ? 'granted' : 'denied'; gtag('consent', 'default', { analytics_storage: yes ? 'granted' : 'denied', ad_storage: ads, ad_user_data: ads, ad_personalization: 'denied', wait_for_update: 500 }); })(localStorage); } catch (e) { gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); }
   gtag('js', new Date());
   try {
     var q = new URLSearchParams(location.search);
@@ -59,7 +59,7 @@
       function go(){m(document);new MutationObserver(function(x){x.forEach(function(k){k.addedNodes.forEach(function(n){if(n.nodeType===1)m(n)});if(k.type==="attributes"&&k.target.nodeType===1)m(k.target)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
-<script src="/consent.js?v=20261231x" defer></script>
+<script src="/consent.js?v=20261231y" defer></script>
 </head>
 <body>
 <main>
