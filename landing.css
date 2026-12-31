@@ -592,7 +592,9 @@ input[style*="background:#1f1f1f"],select[style*="background:#1f1f1f"],textarea[
 html{touch-action:manipulation} /* a quick double tap no longer zooms the page and cuts the sides off */
 .ny-bar{background:#17163a;color:#fff;text-align:center;font-size:.82rem;font-weight:500;line-height:1.35;padding:.48rem .9rem}
 .ny-long{display:none}
-@media(min-width:760px){.ny-long{display:inline}.ny-bar{font-size:.9rem}}
+@media(max-width:379px){.ny-bar{font-size:.76rem;padding:.48rem .5rem}}
+@media(min-width:760px){.ny-bar{font-size:.9rem}}
+@media(min-width:860px){.ny-long{display:inline}}
 .lh{position:sticky;top:0;z-index:45;background:#fff;border-bottom:1px solid #eceae6}
 #order,#gifts,#reminders,#calendar{scroll-margin-top:74px}
 .lh-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:1180px;margin:0 auto;padding:.4rem .5rem}

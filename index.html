@@ -33,7 +33,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261231a">
+<link rel="stylesheet" href="/landing.css?v=20261231b">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261231a" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="/img/home/cartoon-hero-tall.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bubble.woff2" crossorigin>
@@ -71,7 +71,7 @@ html:not(.cal) .if-cal{display:none!important}.cal .no-cal{display:none!importan
 .hx{background:#fbeed2}
 .hx-in{position:relative;display:grid;max-width:1180px;margin:0 auto}
 .hx-pic,.hx-txt{grid-area:1/1}
-.hx-pic{position:relative;overflow:hidden;height:min(148vw,585px)}
+.hx-pic{position:relative;overflow:hidden;height:min(148vw,610px)}
 .hx-pic>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .hx-pic::before{content:"";position:absolute;inset:0 0 auto;height:25%;background:linear-gradient(rgba(255,247,224,.92),rgba(255,247,224,.78) 58%,rgba(255,247,224,0));z-index:1}
 .hx-txt{position:relative;z-index:2;display:flex;flex-direction:column;padding:.8rem 1rem .9rem;pointer-events:none}
@@ -84,6 +84,21 @@ html:not(.cal) .if-cal{display:none!important}.cal .no-cal{display:none!importan
 .hx-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .hx-photo figcaption{padding:.22rem 0 .28rem;text-align:center;font-size:.72rem;line-height:1.2;color:#3c4043}
 .hx-in input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* Big phones on their side and small tablets: a taller picture, so the headline stays clear of the faces */
+@media(min-width:441px) and (max-width:559px){.hx-pic{height:min(148vw,700px)}}
+/* Tablets: words on the left, picture on the right, like the laptop version but smaller */
+@media(min-width:560px) and (max-width:859px){
+  .hx{background:linear-gradient(100deg,#fff6df 0,#fdeabd 60%,#f7dc9d 100%)}
+  .hx-in{grid-template-columns:1fr 1fr;align-items:center;gap:1.8rem;padding:1.6rem 1.2rem 1.9rem}
+  .hx-pic{grid-area:1/2;height:clamp(350px,58vw,470px);border-radius:16px;overflow:visible}
+  .hx-pic>img{border-radius:16px;object-position:50% 46%}
+  .hx-pic::before{display:none}
+  .hx-txt{grid-area:1/1;padding:0;display:block}
+  .hx h1{font-size:clamp(1.9rem,4.7vw,2.5rem);text-align:left}
+  .hx-sub{display:block;font-size:1rem;line-height:1.5;color:#4b3a22;margin:.8rem 0 1.2rem}
+  .hx-act .bb{padding:.55rem .8rem;gap:.6rem}
+  .hx-photo{right:auto;left:-26px;top:auto;bottom:-12px;width:128px;max-width:none;transform:rotate(-5deg)}
+}
 @media(min-width:860px){
   .hx{background:linear-gradient(100deg,#fff6df 0,#fdeabd 60%,#f7dc9d 100%)}
   .hx-in{grid-template-columns:1fr 1.02fr;align-items:center;gap:3rem;padding:2.4rem 1rem}
