@@ -18,79 +18,86 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cartoon Your Pic — Free Preview | ONJJEM</title>
-<meta name="description" content="Upload your photo and see it as a cartoon, FREE. No obligation. Free UK delivery if you put it on a gift.">
-<meta property="og:title" content="See your pet as a cartoon FREE | ONJJEM">
-<meta property="og:description" content="Upload a photo and see it as a cartoon in seconds. Put it on a Magic Reveal mug: pour in a hot drink and it appears.">
-<meta property="og:image" content="https://onjjem.com/magic-mug-cat.jpg?v=9">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="800">
+<title>Turn Your Photo Into a Cartoon | See It Free | ONJJEM</title>
+<meta name="description" content="Upload a photo of your family or pet and see it as a cartoon, free. Love it? Keep it from £1.99 or put it on a gift with free UK delivery.">
+<meta property="og:title" content="Turn any photo into a cartoon | ONJJEM">
+<meta property="og:description" content="Family, pets, anyone. Upload a photo and see your cartoon free.">
+<meta property="og:image" content="https://onjjem.com/img/home/cartoon-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://onjjem.com/cartoon">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://onjjem.com/magic-mug-cat.jpg?v=9">
+<meta name="twitter:image" content="https://onjjem.com/img/home/cartoon-share.jpg">
 <link rel="canonical" href="https://onjjem.com/cartoon">
-<link rel="stylesheet" href="/cartoonify-shared.css?v=20261219b">
+<link rel="stylesheet" href="/cartoonify-shared.css?v=20261231a">
+<link rel="stylesheet" href="/bubbles.css?v=20261231a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-  :root{--gold:#d4af37}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#0b0906;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;text-align:center}
-  .brand{color:#d6304a;font-weight:800;letter-spacing:4px;font-size:1.4rem;margin-bottom:10px}
-  .headline{font-size:1.6rem;font-weight:800;line-height:1.25;margin-bottom:22px;max-width:520px}
-  .upload-btn{width:100%;max-width:520px;padding:20px;border:none;border-radius:22px;font-size:1.25rem;font-weight:800;color:#1a1306;cursor:pointer;
-    background:linear-gradient(110deg,#c9a03c 0%,#e2c46a 45%,#f5e6b8 55%,#c9a03c 100%);background-size:250% 100%;animation:shine 3s linear infinite;box-shadow:0 0 30px rgba(212,175,55,.35)}
-  @keyframes shine{0%{background-position:100% 0}100%{background-position:-150% 0}}
-  .sub-note{color:#b9ad92;margin-top:14px;font-size:.95rem;max-width:520px}
-  .free-pill{display:inline-block;background:#2a210d;border:1px solid #d4af37;color:#d6304a;font-weight:800;font-size:.85rem;letter-spacing:1px;padding:6px 14px;border-radius:999px;margin-bottom:12px}
-  .ba{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%;max-width:520px;margin:0 auto 18px}
-  .ba figure{margin:0}
-  .ba img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid #4a3d1f}
-  .ba figcaption{font-size:.8rem;color:#b9ad92;margin-top:5px;font-weight:600}
-  .ba figure.after img{border-color:#d4af37;box-shadow:0 0 18px rgba(212,175,55,.45);animation:glow 2s ease-in-out infinite}
-  .ba figure.after figcaption{color:#d6304a}
-  .ba .arrow{font-size:1.5rem;color:#d6304a;animation:nudge 1.2s ease-in-out infinite}
-  @keyframes glow{50%{box-shadow:0 0 30px rgba(212,175,55,.75)}}
-  @keyframes nudge{50%{transform:translateX(4px)}}
-  .hw-link{display:block;max-width:520px;margin:16px auto 0;padding:14px;border-radius:16px;border:1px solid #ff8a1f;background:#2a1606;color:#ffb35c;font-weight:700;text-decoration:none}
-  .ticks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;color:#5f6368;font-size:.88rem;margin-top:14px;max-width:520px}
-  .mock{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:4px 0 14px}
-  .mock a{display:block;text-decoration:none;color:#d6304a;font-weight:700;font-size:.9rem}
-  .mock a span{display:block;color:#b9ad92;font-weight:500;font-size:.78rem}
-  .mk{height:112px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;position:relative;overflow:hidden}
-  .mk-canvas{background:linear-gradient(#efe6d8,#d9c9b2)}
-  .mk-canvas img{width:70%;aspect-ratio:1;object-fit:cover;box-shadow:5px 7px 10px rgba(0,0,0,.35);border-right:4px solid rgba(0,0,0,.18);border-bottom:4px solid rgba(0,0,0,.25)}
-  .mk-mug{background:linear-gradient(#2a2418,#17130b)}
-  .mk-mug .cup{width:62%;height:74%;background:#fff;border-radius:6px 6px 14px 14px;position:relative;display:flex;align-items:center;justify-content:center}
-  .mk-mug .cup:after{content:"";position:absolute;right:-17px;top:22%;width:16px;height:42%;border:5px solid #fff;border-left:none;border-radius:0 14px 14px 0}
-  .mk-mug img{width:78%;aspect-ratio:1;object-fit:cover;border-radius:4px}
-  .mk-blanket{background:linear-gradient(#3a2f4a,#221a2c)}
-  .mk-blanket img{width:82%;aspect-ratio:1;object-fit:cover;border-radius:10px;transform:rotate(-6deg);box-shadow:0 6px 14px rgba(0,0,0,.4);outline:5px solid #f5efe4}
-  .love{font-size:1.05rem;color:#fff;margin:0 0 4px}
-  .code{display:inline-block;background:#f3d078;color:#17130b;font-weight:800;padding:2px 8px;border-radius:6px}
-  #gifts{display:none;width:100%;max-width:520px;margin-top:8px}
-  #gifts h2{font-size:1.35rem;margin-bottom:6px}
-  #gifts p{color:#b9ad92;margin-bottom:16px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .grid a{display:block;padding:16px 10px;border-radius:14px;border:1px solid #4a3d1f;background:#17130b;color:#d6304a;font-weight:700;text-decoration:none}
-  .grid a span{display:block;color:#b9ad92;font-weight:500;font-size:.85rem;margin-top:3px}
-  #again{background:none;border:none;color:#b9ad92;text-decoration:underline;margin-top:16px;font-size:.95rem;cursor:pointer}
-</style>
-<style>/* Clean white theme (18 Dec 2026) */
-body{background:#fff!important;color:#1a1a1a!important}
-.brand{color:#1a1a1a!important;letter-spacing:.14em!important}
-.headline,.love,#gifts h2{color:#1a1a1a!important}
-.upload-btn{background:#d6304a!important;color:#fff!important;animation:none!important;box-shadow:none!important;border-radius:10px!important}
-.sub-note,.ba figcaption,#gifts p,.mock a span,.grid a span,#again{color:#5f6368!important}
-.free-pill{background:#fbeef0!important;border-color:#f3c6ce!important;color:#d6304a!important}
-.ba img{border-color:#e6e3df!important}
-.ba figure.after img{border-color:#e6e3df!important;box-shadow:none!important;animation:none!important}
-.ba figure.after figcaption,.ba .arrow{color:#d6304a!important}
-.ticks{color:#3c4043!important}
-.mock a{color:#1a1a1a!important}
-.mk-mug{background:#f4f3f1!important}.mk-blanket{background:#f4f3f1!important}.mk-canvas{background:#f4f3f1!important}
-.code{background:#fbeef0!important;color:#d6304a!important}
-.grid a{background:#fff!important;border-color:#e6e3df!important;color:#1a1a1a!important}
-.hw-link{display:none!important}
+:root{--accent:#d6304a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{touch-action:manipulation}
+body{background:#fff;color:#1a1a1a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.4rem 1rem;border-bottom:1px solid #eceae6}
+.top img{display:block;height:44px;width:auto;border-radius:9px}
+.top .bk{color:#3c4043;text-decoration:none;font-size:1rem;padding:.6rem 0}
+#main{max-width:520px;margin:0 auto;padding:1.3rem 1rem 4rem;outline:0}
+.v[hidden]{display:none}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;text-align:center;line-height:1.14;color:#1a1a1a}
+h1{font-size:2.05rem;margin:0 auto 1rem;max-width:11em}h2{font-size:1.75rem;margin:0 0 1rem}
+h3{font-size:1.15rem;font-weight:600;text-align:center;margin:0 0 .15rem}
+.under{text-align:center;color:#5f6368;font-size:.98rem;margin:.8rem 0 0}
+.fine{text-align:center;color:#5f6368;font-size:.88rem;margin:.8rem 0 0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 1.1rem}
+.ba img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.ba figure:first-child img{object-position:46% 50%}
+.ba figcaption{text-align:center;font-size:.9rem;color:#5f6368;margin-top:.35rem}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:1.5rem 0 0;text-align:center}
+.prices div{border:1px solid #f5bfe0;border-radius:16px;background:#fff5fb;padding:.75rem .3rem}
+.prices b{display:block;font-size:1.25rem;font-weight:600;line-height:1.2}.prices span{font-size:.88rem;color:#5f6368}
+.us .uk{display:none}
+.pic{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;border-radius:16px;margin:0 auto 1.2rem;background:#f7f6f4}
+.pic.small{max-height:34vh}
+.link{display:block;margin:1.3rem auto 0;border:0;background:none;color:#3c4043;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.3;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.5rem}
+.work{position:relative;max-width:320px;margin:0 auto;border-radius:16px;overflow:hidden;background:#f7f6f4}
+.work img{display:block;width:100%;max-height:46vh;object-fit:cover;filter:saturate(.7) brightness(1.04)}.work img[hidden]{display:none}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);background-size:220% 100%;animation:sw 1.7s linear infinite}
+@keyframes sw{from{background-position:160% 0}to{background-position:-60% 0}}
+.bar{height:6px;background:#ffe3f3}.bar i{display:block;height:100%;width:8%;background:#ff4fb8;animation:gr 18s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes gr{to{width:94%}}
+.packs{border:0;margin:0 0 1.1rem}.packs legend{font-size:1.15rem;font-weight:600;text-align:center;width:100%;margin:0 0 .6rem}
+.packs label{display:flex;align-items:center;gap:.8rem;border:1.5px solid #dcd8d2;border-radius:14px;padding:.75rem .95rem;margin:0 0 .55rem;cursor:pointer}
+.packs label:has(:checked){border-color:#17d36a;background:#f1fdf5}
+.packs label:has(:focus-visible){outline:2px solid #1a1a1a;outline-offset:2px}
+.packs input{width:20px;height:20px;accent-color:#0f9d4f;flex:none}
+.packs span{flex:1;min-width:0}.packs b{display:block;font-weight:500;line-height:1.3}.packs small{color:#5f6368;font-size:.88rem}.packs em{font-style:normal;font-weight:600;font-size:1.1rem}
+.err{color:#b3261e;text-align:center;font-size:.95rem;margin:.7rem 0 0}.err:empty{display:none}
+#giftBox{margin:2rem 0 0;padding:1.4rem 0 0;border-top:1px solid #eceae6}#giftBox .under{margin:0 0 1rem}
+.us #giftBox{margin-top:.5rem;border:0;padding:0}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.9rem 0 1.2rem}
+.mk a{text-align:center;text-decoration:none;color:#1a1a1a;font-size:.95rem;line-height:1.3}.mk small{display:block;color:#5f6368;font-size:.84rem}
+.m{height:118px;border-radius:14px;background:#efe8de;display:flex;align-items:center;justify-content:center;margin:0 0 .5rem;overflow:hidden}
+.m img{display:block;object-fit:cover}
+.m-canvas img{width:78px;height:84px;box-shadow:3px 3px 0 #cdbfac,7px 10px 14px rgba(80,50,30,.35)}
+.m-mug{position:relative}.m-mug::before{content:"";position:absolute;width:66px;height:76px;border-radius:5px 5px 13px 13px;background:#fff;box-shadow:0 9px 14px rgba(80,50,30,.28)}.m-mug::after{content:"";position:absolute;left:calc(50% + 30px);width:14px;height:34px;border:6px solid #fff;border-left:0;border-radius:0 16px 16px 0}.m-mug img{position:relative;z-index:1;width:56px;height:56px;border-radius:3px}
+.m-cushion img{width:88px;height:88px;border-radius:18px/22px;box-shadow:0 10px 16px rgba(80,50,30,.32)}
+.m-blanket img{width:104px;height:82px;border-radius:9px;transform:rotate(-5deg);outline:5px solid #fbf7f1;box-shadow:0 9px 14px rgba(80,50,30,.3)}
+.row{display:flex;gap:.6rem;margin:.9rem 0 0}
+.ghost{flex:1;min-height:50px;padding:.5rem .8rem;border:1px solid #cfcac3;border-radius:999px;background:#fff;color:#1a1a1a;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.25;font-family:inherit;cursor:pointer}.ghost:hover{border-color:#8a867f}.ghost[hidden]{display:none}
+.more{margin:1.3rem 0 0;padding:1.1rem 1rem;border-radius:18px;background:#fff5fb}.more[hidden]{display:none}.more p{text-align:center;font-size:1.05rem;margin:0 0 .8rem}
+.it{margin:1.8rem 0 0;padding:0 0 1.8rem;border-bottom:1px solid #eceae6}.it:last-child{border:0}
+.sealed{margin:1.1rem 0 0;padding:.9rem;border-radius:14px;background:#eeeefb;color:#2a2a6a;text-align:center;font-size:.98rem}
+.cap{margin:1.1rem 0 0;border-radius:16px;background:#17163a;color:#fff;padding:0 1.1rem}
+.cap summary{position:relative;list-style:none;cursor:pointer;padding:1rem 1.6rem 1rem 0}.cap summary::-webkit-details-marker{display:none}
+.cap summary::after{content:"+";position:absolute;right:0;top:.75rem;font-size:1.6rem;line-height:1.2;font-weight:300}.cap[open] summary::after{content:"–"}
+.cap summary b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;font-weight:600}.cap summary span{display:block;color:#cfcfe6;font-size:.92rem;line-height:1.45;margin-top:.15rem}
+.cap label{display:block;font-size:.92rem;margin:0 0 .9rem;color:#e6e6f5}
+.cap textarea,.cap input{display:block;width:100%;margin-top:.35rem;padding:.7rem .8rem;border:0;border-radius:10px;background:#fff;color:#1a1a1a;font-family:inherit;font-size:1rem;font-weight:400;line-height:1.4;font-family:inherit;min-height:48px}
+.seal{width:100%;min-height:50px;border:0;border-radius:999px;background:#fff;color:#17163a;font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;margin:0 0 1.1rem}.seal:disabled{opacity:.6}
+.cap .err{color:#ffc9c4;margin:-.4rem 0 1rem}
+@media(min-width:760px){#main{padding-top:2.2rem}h1{font-size:2.6rem}.m{height:150px}.m-canvas img{width:104px;height:112px}}
+@media(prefers-reduced-motion:reduce){.work::after{animation:none}}
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -109,115 +116,259 @@ body{background:#fff!important;color:#1a1a1a!important}
 <script src="/consent.js?v=20261219a" defer></script>
 </head>
 <body>
-<div id="start">
-  <div class="brand">ONJJEM</div>
-  <div class="free-pill">100% FREE · TAKES 10 SECONDS</div>
-  <p class="headline">Turn your photo into a cartoon ✨</p>
+<header class="top"><a href="/" id="shopLink" class="bk" aria-label="Back to the shop">‹ Shop</a><a href="/" id="homeLink"><img src="/img/onjjem-logo.webp?v=1" alt="ONJJEM personalised gifts" width="782" height="380"></a><span></span></header>
+<main id="main" tabindex="-1">
+
+<!-- 1. Start -->
+<section id="v-start" class="v">
+  <h1>Turn any photo into a cartoon</h1>
   <div class="ba">
-    <figure><img src="/hamster-real.jpg" alt="Real photo of a hamster" width="800" height="600"><figcaption>Real photo</figcaption></figure>
-    <div class="arrow">➜</div>
-    <figure class="after"><img src="/hamster-cartoon.jpg" alt="The same hamster as a cartoon jigsaw" width="800" height="600"><figcaption>Free cartoon ✨</figcaption></figure>
+    <figure><img src="/img/home/cartoon-photo.webp" alt="A family and their dog, the real photo" width="600" height="600"><figcaption>Your photo</figcaption></figure>
+    <figure><img src="/img/home/cartoon-square.webp" alt="The same family and dog as cartoon characters" width="800" height="800"><figcaption>Your cartoon</figcaption></figure>
   </div>
-  <button class="upload-btn" id="pick">📸 Try it with my photo →</button>
-  <div class="ticks"><span>✅ No sign-up</span><span>✅ No card needed</span><span>✅ Pets, family, friends</span></div>
+  <button type="button" class="bb bb-cartoon" data-pick><i aria-hidden="true">📸</i><span><b>Cartoon here</b><small>Add your photo and see it free</small></span></button>
+  <p class="under" id="startNote">No sign-up, no card. Only pay if you love it.</p>
+  <div class="uk prices" aria-label="Prices">
+    <div><b>£1.99</b><span>1 cartoon</span></div><div><b>£4.99</b><span>3 cartoons</span></div><div><b>£6.99</b><span>5 cartoons</span></div>
+  </div>
+  <p class="uk fine">Full quality with no watermark, yours to print, share and keep. Or add it to any gift for £1.99.</p>
   <div class="rv-strip"></div>
-</div>
-<div id="gifts">
-  <h2>Put your cartoon on a gift 🎁</h2>
-  <p>Free UK delivery · 10% off with WELCOME10</p>
-  <div class="grid">
-    <a href="/mug.html">☕ Mug<span>from £14.99</span></a>
-    <a href="/blanket.html">🛋️ Blanket<span>from £49.99</span></a>
-    <a href="/poster-hanger">🖼️ Poster hanger<span>from £24.99</span></a>
-    <a href="/magnets.html">🧲 Magnets<span>from £7.49</span></a>
+</section>
+
+<!-- 2. Style -->
+<section id="v-style" class="v" hidden>
+  <h2>Pick your style</h2>
+  <img id="stylePic" class="pic small" alt="Your photo">
+  <button type="button" class="bb bb-cartoon" data-style=""><i aria-hidden="true">✨</i><span><b>Classic</b><small>Like a character in an animated film</small></span></button>
+  <button type="button" class="bb bb-royal" data-style="royal"><i aria-hidden="true">👑</i><span><b>Royal</b><small>Crowns, velvet robes and a palace</small></span></button>
+  <button type="button" class="link" data-pick>Choose a different photo</button>
+</section>
+
+<!-- 3. Drawing -->
+<section id="v-work" class="v" hidden aria-live="polite">
+  <h2 id="workTitle">Drawing your cartoon</h2>
+  <div class="work"><img id="workPic" alt=""><div class="bar"><i></i></div></div>
+  <p class="under" id="workNote">Finding the faces…</p>
+</section>
+
+<!-- 4. Your free look -->
+<section id="v-look" class="v" hidden>
+  <h2 id="lookTitle">Here's your cartoon!</h2>
+  <img id="lookPic" class="pic" alt="Your cartoon, with our watermark">
+  <div class="uk">
+    <fieldset class="packs"><legend id="keepHead">Love it? Keep it.</legend>
+      <label><input type="radio" name="pack" value="1" checked><span><b id="p1">This cartoon</b><small>Full quality, no watermark</small></span><em>£1.99</em></label>
+      <label><input type="radio" name="pack" value="3"><span><b id="p3">This one and 2 more photos</b><small>Save 98p</small></span><em>£4.99</em></label>
+      <label><input type="radio" name="pack" value="5"><span><b id="p5">This one and 4 more photos</b><small>Save £2.96</small></span><em>£6.99</em></label>
+    </fieldset>
+    <button type="button" class="bb bb-pay" id="payBtn"><i aria-hidden="true">💳</i><span><b>Pay here</b><small id="paySmall">£1.99</small></span></button>
+    <p class="err" id="payErr" role="alert"></p>
+    <p class="fine">Download it straight after you pay, and we'll email it too. We start as soon as you pay, so it can't be cancelled, but if it isn't right we'll redraw it or refund you.</p>
   </div>
-  <button id="again">Try another photo</button>
-</div>
+  <div id="giftBox">
+    <h3 id="giftHead">Or put it on a gift</h3>
+    <p class="under" id="giftNote">The cartoon is £1.99 on top. Free UK delivery.</p>
+    <div class="mk" id="mocks"></div>
+  </div>
+  <div class="row"><button type="button" class="ghost" id="shareBtn">Share it</button><button type="button" class="ghost" data-pick>Try another photo</button></div>
+</section>
+
+<!-- 5. Bought: the customer's own page -->
+<section id="v-pack" class="v" hidden>
+  <h2 id="packTitle">Your cartoons</h2>
+  <p class="under" id="packNote"></p>
+  <div id="moreBox" class="more" hidden><p id="moreText"></p><button type="button" class="bb bb-cartoon" data-pick><i aria-hidden="true">📸</i><span><b id="moreBtn">Next photo</b><small>Already paid for</small></span></button></div>
+  <p class="err" id="packErr" role="alert"></p>
+  <div id="items"></div>
+</section>
+
+<!-- Anything that goes wrong -->
+<section id="v-oops" class="v" hidden>
+  <h2 id="oopsTitle">That didn't work</h2>
+  <p class="under" id="oopsText" style="margin-bottom:1.3rem"></p>
+  <button type="button" class="bb bb-cartoon" data-pick><i aria-hidden="true">📸</i><span><b>Try a photo</b><small>You haven't been charged</small></span></button>
+</section>
+</main>
 <input type="file" id="file" accept="image/*" hidden>
-<script>
-// US visitors (the worker adds ?region=us) see US gifts in dollars.
-(function () {
-  if (new URLSearchParams(location.search).get("region") !== "us") return;
-  window.ONJJEM_REGION = "us";
-  document.addEventListener("DOMContentLoaded", function () {
-    document.querySelector("#gifts p").textContent = "Free US shipping · 10% off with WELCOME10";
-    document.querySelector(".grid").innerHTML =
-      '<a href="/us/mug">☕ Mug<span>from $19.99</span></a>' +
-      '<a href="/us/blanket">🛋️ Blanket<span>from $49.99</span></a>' +
-      '<a href="/us/tapestry">🖼️ Wall tapestry<span>from $44.99</span></a>' +
-      '<a href="/us/prints">📸 Print<span>from $19.99</span></a>';
-  });
-})();
-</script>
 <script>const API_BASE = "https://onjjem-production-5ef8.up.railway.app";</script>
-<script src="/cartoonify-shared.js?v=20261219a"></script>
+<script src="/cartoonify-shared.js?v=20261231a"></script>
 <script>
 (function () {
-  var file = document.getElementById("file");
-  document.getElementById("pick").onclick = function () {
-    try { gtag("event", "quick_cartoon_click", { where: "cartoon_page" }); } catch (e) {}
-    file.click();
-  };
-  document.getElementById("again").onclick = function () { file.click(); };
-  function read(f) {
+  var Q = new URLSearchParams(location.search), US = Q.get("region") === "us", $ = function (id) { return document.getElementById(id); };
+  var S = { photo: null, style: "", previewId: null, previewSrc: null, pack: null, redraw: null }, packId = /^[A-Za-z0-9_-]{20,40}$/.test(Q.get("pack") || "") ? Q.get("pack") : null;
+  var ga = function () { try { gtag.apply(null, arguments); } catch (e) {} };
+  var PRICES = { 1: "£1.99", 3: "£4.99", 5: "£6.99" };
+  if (US) {
+    window.ONJJEM_REGION = "us"; document.body.classList.add("us");
+    $("shopLink").href = $("homeLink").href = "/us/";
+    $("startNote").textContent = "No sign-up, no card. The cartoon is free on every gift.";
+    $("giftHead").textContent = "Put it on a gift"; $("giftNote").textContent = "The cartoon is free. Free US shipping, and the watermark won't be printed.";
+  }
+  function show(id) { document.querySelectorAll(".v").forEach(function (v) { v.hidden = v.id !== "v-" + id; }); window.scrollTo(0, 0); $("main").focus({ preventScroll: true }); }
+  function oops(title, text) { $("oopsTitle").textContent = title; $("oopsText").textContent = text; show("oops"); }
+
+  // ── Choosing a photo ──
+  var file = $("file");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pick]"); if (!b) return;
+    if (!e.target.closest("#v-style")) S.redraw = null; // choosing a different photo mid-redraw is still that redraw
+    ga("event", "quick_cartoon_click", { where: packId ? "cartoon_pack" : "cartoon_page" }); file.click();
+  });
+  file.onchange = function () { var f = file.files && file.files[0]; file.value = ""; if (f) shrink(f).then(gotPhoto, function () { oops("We couldn't open that photo", "Please try another one, saved as a JPG or PNG."); }); };
+  function shrink(f) {
     return new Promise(function (ok, bad) {
-      var r = new FileReader(); r.onerror = bad;
-      r.onload = function () {
-        if (f.size < 6 * 1024 * 1024) return ok(r.result);
-        var img = new Image();
-        img.onload = function () {
-          var s = Math.min(1, 3600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
-          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", 0.92));
-        };
-        img.onerror = function () { ok(r.result); }; img.src = r.result;
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1536 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+        var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .88));
       };
-      r.readAsDataURL(f);
+      img.onerror = function () { URL.revokeObjectURL(url); bad(); }; img.src = url;
     });
   }
-  function showGifts() {
-    document.getElementById("start").style.display = "none";
-    document.getElementById("gifts").style.display = "block";
-    // Show THEIR cartoon on real products, with the welcome discount, while they're excited.
+  function gotPhoto(d) { S.photo = d; $("stylePic").src = d; show("style"); }
+  document.querySelectorAll("[data-style]").forEach(function (b) { b.onclick = function () { S.style = b.getAttribute("data-style"); ga("event", "cartoon_style", { style: S.style || "classic" }); packId ? draw() : look(); }; });
+
+  // ── Drawing ──
+  var tick;
+  function working() {
+    var steps = ["Finding the faces…", "Drawing the outlines…", "Adding the colours…", "Checking everyone looks like themselves…", "Nearly there…"], i = 0;
+    $("workPic").src = S.photo; $("workNote").textContent = steps[0]; show("work"); clearInterval(tick);
+    tick = setInterval(function () { i = Math.min(i + 1, steps.length - 1); $("workNote").textContent = steps[i]; }, 3500);
+  }
+  async function look() {
+    if (ONJJEM_looks() >= ONJJEM_LOOKS_CARTOON_PAGE) { ga("event", "cartoon_preview_limit", { where: "cartoon_page" }); return limit(); }
+    working();
     try {
-      var pc = JSON.parse(sessionStorage.getItem("onjjem_pending_cartoon") || "null");
-      if (!pc || !pc.previewSrc || document.getElementById("mock")) return;
-      var us = window.ONJJEM_REGION === "us";
-      var items = us
-        ? [["/us/canvas", "canvas", "Canvas", "from $64.99"], ["/us/mug", "mug", "Mug", "from $24.99"], ["/us/blanket", "blanket", "Blanket", "from $49.99"]]
-        : [["/canvas", "canvas", "Canvas", "from £19.99"], ["/mug.html", "mug", "Mug", "from £14.99"], ["/blanket.html", "blanket", "Blanket", "from £49.99"]];
-      var src = pc.previewSrc.replace(/"/g, "");
-      var html = '<p class="love">😍 Love it? See it on a real gift:</p><div class="mock" id="mock">' + items.map(function (it) {
-        var inner = it[1] === "mug" ? '<div class="cup"><img src="' + src + '" alt=""></div>' : '<img src="' + src + '" alt="">';
-        return '<a href="' + it[0] + '" data-g="' + it[1] + '"><div class="mk mk-' + it[1] + '">' + inner + '</div>' + it[2] + '<span>' + it[3] + '</span></a>';
-      }).join("") + '</div>';
-      var h = document.querySelector("#gifts h2"); h.insertAdjacentHTML("afterend", html);
-      document.querySelector("#gifts p:not(.love)").innerHTML = (us ? "Free US shipping" : "Free UK delivery") + ' · <span class="code">WELCOME10</span> = 10% off your first order';
-      document.querySelectorAll("#mock a").forEach(function (a) { a.onclick = function () { try { gtag("event", "cartoon_mock_click", { gift: a.getAttribute("data-g") }); } catch (e) {} }; });
-      document.querySelectorAll(".grid a").forEach(function (a) { var h = a.getAttribute("href"); if (/mug|blanket/.test(h)) a.remove(); });
-      try { gtag("event", "cartoon_mock_shown"); } catch (e) {}
-    } catch (e) {}
+      var r = await fetch(API_BASE + "/api/cartoonify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ base64Image: S.photo, mimeType: "image/jpeg", watermark: true, style: S.style || undefined, web: true }) });
+      var d = await r.json(); clearInterval(tick); if (d.base64Image) ONJJEM_looks(1);
+      ga("event", d.alreadyUsed ? "cartoon_preview_limit" : "cartoon_preview", { where: "cartoon_page" });
+      if (d.alreadyUsed) return limit();
+      if (d.noImage) return oops("We couldn't draw that photo", "Our cartoon maker couldn't use it. A bright photo with clear faces works best.");
+      if (!r.ok || !d.base64Image) throw new Error("preview");
+      S.previewId = d.previewId; S.previewSrc = "data:" + d.mimeType + ";base64," + d.base64Image;
+      result();
+    } catch (e) { clearInterval(tick); oops("That didn't work", "Our cartoon maker is busy. Please try again in a minute."); }
   }
-  function run(photo) {
-    ONJJEM_quickCartoon(photo, function (r) {
-      // Hand the photo + its cartoon to the gift page they pick, so they don't upload again.
-      try { sessionStorage.setItem("onjjem_pending_cartoon", JSON.stringify({ photo: photo, previewId: r.previewId, previewSrc: r.previewSrc })); }
-      catch (e) { try { sessionStorage.removeItem("onjjem_pending_cartoon"); } catch (e2) {} }
-      showGifts();
-    });
-    // If they close the preview without choosing, still offer the gifts.
-    var t = setInterval(function () { if (!document.querySelector(".cartoon-preview-overlay")) { clearInterval(t); showGifts(); } }, 500);
+  function result() {
+    $("lookTitle").textContent = "Here's your cartoon!"; $("lookPic").hidden = false; $("lookPic").src = S.previewSrc; $("giftBox").hidden = false; $("shareBtn").hidden = false;
+    $("keepHead").textContent = "Love it? Keep it."; $("p1").textContent = "This cartoon"; $("p3").textContent = "This one and 2 more photos"; $("p5").textContent = "This one and 4 more photos";
+    // Hand it to whichever gift page they choose, so they don't upload again.
+    try { sessionStorage.setItem("onjjem_pending_cartoon", JSON.stringify({ photo: S.photo, previewId: S.previewId, previewSrc: S.previewSrc })); } catch (e) { try { sessionStorage.removeItem("onjjem_pending_cartoon"); } catch (e2) {} }
+    mocks($("mocks"), S.previewSrc); price(); show("look"); ga("event", "cartoon_mock_shown");
   }
-  file.onchange = async function () {
-    var f = file.files && file.files[0]; file.value = "";
-    if (!f) return;
-    run(await read(f));
+  // Used today's free looks: they can still buy, and we draw it straight after they pay.
+  function limit() {
+    if (US) return oops("You've used today's free looks", "Come back tomorrow for more, or add your photo on any gift page.");
+    S.previewId = null; $("lookTitle").textContent = "That's today's free looks"; $("lookPic").hidden = !S.photo; if (S.photo) $("lookPic").src = S.photo; $("keepHead").textContent = "Pay and we'll draw it straight away"; $("giftBox").hidden = true; $("shareBtn").hidden = true;
+    $("p1").textContent = "1 cartoon"; $("p3").textContent = "3 cartoons"; $("p5").textContent = "5 cartoons"; price(); show("look");
+  }
+
+  // ── Gifts with their own cartoon on ──
+  function mocks(box, src) {
+    var g = US ? [["/us/canvas", "canvas", "Canvas", "from $64.99"], ["/us/mug", "mug", "Mug", "from $19.99"], ["/us/blanket", "blanket", "Blanket", "from $49.99"]] : [["/canvas", "canvas", "Canvas", "from £19.99"], ["/mug", "mug", "Mug", "from £12.99"], ["/cushions", "cushion", "Cushion", "from £23.49"]];
+    box.innerHTML = g.map(function (x) { return '<a href="' + x[0] + '" data-g="' + x[1] + '"><div class="m m-' + x[1] + '"><img alt=""></div>' + x[2] + "<small>" + x[3] + "</small></a>"; }).join("");
+    box.querySelectorAll("img").forEach(function (i) { i.src = src; });
+    box.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { ga("event", "cartoon_mock_click", { gift: a.getAttribute("data-g") }); }); });
+  }
+
+  // ── Paying ──
+  var chosen = function () { return +document.querySelector("[name=pack]:checked").value; }, wallet = "card";
+  try { if (window.ApplePaySession && ApplePaySession.canMakePayments()) wallet = "Apple Pay or card"; } catch (e) {}
+  function price() { $("paySmall").textContent = PRICES[chosen()] + ", " + wallet; }
+  document.querySelectorAll("[name=pack]").forEach(function (r) { r.onchange = price; });
+  $("payBtn").onclick = async function () {
+    var b = this, n = chosen(); b.disabled = true; $("payErr").textContent = "";
+    ga("event", "begin_checkout", { currency: "GBP", value: +PRICES[n].slice(1), items: [{ item_id: "cartoon-pack-" + n, item_name: n + (n > 1 ? " cartoons" : " cartoon"), price: +PRICES[n].slice(1) }] });
+    try {
+      var r = await fetch("/api/cartoon-pack/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ size: n, previewId: S.previewId || undefined, style: S.style }) }), d = await r.json().catch(function () { return {}; });
+      if (d.url) {
+        // No free look to keep, so remember the photo and draw it as soon as they're back.
+        try { S.previewId ? sessionStorage.removeItem("onjjem_draw_next") : S.photo && sessionStorage.setItem("onjjem_draw_next", JSON.stringify({ photo: S.photo, style: S.style })); } catch (e) {}
+        location.href = d.url; return;
+      }
+      throw new Error(d.error || "");
+    } catch (e) { b.disabled = false; $("payErr").textContent = e && e.message && !/fetch|network|load failed/i.test(e.message) ? e.message : "Payment didn't open. Please try again."; }
   };
-  // Coming from the giveaway form: use the photo they just uploaded, no need to pick it again.
-  if (/[?&]gw=1/.test(location.search)) {
-    var gp = null; try { gp = sessionStorage.getItem("onjjem_giveaway_photo"); sessionStorage.removeItem("onjjem_giveaway_photo"); } catch (e) {}
-    if (gp) { try { gtag("event", "giveaway_cartoon"); } catch (e) {} setTimeout(function () { run(gp); }, 300); }
+  $("shareBtn").onclick = function () { ONJJEM_shareCartoon(S.previewSrc); };
+
+  // ── After paying ──
+  var url = function (i, dl) { return "/api/cartoon-pack/" + packId + "/image/" + i.id + (dl ? "?dl=1" : ""); };
+  async function openPack(tries) {
+    try {
+      var r = await fetch("/api/cartoon-pack/" + packId, { cache: "no-store" }), d = await r.json();
+      if (r.status === 404) return oops("We couldn't find those cartoons", d.error);
+      if (!r.ok) throw new Error();
+      if (!d.paid) { if (tries > 0) { $("workTitle").textContent = "Checking your payment"; $("workNote").textContent = "This only takes a moment."; show("work"); $("workPic").hidden = true; return setTimeout(function () { openPack(tries - 1); }, 2000); } return oops("We can't see a payment yet", "If you've paid, your cartoon will arrive by email in a few minutes."); }
+      S.pack = d; $("workTitle").textContent = "Drawing your cartoon"; $("workPic").hidden = false;
+      try { if (!localStorage.getItem("onjjem_ga_" + packId)) { ga("event", "purchase", { transaction_id: packId, currency: "GBP", value: d.value, items: [{ item_id: "cartoon-pack-" + d.size, item_name: d.size + " cartoons", price: d.value, quantity: 1 }] }); localStorage.setItem("onjjem_ga_" + packId, "1"); } } catch (e) {}
+      if (Q.has("paid") && !d.items.length && d.left > 0) { var next = null; try { next = JSON.parse(take("onjjem_draw_next") || "null"); } catch (e) {} if (next && next.photo) { S.photo = next.photo; S.style = next.style || ""; return draw(); } }
+      paint();
+    } catch (e) { oops("Something went wrong", "Please refresh the page. Your cartoons are safe, and the link is in your email too."); }
   }
+  function paint() {
+    var d = S.pack, box = $("items");
+    $("packTitle").textContent = d.items.length > 1 ? "Your cartoons" : d.items.length ? "Your cartoon is ready!" : "You're ready to go";
+    $("packNote").textContent = d.email ? "We've emailed your private link to " + d.email + ". It works for 60 days." : "Keep this page's link. It works for 60 days.";
+    $("moreBox").hidden = d.left < 1; $("moreText").textContent = d.items.length ? "You have " + d.left + " more to make." : "You have " + d.left + (d.left > 1 ? " cartoons" : " cartoon") + " to make."; $("moreBtn").textContent = d.items.length ? "Next photo" : "Add a photo";
+    $("packErr").textContent = ""; box.innerHTML = "";
+    d.items.slice().reverse().forEach(function (i) {
+      var el = document.createElement("article"); el.className = "it";
+      el.innerHTML = '<img class="pic" alt="Your cartoon" loading="lazy"><button type="button" class="bb bb-pay" data-a="save"><i aria-hidden="true">📲</i><span><b>Save it</b><small>Full quality, no watermark</small></span></button><div class="row"><button type="button" class="ghost" data-a="gift">Put it on a gift</button>' + (i.canRedraw ? '<button type="button" class="ghost" data-a="redo">Redraw it once, free</button>' : "") + "</div>" +
+        (i.sealed ? '<p class="sealed">🔒 In a time capsule until ' + i.sealed + "</p>" : '<details class="cap"><summary><b>Send it to 2027</b><span>Seal it in a time capsule with a secret note. We\'ll email both back to you on the day you pick.</span></summary><label>Your secret note<textarea maxlength="500" rows="3" placeholder="Remember how good tonight was?"></textarea></label><label>Open it on<input type="date"></label><button type="button" class="seal" data-a="seal">Seal it</button><p class="err" role="alert"></p></details>');
+      el.querySelector("img").src = url(i);
+      el.querySelector('[data-a="save"]').onclick = function () { save(i); };
+      el.querySelector('[data-a="gift"]').onclick = function () { gift(i); };
+      var redo = el.querySelector('[data-a="redo"]'); if (redo) redo.onclick = function () { S.redraw = i.id; file.click(); };
+      var cap = el.querySelector(".cap");
+      if (cap) {
+        var date = cap.querySelector("input"), err = cap.querySelector(".err"), y = d.capsule.min.slice(0, 4), eve = y + "-12-31";
+        date.min = d.capsule.min; date.max = d.capsule.max; date.value = eve > d.capsule.min && eve <= d.capsule.max && y !== "2026" ? eve : "2027-12-31" <= d.capsule.max && "2027-12-31" >= d.capsule.min ? "2027-12-31" : d.capsule.max;
+        cap.querySelector(".seal").onclick = async function () {
+          var b = this; b.disabled = true; err.textContent = "";
+          try {
+            var r = await fetch("/api/cartoon-pack/" + packId + "/capsule", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ item: i.id, note: cap.querySelector("textarea").value, date: date.value }) }), j = await r.json().catch(function () { return {}; });
+            if (!r.ok) throw new Error(j.error || ""); ga("event", "time_capsule"); i.sealed = j.date; paint();
+          } catch (e) { b.disabled = false; err.textContent = e.message && !/fetch|network|load failed/i.test(e.message) ? e.message : "That didn't save. Please try again."; }
+        };
+      }
+      box.appendChild(el);
+    });
+    show("pack");
+  }
+  async function draw() {
+    working();
+    try {
+      var r = await fetch("/api/cartoon-pack/" + packId + "/draw", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photo: S.photo, style: S.style, redraw: S.redraw || undefined }) }), d = await r.json().catch(function () { return {}; });
+      clearInterval(tick); S.redraw = null; if (!r.ok) throw new Error(d.error || ""); openPack(0);
+    } catch (e) { clearInterval(tick); S.redraw = null; if (S.pack) { paint(); $("packErr").textContent = e.message && !/fetch|network|load failed/i.test(e.message) ? e.message : "That didn't work. Please try again. You haven't used a cartoon."; } }
+  }
+  var blobOf = function (i) { return fetch(url(i)).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }); };
+  async function save(i) {
+    ga("event", "cartoon_download");
+    try {
+      var touch = window.matchMedia && matchMedia("(pointer:coarse)").matches;
+      if (touch && navigator.canShare) { var f = new File([await blobOf(i)], "my-cartoon.jpg", { type: "image/jpeg" }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    var a = document.createElement("a"); a.href = url(i, true); a.download = "my-cartoon.jpg"; document.body.appendChild(a); a.click(); a.remove();
+  }
+  // They've already paid for this cartoon, so it goes on a gift like any other photo, with nothing extra to pay.
+  async function gift(i) {
+    try {
+      var b = await blobOf(i), src = await new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.readAsDataURL(b); });
+      try { sessionStorage.setItem("onjjem_pending_cartoon", JSON.stringify({ photo: src })); } catch (e) {}
+      var o = document.createElement("div"); o.className = "cartoon-preview-overlay"; o.innerHTML = '<div class="cartoon-preview-card"><div class="cartoon-preview-title">Which gift?</div><p class="under">Your cartoon is already paid for, so there\'s nothing extra to add.</p><div class="mk"></div><button type="button" class="ghost" style="width:100%">Close</button></div>';
+      mocks(o.querySelector(".mk"), src); o.querySelector(".ghost").onclick = function () { o.remove(); }; document.body.appendChild(o);
+    } catch (e) { $("packErr").textContent = "That didn't work. Please try again."; }
+  }
+
+  // ── Where did they come from? ──
+  var take = function (k) { try { var v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch (e) { return null; } };
+  if (packId) { openPack(15); return; }
+  var start = Q.has("go") ? take("onjjem_start_photo") : Q.has("gw") ? take("onjjem_giveaway_photo") : null;
+  if (start) { gotPhoto(start); return; }
+  if (Q.has("back")) { try { var p = JSON.parse(sessionStorage.getItem("onjjem_pending_cartoon") || "null"); if (p && p.previewSrc) { S.photo = p.photo; S.previewId = p.previewId; S.previewSrc = p.previewSrc; result(); } } catch (e) {} }
 })();
 </script>
 <script src="/reviews-strip.js?v=9" defer></script>

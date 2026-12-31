@@ -29,7 +29,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/landing.css?v=20261224a">
+<link rel="stylesheet" href="/landing.css?v=20261231a">
 <link rel="stylesheet" href="/cartoonify-shared.css?v=20261124a" media="print" onload="this.media='all'">
 <style>
 .rm-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
@@ -155,6 +155,12 @@
       if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();
 </script>
 <script src="/consent.js?v=20261219a" defer></script>
+<style>
+.pc{margin-top:1.6rem}.pc-in{background:#fff5fb;border-radius:18px;padding:1.2rem 1rem 1.4rem;display:grid;gap:1.1rem;align-items:center}
+.pc-ba{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.pc-ba figure{margin:0}.pc-ba img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.pc-ba figcaption{text-align:center;font-size:.88rem;color:#5f6368;margin-top:.3rem}
+.pc h2{font-size:1.45rem;font-weight:700;margin:0 0 .4rem}.pc p{color:#3c4043;line-height:1.55;margin:0 0 1rem}
+@media(min-width:820px){.pc-in{grid-template-columns:1.2fr 1fr;padding:2rem;gap:2rem}}
+</style>
 </head>
 <body>
 <div id="hdr"></div>
@@ -167,11 +173,24 @@
         <a class="tile" href="/pet-tag"><img src="/products/pet-tags.jpg" alt="" loading="lazy"><div class="t-body"><span class="jz-pick">NEW</span><h3>Pet tags</h3><div class="t-price">£12.99</div></div></a>
     </div>
   </section>
+  <section class="wrap pc" aria-labelledby="pch">
+    <div class="pc-in">
+      <div class="pc-ba">
+        <figure><img src="/example-fish-photo.jpg" alt="A real photo of a large silver fish in its tank" loading="lazy" width="800" height="600"><figcaption>The real photo</figcaption></figure>
+        <figure><img src="/example-fish-cartoon.jpg" alt="The same fish as a cartoon" loading="lazy" width="800" height="600"><figcaption>The cartoon</figcaption></figure>
+      </div>
+      <div>
+        <h2 id="pch">Fur, feathers or fins</h2>
+        <p>Dogs, cats, hamsters, even the fish. Add a photo of your pet and see them as a cartoon, free. Love it? Keep it from £1.99, or put it on a gift.</p>
+        <a class="bb bb-cartoon" href="/cartoon"><i aria-hidden="true">🎨</i><span><b>Cartoon here</b><small>See your pet free</small></span></a>
+      </div>
+    </div>
+  </section>
   <div class="wrap" style="text-align:center;margin:1.5rem auto"><a href="/" style="color:#d6304a;font-weight:800">‹ Back to all categories</a></div>
 </main>
 
 <div id="ftr"></div>
-<script src="/landing.js?v=20261224b"></script>
+<script src="/landing.js?v=20261231a"></script>
 <script>
 document.getElementById("hdr").innerHTML = ONJJEM_headerHtml();
 document.getElementById("ftr").innerHTML = ONJJEM_footerHtml();

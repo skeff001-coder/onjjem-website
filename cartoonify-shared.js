@@ -2,6 +2,12 @@
 function ONJJEM_xmasSeason() { return false; } // Christmas style retired 19 Dec
 // Giveaway entrants get the cartoon free until 30 Nov 2026 (server double-checks the email).
 (function(){try{var g=JSON.parse(localStorage.getItem('onjjem_gw')||'null');if(g&&g.email&&Date.now()<Date.parse('2026-11-30T23:59:59Z')){window.ONJJEM_CARTOON_FREE=true;window.ONJJEM_GW_EMAIL=g.email;}}catch(e){}})();
+// Bubble button styles, for pages that don't already load them through landing.css.
+(function(){try{if(!getComputedStyle(document.documentElement).getPropertyValue("--bb").trim()&&!document.querySelector('link[href*="bubbles.css"],link[href*="landing.css"]')){var l=document.createElement("link");l.rel="stylesheet";l.href="/bubbles.css?v=20261231a";document.head.appendChild(l)}}catch(e){}})();
+// Free looks used today on this phone (each one costs us money to draw). The count never leaves the phone.
+function ONJJEM_looks(add){var k="onjjem_looks",t=new Date().toISOString().slice(0,10),o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(!o||o.day!==t)o={day:t,n:0};if(add){o.n+=1;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}return o.n}
+var ONJJEM_LOOKS_CARTOON_PAGE=3,ONJJEM_LOOKS_GIFT_PAGE=6;
+function ONJJEM_bub(kind,icon,big,small,attrs){return '<button type="button" class="bb bb-'+kind+'" '+(attrs||"")+'><i aria-hidden="true">'+icon+'</i><span><b>'+big+'</b>'+(small?'<small>'+small+'</small>':'')+'</span></button>'}
 // ── Faster cartoons: send a smaller copy of the photo to the cartoon maker ──
 // Phone photos are 2–5 MB; uploading that on mobile data and having the AI
 // read it is most of the wait. The cartoon only needs ~1500px, so every
@@ -131,11 +137,11 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
       <p class="cartoon-email-note cartoon-highlight">${isHalloween ? "We'll turn your photo into a cute Halloween cartoon, with a costume, pumpkins and a spooky moonlit night, for just £1.99." : isChristmas ? "We'll turn your photo into a cosy Christmas cartoon, with a Santa hat, fairy lights and falling snow, for just £1.99." : "Turn everyone in your photo into their own unique cartoon character — for just £1.99."}</p>
       <p class="cartoon-email-note">Free to preview first. No obligation, no risk — just tap below and see the magic.</p>
       ${canPick ? `<div data-role="stylepick" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px">
-        <button type="button" data-style="${baseStyle}" class="cartoon-btn-secondary" style="border:2px solid #F3D078;font-weight:800">${baseLabel}</button>
+        <button type="button" data-style="${baseStyle}" class="cartoon-btn-secondary" style="border:2px solid #ff4fb8;font-weight:800">${baseLabel}</button>
         ${ONJJEM_xmasSeason() && !isChristmas && !isHalloween ? `<button type="button" data-style="christmas" class="cartoon-btn-secondary" style="font-weight:800">🎄 Christmas</button>` : ""}
         <button type="button" data-style="royal" class="cartoon-btn-secondary" style="font-weight:800">👑 Royal</button>
       </div><p class="cartoon-email-note" style="margin:0 0 4px;font-size:12px">Royal: crowns, velvet robes and a palace, for pets and people!</p>` : ""}
-      <button class="cartoon-btn-primary cartoon-btn-glow" data-role="generate" style="width:100%; margin-top:10px;">✨ Show Me My Cartoon! ✨</button>
+      ${ONJJEM_bub("cartoon", "🎨", "Cartoon here", "See it free first", 'data-role="generate" style="margin-top:12px"')}
       <div style="margin-top: 10px;">
         <button class="cartoon-btn-secondary" data-role="skip" style="width:100%">No Thanks, Just My Order</button>
       </div>
@@ -149,7 +155,7 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
   });
   overlay.querySelectorAll('[data-role="stylepick"] button').forEach((btn) => btn.addEventListener("click", () => {
     style = btn.getAttribute("data-style") || undefined;
-    overlay.querySelectorAll('[data-role="stylepick"] button').forEach((x) => { x.style.border = x === btn ? "2px solid #F3D078" : ""; });
+    overlay.querySelectorAll('[data-role="stylepick"] button').forEach((x) => { x.style.border = x === btn ? "2px solid #ff4fb8" : ""; });
     try { gtag("event", "cartoon_style", { style: style || "classic" }); } catch (e) {}
   }));
 
@@ -164,16 +170,17 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
       const res = await fetch(`${API_BASE}/api/cartoonify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ base64Image: photoBase64, mimeType, watermark: true, style }),
+        body: JSON.stringify({ base64Image: photoBase64, mimeType, watermark: true, style, web: true }),
       });
       const data = await res.json();
+      if (data.base64Image) ONJJEM_looks(1);
       try { if (typeof gtag === "function") gtag("event", data.alreadyUsed ? "cartoon_preview_limit" : "cartoon_preview"); } catch (e) {}
 
       if (data.alreadyUsed) {
         card.innerHTML = ONJJEM_freeText(`
           <div class="cartoon-preview-title">You've used your free previews ✨</div>
           <p class="cartoon-email-note">No problem — you can still add a Custom Cartoon upgrade for £1.99 and see the real, unwatermarked result once your order is placed.</p>
-          <button class="cartoon-btn-primary" data-role="yes-blind" style="width:100%; margin-top:10px;">Add Custom Cartoon — £1.99</button>
+          ${ONJJEM_bub("cartoon", "🎨", "Yes, add it", "Cartoon for £1.99", 'data-role="yes-blind" style="margin-top:12px"')}
           <div style="margin-top: 10px;">
             <button class="cartoon-btn-secondary" data-role="skip2" style="width:100%">No Thanks, Just My Order</button>
           </div>
@@ -198,9 +205,8 @@ function ONJJEM_showCartoonOffer(photoBase64, mimeType, onProceed) {
       card.innerHTML = ONJJEM_freeText(`
         <div class="cartoon-preview-title">Here's your cartoon! ✨</div>
         <img class="cartoon-preview-img" src="${previewSrc}" alt="Your cartoon preview" style="display:block; margin:0 auto 14px; border-radius: 12px; max-height:44vh; max-height:44svh; width:auto; max-width:100%; object-fit:contain;">
-        <p class="cartoon-email-note" style="font-weight:700; color:#F3D078;">This exact cartoon can be printed on your gift today — watermark-free.</p>
-        <p class="cartoon-email-note">For just £1.99, we'll add this full-quality artwork to your order instead of the plain photo. It's a genuinely one-of-a-kind piece, made just for you.</p>
-        <button class="cartoon-btn-primary" data-role="yes" style="width:100%; margin-top:10px;">Yes — Add This Cartoon for £1.99</button>
+        <p class="cartoon-email-note">This exact cartoon goes on your gift, in full quality.</p>
+        ${ONJJEM_bub("cartoon", "🎨", "Yes, use this", "Cartoon for £1.99, no watermark", 'data-role="yes" style="margin-top:12px"')}
         <div style="margin-top: 10px;">
           <button class="cartoon-btn-secondary" data-role="no" style="width:100%">No Thanks, Use My Plain Photo</button>
         </div>
@@ -263,17 +269,15 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
   // Normal pages: ask Classic or Royal first (seasonal pages keep their own style).
   if (chosen === undefined) {
     const ps = window.ONJJEM_CARTOON_STYLE || "";
-    const pl = ps === "halloween" ? "🎃 Halloween cartoon" : ps === "christmas" ? "🎄 Christmas cartoon" : "✨ Classic cartoon";
-    const pick = document.createElement("div");
+        const pick = document.createElement("div");
     pick.className = "cartoon-preview-overlay";
     pick.innerHTML = `<div class="cartoon-preview-card">
-      <div class="cartoon-preview-title">Choose your cartoon style ✨</div>
+      <div class="cartoon-preview-title">Pick your cartoon</div>
       ${ONJJEM_xmasSeason() && ps !== "christmas" ? `<button class="cartoon-btn-primary" data-s="christmas" style="width:100%;margin-top:10px">🎄 Christmas cartoon</button>` : ""}
-      <button class="cartoon-btn-primary" data-s="${ps}" style="width:100%;margin-top:10px">${pl}</button>
+      ${ONJJEM_bub("cartoon", ps === "halloween" ? "🎃" : ps === "christmas" ? "🎄" : "✨", ps === "halloween" ? "Halloween" : ps === "christmas" ? "Christmas" : "Classic", "Like a character in an animated film", 'data-s="' + ps + '" style="margin-top:10px"')}
       ${ps === "christmas" ? `<button class="cartoon-btn-primary" data-s="" style="width:100%;margin-top:10px">✨ Classic cartoon</button>` : ""}
-      <button class="cartoon-btn-primary" data-s="royal" style="width:100%;margin-top:10px">👑 Royal portrait</button>
-      <p class="cartoon-email-note" style="margin-top:8px">Royal: crowns, velvet robes and a palace, for pets and people!</p>
-      <button class="cartoon-btn-secondary" data-s="x" style="width:100%;margin-top:6px">No cartoon: keep my original photo</button></div>`;
+      ${ONJJEM_bub("royal", "👑", "Royal", "Crowns, velvet robes and a palace", 'data-s="royal" style="margin-top:14px"')}
+      <button class="cartoon-btn-secondary" data-s="x" style="width:100%;margin-top:16px">No thanks, keep my photo</button></div>`;
     document.body.appendChild(pick);
     pick.querySelectorAll("button").forEach((b) => b.onclick = () => {
       const v = b.getAttribute("data-s"); pick.remove();
@@ -298,14 +302,26 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
   const close = () => overlay.remove();
   (async () => {
     try {
-      const res = await fetch(`${API_BASE}/api/cartoonify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ base64Image: photoBase64, mimeType, watermark: true, style }) });
-      const data = await res.json();
+      let res = null, data = { alreadyUsed: true };
+      if (ONJJEM_looks() < ONJJEM_LOOKS_GIFT_PAGE) {
+        res = await fetch(`${API_BASE}/api/cartoonify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ base64Image: photoBase64, mimeType, watermark: true, style, web: true }) });
+        data = await res.json();
+        if (data.base64Image) ONJJEM_looks(1);
+      }
       try { if (typeof gtag === "function") gtag("event", data.alreadyUsed ? "cartoon_preview_limit" : "cartoon_preview", { where: "instant" }); } catch (e) {}
       if (data.alreadyUsed) {
-        card.innerHTML = `<div class="cartoon-preview-title">You've used your free previews ✨</div>
-          <p class="cartoon-email-note">You can still have your photo made into a cartoon when you order. Just tick yes at checkout.</p>
-          <button class="cartoon-btn-primary" data-role="ok" style="width:100%;margin-top:10px">OK</button>`;
+        // No more free looks today. In the UK they can still buy the cartoon and put it on their gift with nothing extra to pay.
+        card.innerHTML = `<div class="cartoon-preview-title">That's today's free looks</div>
+          <p class="cartoon-email-note">${free ? "Come back tomorrow for more, or order with your photo just as it is." : "Still want this one? Buy the cartoon for £1.99, then put it on your gift at no extra cost."}</p>
+          ${free ? "" : ONJJEM_bub("cartoon", "🎨", "Get this cartoon", "£1.99, then free on your gift", 'data-role="buy"')}
+          <button class="cartoon-btn-secondary" data-role="ok" style="width:100%;margin-top:14px">${free ? "OK" : "No thanks, keep my photo"}</button>`;
         card.querySelector('[data-role="ok"]').onclick = close;
+        const buy = card.querySelector('[data-role="buy"]');
+        if (buy) buy.onclick = async () => {
+          buy.disabled = true;
+          try { sessionStorage.setItem("onjjem_start_photo", typeof ONJJEM_limitSize === "function" ? await ONJJEM_limitSize(photoBase64, 1536) : photoBase64); } catch (e) {}
+          location.href = "/cartoon?go=1";
+        };
         return;
       }
       if (data.noImage) {
@@ -319,9 +335,9 @@ function ONJJEM_quickCartoon(photoBase64, onDone, chosen) {
       const src = `data:${data.mimeType};base64,${data.base64Image}`;
       card.innerHTML = `<div class="cartoon-preview-title">Here's your cartoon! ✨</div>
         <img class="cartoon-preview-img" src="${src}" alt="Your cartoon preview" style="display:block;margin:0 auto 12px;border-radius:12px;max-height:44vh;max-height:44svh;width:auto;max-width:100%;object-fit:contain">
-        <button class="cartoon-btn-primary" data-role="use" style="width:100%">Put this cartoon on my gift${free ? " (FREE)" : " (+£1.99)"}</button>
-        <button class="cartoon-btn-secondary" data-role="share" style="width:100%;margin-top:10px">📲 Share my cartoon</button>
-        <button class="cartoon-btn-secondary" data-role="no" style="width:100%;margin-top:10px">Keep my original photo</button>`;
+        ${ONJJEM_bub("cartoon", "🎨", "Yes, use this", free ? "Free with your gift. The mark won't be printed" : "£1.99 extra. The mark won't be printed", 'data-role="use"')}
+        <button class="cartoon-btn-secondary" data-role="share" style="width:100%;margin-top:16px">Share it with friends</button>
+        <button class="cartoon-btn-secondary" data-role="no" style="width:100%;margin-top:10px">No thanks, keep my photo</button>`;
       card.querySelector('[data-role="share"]').onclick = () => ONJJEM_shareCartoon(src);
       card.querySelector('[data-role="no"]').onclick = close;
       card.querySelector('[data-role="use"]').onclick = () => {
@@ -353,10 +369,10 @@ async function ONJJEM_shareCartoon(src) {
   x.fillStyle = "#14110d"; x.fillRect(0, img.height, w, strip);
   x.fillStyle = "#F3D078"; x.textAlign = "center"; x.textBaseline = "middle";
   x.font = `bold ${Math.round(strip * 0.42)}px system-ui, sans-serif`;
-  x.fillText(`Make yours FREE at ${site}`, w / 2, img.height + strip / 2);
+  x.fillText(`Make yours at ${site}`, w / 2, img.height + strip / 2);
   const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
   const file = new File([blob], "my-cartoon.jpg", { type: "image/jpeg" });
-  const text = `Look at my cartoon! 😂 Make yours free at ${site}`;
+  const text = `Look at my cartoon! 😂 Make yours at ${site}`;
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text, url: pageUrl }); return; }
     if (navigator.share) { await navigator.share({ text, url: pageUrl }); return; }

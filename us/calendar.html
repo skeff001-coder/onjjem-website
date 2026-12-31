@@ -46,6 +46,7 @@
   .rings { position:absolute; top:-9px; left:0; right:0; display:flex; justify-content:center; gap:7px; }
   .rings i { width:6px; height:18px; border-radius:3px; background:linear-gradient(#999,#555); display:block; }
   .mock-photo { aspect-ratio:297/210; background:#e9e6df center/cover no-repeat; border-radius:2px; display:flex; align-items:center; justify-content:center; color:#8a8476; font-weight:700; text-align:center; padding:10px; }
+  .mock-photo.sample { background-image:linear-gradient(transparent 58%,rgba(0,0,0,.62)),url(/img/home/calendar-sample.webp); color:#fff; align-items:flex-end; }
   .mock-label { color:#222; text-align:center; font-weight:800; letter-spacing:2px; margin-top:10px; font-size:.95rem; }
   .mock-tabs { display:flex; gap:6px; overflow-x:auto; margin-top:10px; scrollbar-width:none; }
   .mock-tabs button { flex:none; border:1px solid var(--line); background:var(--card); color:var(--muted); border-radius:20px; padding:4px 10px; font-size:.8rem; cursor:pointer; }
@@ -124,7 +125,7 @@
     <div>
       <div class="mock" aria-label="Calendar preview">
         <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="mock-photo" id="mockPhoto">Your photo here 📸</div>
+        <div class="mock-photo sample" id="mockPhoto">Your photo here 📸</div>
         <div class="mock-label" id="mockLabel">2027</div>
       </div>
       <div class="mock-tabs" id="mockTabs"></div>
@@ -243,7 +244,7 @@
   function renderMock() {
     var p = pageSource(current), el = document.getElementById("mockPhoto");
     el.style.backgroundImage = p ? "url(" + p.data + ")" : "";
-    el.textContent = p ? "" : "Your photo here 📸";
+    el.textContent = p ? "" : "Your photo here 📸"; el.classList.toggle("sample", !p);
     document.getElementById("mockLabel").textContent = current === 0 ? "2027" : MONTHS[current].toUpperCase() + " 2027";
     Array.prototype.forEach.call(tabs.children, function(b, i){ b.classList.toggle("on", i === current); });
   }

@@ -40,6 +40,15 @@ export default {
       return handlePB(url.pathname, request, env);
     }
 
+    // Cartoon downloads are sold to UK visitors only (digital sales to EU
+    // customers need their own VAT registration from the very first sale).
+    if (url.pathname === '/api/cartoon-pack/checkout') {
+      const country = (request.cf && request.cf.country) || 'GB';
+      if (!['GB', 'IM', 'JE', 'GG'].includes(country)) {
+        return new Response(JSON.stringify({ error: 'Sorry, cartoon downloads are only available in the UK for now.' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
+      }
+    }
+
     // API proxy to Railway backend
     if (url.pathname.startsWith('/api/')) {
       const target = 'https://onjjem-production-5ef8.up.railway.app' + url.pathname + url.search;

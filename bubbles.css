@@ -1,0 +1,30 @@
+/* Bubble buttons (31 Dec 2026). One colour, one meaning, on every page:
+     pink   = cartoon      .bb.bb-cartoon
+     green  = pay          .bb.bb-pay
+     yellow = basket       .bb.bb-basket
+     lilac  = royal style  .bb.bb-royal
+   Markup: <button class="bb bb-pay"><i>💳</i><span><b>Pay here</b><small>Apple Pay or card</small></span></button>
+   Font: DynaPuff (SIL Open Font License, see /fonts/bubble-LICENSE.txt). */
+:root{--bb:1}
+@font-face{font-family:"ONJJEM Bubble";font-weight:700;font-display:swap;src:url("/fonts/bubble.woff2") format("woff2")}
+.bb{--p:#ffd3ec;--n:#ff4fb8;--t:#8a0f5e;position:relative;display:flex;align-items:center;justify-content:center;gap:.75rem;width:100%;min-height:74px;margin:0;padding:.55rem 1.3rem;box-sizing:border-box;overflow:hidden;
+  border:3px solid var(--n);border-radius:999px;background:radial-gradient(130% 95% at 50% -12%,#fff 0,var(--p) 64%);color:var(--t)!important;
+  box-shadow:0 0 12px color-mix(in srgb,var(--n) 45%,transparent),0 7px 16px color-mix(in srgb,var(--n) 24%,transparent),inset 0 -7px 12px color-mix(in srgb,var(--n) 24%,transparent);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;transition:transform .15s,box-shadow .15s}
+.bb::before{content:"";position:absolute;left:11%;right:11%;top:5px;height:30%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));filter:blur(1px);pointer-events:none}
+.bb.bb{background:radial-gradient(130% 95% at 50% -12%,#fff 0,var(--p) 64%)!important;color:var(--t)!important;border:3px solid var(--n)!important;border-radius:999px!important}
+.bb.bb:not([hidden]):not([style*="none"]){display:flex!important}
+.bb i{position:relative;flex:none;font-style:normal;font-size:1.9rem;line-height:1}
+.bb span{position:relative;display:block;min-width:0}
+.bb b{display:block;font-family:"ONJJEM Bubble","Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif;font-weight:700;font-size:1.65rem;line-height:1.08;letter-spacing:.005em}
+.bb small{display:block;margin-top:.12rem;font-size:.86rem;font-weight:600;line-height:1.25}
+.bb:hover{transform:translateY(-1px)}
+.bb:active{transform:scale(.975)}
+.bb:focus-visible{outline:3px solid #1a1a1a;outline-offset:3px}
+.bb:disabled,.bb[aria-disabled="true"]{opacity:.5;cursor:default;transform:none}
+.bb-pay{--p:#c6f8d6;--n:#17d36a;--t:#05512b}
+.bb-basket{--p:#fff0a3;--n:#ffb800;--t:#6b3f00}
+.bb-royal{--p:#e6dbff;--n:#9a6bff;--t:#45208f}
+.bb-s{min-height:60px}.bb-s i{font-size:1.5rem}.bb-s b{font-size:1.3rem}.bb-s small{font-size:.8rem}
+.bb+.bb{margin-top:.85rem}
+@media(prefers-reduced-motion:reduce){.bb{transition:none}}
