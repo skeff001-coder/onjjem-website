@@ -380,7 +380,7 @@ function ONJJEM_headerHtml() {
   if (ONJJEM_isUS()) return `
   <header class="l-header${atHome ? "" : " has-back"}">
     ${atHome ? "" : `<a href="/us/" class="l-back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">‹ Back</a>`}
-    <a href="/us/" class="l-logo l-logo-img" aria-label="ONJJEM personalised gifts home"><img src="/img/onjjem-logo.webp?v=1" alt="ONJJEM personalised gifts" width="782" height="380"></a>
+    <a href="/us/" class="l-logo l-logo-img" aria-label="ONJJEM personalised gifts home"><img src="/img/onjjem-wordmark.svg?v=1" alt="ONJJEM personalised gifts" width="407" height="128"></a>
     <div class="l-tagline">Capture the moment. Treasure the gift.</div>
     ${ONJJEM_searchHtml()}
   </header>
@@ -396,7 +396,7 @@ function ONJJEM_headerHtml() {
         <button type="button" class="lh-i lh-menu" aria-expanded="false" aria-controls="catDrawer" aria-label="Menu">${ic('<path d="M3 6.5h18M3 12h18M3 17.5h18"/>')}</button>
         ${atHome ? "" : `<a href="/" class="lh-i" aria-label="Back" onclick="try{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){history.back();return false}}catch(e){}">${ic('<path d="M15 5l-7 7 7 7"/>')}</a>`}
       </div>
-      <a href="/" class="lh-logo" aria-label="ONJJEM personalised gifts home"><img src="/img/onjjem-logo.webp?v=1" alt="ONJJEM personalised gifts" width="782" height="380"></a>
+      <a href="/" class="lh-logo" aria-label="ONJJEM personalised gifts home"><img src="/img/onjjem-wordmark.svg?v=1" alt="ONJJEM personalised gifts" width="407" height="128"></a>
       <div class="lh-side lh-r">
         <button type="button" class="lh-i lh-find" aria-expanded="false" aria-controls="lhSearch" aria-label="Search">${ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>')}</button>
         <button type="button" class="lh-i lh-bag" aria-label="Basket">${ic('<path d="M5 8h14l1 13H4L5 8z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>')}<span class="lh-n" hidden></span></button>
